@@ -2978,7 +2978,7 @@
 {
 "folha": "PC2",
 "titulo": "13. Propriedades do H₂ líquido com a pressão",
-"gama": "A177:H187",
+"gama": "A177:H186",
 "linhas": [
 [
 "T||Pressão (bar, absoluta)",
@@ -3073,16 +3073,6 @@
 [
 "T||Leitura",
 "E||PC2!B186§junta(\"De 1 atm para \",fixo(v(\"PC2!B183\"),2),\" bar o líquido dilata \",fixo(100.*(v(\"PC2!C178\")./v(\"PC2!B184\")-1),0),\"%, mais do que os \",fixo(100.*(1-v(\"PC2!B98\")),0),\"% de espaço livre. Com a densidade a 1 atm o tanque enchia por completo. Fonte: NIST Chemistry WebBook [39], para-H₂ saturado. Verificado com o Cantera (H₂ normal): diferença abaixo de 0,1%\")",
-"V||",
-"V||",
-"V||",
-"V||",
-"V||",
-"V||"
-],
-[
-"V||",
-"V||",
 "V||",
 "V||",
 "V||",
@@ -4028,7 +4018,7 @@
 ],
 [
 "T||Justificação do ponto selecionado",
-"E||PC3!B116§junta(\"O aumento da TIT eleva o trabalho por kg de ar e reduz a dimensão do motor, mas exige mais ar de arrefecimento, que não produz trabalho. Com furos lisos, o consumo mínimo ocorre a \",fixo(v(\"PC3!B114\"),0,true),\" K, onde a necessidade de ar é residual. \",\"Entre 1350 e 1450 K o consumo varia menos de 1 %. Seleciona-se 1450 K: o motor tem menor dimensão, o ar mantém-se abaixo dos 5 % habituais num rotor e a temperatura está dentro da dos motores certificados da classe. \",\"Acima deste valor, o ar excede 5 % e o consumo aumenta. Um OPR superior aquece o ar de arrefecimento e reduz a altura das pás do compressor. \",\"Variando 16 hipóteses, uma de cada vez, o consumo deste ponto excede no máximo em 1,5 % do que o melhor de cada caso, sempre com um motor mais pequeno (MATLAB, robustez_escolha.m)\")",
+"E||PC3!B116§junta(\"O aumento da TIT eleva o trabalho por kg de ar e reduz a dimensão do motor, mas exige mais ar de arrefecimento, que não produz trabalho. Com furos lisos, o consumo mínimo ocorre a \",fixo(v(\"PC3!B114\"),0,true),\" K, onde a necessidade de ar é residual. \",\"Entre 1350 e 1450 K o consumo varia menos de 1 %. Seleciona-se 1450 K: o motor tem menor dimensão, o ar mantém-se abaixo dos 5 % habituais num rotor e a temperatura está dentro da dos motores certificados da classe. \",\"Acima deste valor, o ar excede 5 % e o consumo aumenta. Um OPR superior aquece o ar de arrefecimento e reduz a altura das pás do compressor. \",\"Variando 16 hipóteses, uma de cada vez, o consumo deste ponto excede no máximo em 1,5 % o do melhor ponto de cada caso, sempre com um motor mais pequeno (secção 14)\")",
 "V||",
 "V||",
 "V||",
@@ -4600,6 +4590,263 @@
 "V||",
 "V||",
 "T||A eficácia aumenta com o ar, mas cada vez menos: de 2,5 para 4,5 % ganha mais do que de 4,5 para 6 % por unidade de ar. O caso adverso exige cerca de 4 % de ar; adota-se 4,5 %"
+]
+]
+},
+{
+"folha": "PC3",
+"titulo": "14. Robustez da TIT e do OPR selecionados: 16 hipóteses alternativas",
+"gama": "A205:I223",
+"linhas": [
+[
+"T||Hipótese alterada (uma de cada vez)",
+"T||TIT de menor consumo (K)",
+"T||OPR de menor consumo",
+"T||Ar no ponto do projeto (fração do gás)",
+"T||Consumo no ponto do projeto (g/kWh)",
+"T||Consumo acima do mínimo",
+"T||Caudal de ar face ao ponto de menor consumo"
+],
+[
+"T||Base",
+"T||1350",
+"T||20",
+"T||4,0%",
+"T||230,4",
+"T||0,6%",
+"T||-10,6%"
+],
+[
+"T||Velocidade axial 120 m/s",
+"T||1350",
+"T||25",
+"T||4,0%",
+"T||226,8",
+"T||0,9%",
+"T||-19,1%"
+],
+[
+"T||Velocidade axial 200 m/s",
+"T||1350",
+"T||20",
+"T||4,0%",
+"T||235,9",
+"T||0,6%",
+"T||-10,6%"
+],
+[
+"T||Cubo/ponta 0,85",
+"T||1350",
+"T||25",
+"T||3,9%",
+"T||223,7",
+"T||1,3%",
+"T||-18,5%"
+],
+[
+"T||Cubo/ponta 0,92",
+"T||1350",
+"T||20",
+"T||4,0%",
+"T||234,8",
+"T||0,6%",
+"T||-10,6%"
+],
+[
+"T||Perfil de temperatura 5 %",
+"T||1350",
+"T||25",
+"T||3,1%",
+"T||228,0",
+"T||0,4%",
+"T||-20,2%"
+],
+[
+"T||Perfil de temperatura 15 %",
+"T||1350",
+"T||20",
+"T||4,9%",
+"T||233,1",
+"T||0,9%",
+"T||-10,0%"
+],
+[
+"T||Erro da convecção 15 %",
+"T||1400",
+"T||20",
+"T||3,3%",
+"T||228,5",
+"T||0,2%",
+"T||-5,5%"
+],
+[
+"T||Erro da convecção 35 %",
+"T||1350",
+"T||20",
+"T||4,9%",
+"T||233,0",
+"T||1,4%",
+"T||-9,2%"
+],
+[
+"T||Furos de 1 mm",
+"T||1350",
+"T||20",
+"T||4,3%",
+"T||231,4",
+"T||0,9%",
+"T||-10,1%"
+],
+[
+"T||8 furos",
+"T||1350",
+"T||20",
+"T||4,2%",
+"T||231,0",
+"T||0,8%",
+"T||-10,3%"
+],
+[
+"T||12 furos",
+"T||1350",
+"T||20",
+"T||3,8%",
+"T||230,0",
+"T||0,5%",
+"T||-10,8%"
+],
+[
+"T||Metal a 1150 K",
+"T||1350",
+"T||20",
+"T||6,6%",
+"T||237,7",
+"T||1,5%",
+"T||-8,9%"
+],
+[
+"T||Metal a 1250 K",
+"T||1350",
+"T||25",
+"T||2,1%",
+"T||225,5",
+"T||1,0%",
+"T||-25,2%"
+],
+[
+"T||Eficiência da turbina 0,87",
+"T||1350",
+"T||20",
+"T||3,9%",
+"T||238,5",
+"T||0,4%",
+"T||-10,9%"
+],
+[
+"T||TBC de 0,10 mm",
+"T||1350",
+"T||20",
+"T||4,8%",
+"T||232,6",
+"T||1,3%",
+"T||-9,4%"
+],
+[
+"T||TBC de 0,20 mm",
+"T||1400",
+"T||20",
+"T||3,4%",
+"T||228,9",
+"T||0,2%",
+"T||-5,4%"
+],
+[
+"T||Leitura",
+"T||O ponto do projeto (1450 K e OPR 20) consome no máximo mais 1,5 % do que o melhor ponto de cada caso, com um caudal de ar inferior em 5 a 25 %, logo um motor mais pequeno. O consumo mantém-se próximo do mínimo nas 16 hipóteses. Cálculo em MATLAB (robustez_escolha.m), com os dados nominais: não é atualizado pelo Excel",
+"V||",
+"V||",
+"V||",
+"V||",
+"V||"
+]
+]
+},
+{
+"folha": "PC3",
+"titulo": "14. Carga exigida em cruzeiro",
+"gama": "A225:I233",
+"linhas": [
+[
+"T||Consumo em cruzeiro com o motor à carga exigida (g/kWh) | TIT (K)",
+"T||OPR 15",
+"T||OPR 20",
+"T||OPR 25",
+"T||OPR 30",
+"T||OPR 35"
+],
+[
+"T||1350",
+"T||244,9",
+"T||241,5",
+"T||243,6",
+"T||249,5",
+"T||258,8"
+],
+[
+"T||1400",
+"T||244,6",
+"T||241,6",
+"T||244,1",
+"T||250,5",
+"T||260,4"
+],
+[
+"T||1450",
+"T||244,9",
+"T||242,4",
+"T||245,9",
+"T||253,5",
+"T||265,2"
+],
+[
+"T||1500",
+"T||245,6",
+"T||243,9",
+"T||248,6",
+"T||258,1",
+"T||272,4"
+],
+[
+"T||1550",
+"T||246,6",
+"T||245,9",
+"T||252,0",
+"T||263,7",
+"T||281,6"
+],
+[
+"T||1600",
+"T||247,8",
+"T||248,3",
+"T||256,1",
+"T||270,4",
+"T||292,6"
+],
+[
+"T||1650",
+"T||249,3",
+"T||251,0",
+"T||260,7",
+"T||278,0",
+"T||303,8"
+],
+[
+"T||Leitura",
+"T||Em cruzeiro, o motor funciona abaixo da potência máxima. Nesta condição, o ponto do projeto consome 242,4 g/kWh, mais 0,4 % do que o mínimo (241,5 a 1350 K e OPR 20). A seleção mantém-se. Cálculo em MATLAB (robustez_escolha.m), com os dados nominais",
+"V||",
+"V||",
+"V||",
+"V||"
 ]
 ]
 },
@@ -18858,28 +19105,28 @@
 ],
 [
 "T||Ciclo: 5 incertezas (ηpc, ηpt, PCI, Δp, ζ)",
-"T||0,018",
+"T||1,8%",
 "T||278 g/kWh",
 "T||-",
 "T||Efeitos também aditivos. Gama de 185 a 278 g/kWh (base: 223)"
 ],
 [
 "T||Ciclo: 2 decisões (TIT e OPR)",
-"T||0,031",
+"T||3,1%",
 "T||239 g/kWh",
 "T||-",
 "T||São variáveis de projeto e não incertezas (guião, secção 11): analisadas em separado, com o varrimento conjunto da PC3, secção 6"
 ],
 [
 "T||Ciclo: incertezas e variáveis de projeto em conjunto",
-"T||0,081",
+"T||8,1%",
 "T||318 g/kWh",
 "T||-",
 "T||As interações aumentam: a eficiência do compressor é mais relevante com TIT baixa e OPR elevado, o que justifica relacionar a eficiência com a altura das pás no varrimento"
 ],
 [
 "T||Pá: 8 entradas (convecção, perfil, TBC, furos, ar, parede)",
-"T||0,006",
+"T||0,6%",
 "T||1227 K",
 "T||11 de 256",
 "T||Interações praticamente nulas. Nenhuma combinação excede o limite da liga (1323 K)"
@@ -22858,9 +23105,14 @@
 },
 {
 "folha": "PC7",
-"titulo": "Informação ou limiar",
-"gama": "A87:E93",
+"titulo": "8. Condições de revisão da decisão",
+"gama": "A86:E93",
 "linhas": [
+[
+"T||Informação ou limiar",
+"T||Valor",
+"T||Consequência"
+],
 [
 "T||η_p abaixo de (cenário adverso)",
 "C|0.000|PC7!B87",
@@ -24016,216 +24268,216 @@
 ],
 "textos": [
 {
-"k": "PC1!C34",
-"x": "kg"
-},
-{
-"k": "PC1!C58",
-"x": "W"
-},
-{
-"k": "PC1!C6",
-"x": "-"
-},
-{
-"k": "PC1!C45",
-"x": "W"
-},
-{
-"k": "PC6!A122",
-"x": "SAF. CT7-5A2, versão atual"
-},
-{
-"k": "PC1!C16",
-"x": "kPa"
-},
-{
-"k": "PC7_riscos!D5",
-"x": "R3.1: a SAF deixa de cumprir o limite de massa no cenário adverso"
-},
-{
-"k": "PC7_riscos!L9",
-"x": "Capacidade de produção e preço previstos para 2040"
-},
-{
-"k": "PC1!C28",
-"x": "min"
-},
-{
-"k": "PC1!C13",
-"x": "min"
-},
-{
-"k": "PC1!C33",
-"x": "kg"
-},
-{
-"k": "PC1!C21",
-"x": "-"
-},
-{
-"k": "PC7_riscos!C7",
-"x": "Perfil de temperatura não uniforme à saída da câmara de combustão. O modelo calcula uma temperatura média por pá"
-},
-{
-"k": "PC7_riscos!B9",
-"x": "Disponibilidade e custo do SAF"
-},
-{
-"k": "PC1!C24",
-"x": "min"
-},
-{
-"k": "PC6!A121",
-"x": "SAF. Base do projeto: PT6A-67D"
-},
-{
-"k": "PC1!C42",
-"x": "-"
-},
-{
-"k": "PC7_riscos!L6",
-"x": "Balanço de massa por componente"
-},
-{
-"k": "PC7_riscos!D7",
-"x": "R4.1: metal acima de 1200 K, com redução da vida da pá"
-},
-{
-"k": "PC1!C26",
-"x": "min"
-},
-{
-"k": "PC1!C50",
-"x": "W"
-},
-{
-"k": "PC7_riscos!L8",
-"x": "Revisão da norma e ensaios de compatibilidade de vedantes"
-},
-{
-"k": "PC7_riscos!C8",
-"x": "A norma permite misturas até 50 % e exige um teor mínimo de aromáticos de 8 %. O HEFA não contém aromáticos, com efeito nos vedantes de nitrilo"
-},
-{
-"k": "PC7_riscos!C9",
-"x": "Produção inferior a 1 % do consumo e custo duas a três vezes superior ao do combustível convencional (aula de 22/10, diapositivos 10 e 26)"
-},
-{
-"k": "PC1!C38",
-"x": "m/s"
-},
-{
-"k": "PC7_riscos!L7",
-"x": "Análise térmica 2D ou 3D da pá e ensaio da câmara de combustão"
-},
-{
-"k": "PC7_riscos!D9",
-"x": "Objetivo de CO₂: utilização parcial de SAF. Sem efeito na massa e no volume"
-},
-{
-"k": "PC7_riscos!B6",
-"x": "Crescimento da massa da aeronave durante o projeto"
-},
-{
-"k": "PC7_riscos!B7",
-"x": "Temperatura local da pá superior à temperatura média calculada"
-},
-{
-"k": "PC7_riscos!B5",
-"x": "Massa específica do motor superior à adotada"
-},
-{
-"k": "PC7_riscos!K5",
-"x": "Selecionar um motor até ao limiar indicado; controlo de massa por fase"
-},
-{
-"k": "PC7_riscos!L5",
-"x": "Massa seca e massa instalada do motor, garantidas pelo fabricante"
-},
-{
-"k": "PC6!A123",
-"x": "SAF. PT6A-67D com perdas de instalação"
-},
-{
-"k": "PC7_riscos!B8",
-"x": "SAF a 100 % não aprovado em 2040"
-},
-{
-"k": "PC1!C59",
-"x": "MJ"
-},
-{
-"k": "PC1!C46",
-"x": "s"
-},
-{
-"k": "PC7_riscos!K7",
-"x": "Aumentar o ar de arrefecimento ou reduzir a TIT; liga com limite de 1323 K"
-},
-{
-"k": "PC1!C51",
-"x": "W"
-},
-{
 "k": "PC1!C44",
 "x": "W"
-},
-{
-"k": "PC7_riscos!K6",
-"x": "Controlo de massa em todas as fases (acréscimo de cerca de 5 % por fase, com controlo forte); margem de projeto de 3 % do MTOM"
-},
-{
-"k": "PC1!C30",
-"x": "min"
 },
 {
 "k": "PC1!C41",
 "x": "-"
 },
 {
-"k": "PC7_riscos!D8",
-"x": "Objetivo de CO₂: operação limitada a misturas. Sem efeito na massa e no volume"
-},
-{
-"k": "PC7_riscos!C6",
-"x": "Estimativa de massa em fase conceptual. O acréscimo médio publicado em quatro projetos é 19 %"
-},
-{
-"k": "PC7_riscos!K9",
-"x": "Contratos de fornecimento de longo prazo; operação com mistura"
-},
-{
-"k": "PC7_riscos!C5",
-"x": "Motor da classe mais pesado do que o PT6A-67D. Entre os cinco motores certificados analisados, o GE H85 ultrapassa o limiar"
-},
-{
-"k": "PC7_riscos!K8",
-"x": "Operar com a mistura aprovada; vedantes compatíveis com 100 % de SAF"
-},
-{
-"k": "PC1!C49",
-"x": "W"
-},
-{
 "k": "PC6!A124",
 "x": "SAF. PT6A-67D com a projeção 2035+"
 },
 {
-"k": "PC1!C15",
-"x": "K"
+"k": "PC1!C21",
+"x": "-"
 },
 {
-"k": "PC1!C48",
-"x": "W"
+"k": "PC1!C26",
+"x": "min"
+},
+{
+"k": "PC7_riscos!C8",
+"x": "A norma permite misturas até 50 % e exige um teor mínimo de aromáticos de 8 %. O HEFA não contém aromáticos, com efeito nos vedantes de nitrilo"
+},
+{
+"k": "PC1!C38",
+"x": "m/s"
+},
+{
+"k": "PC7_riscos!K7",
+"x": "Aumentar o ar de arrefecimento ou reduzir a TIT; liga com limite de 1323 K"
+},
+{
+"k": "PC6!A122",
+"x": "SAF. CT7-5A2, versão atual"
+},
+{
+"k": "PC7_riscos!L6",
+"x": "Balanço de massa por componente"
 },
 {
 "k": "PC1!C43",
 "x": "N"
 },
 {
+"k": "PC1!C34",
+"x": "kg"
+},
+{
+"k": "PC7_riscos!C6",
+"x": "Estimativa de massa em fase conceptual. O acréscimo médio publicado em quatro projetos é 19 %"
+},
+{
+"k": "PC1!C15",
+"x": "K"
+},
+{
+"k": "PC7_riscos!L9",
+"x": "Capacidade de produção e preço previstos para 2040"
+},
+{
+"k": "PC7_riscos!K5",
+"x": "Selecionar um motor até ao limiar indicado; controlo de massa por fase"
+},
+{
+"k": "PC7_riscos!K6",
+"x": "Controlo de massa em todas as fases (acréscimo de cerca de 5 % por fase, com controlo forte); margem de projeto de 3 % do MTOM"
+},
+{
+"k": "PC7_riscos!B7",
+"x": "Temperatura local da pá superior à temperatura média calculada"
+},
+{
+"k": "PC7_riscos!B8",
+"x": "SAF a 100 % não aprovado em 2040"
+},
+{
+"k": "PC7_riscos!D5",
+"x": "R3.1: a SAF deixa de cumprir o limite de massa no cenário adverso"
+},
+{
+"k": "PC1!C51",
+"x": "W"
+},
+{
+"k": "PC1!C30",
+"x": "min"
+},
+{
 "k": "PC1!C47",
 "x": "W"
+},
+{
+"k": "PC7_riscos!C9",
+"x": "Produção inferior a 1 % do consumo e custo duas a três vezes superior ao do combustível convencional (aula de 22/10, diapositivos 10 e 26)"
+},
+{
+"k": "PC1!C58",
+"x": "W"
+},
+{
+"k": "PC7_riscos!B5",
+"x": "Massa específica do motor superior à adotada"
+},
+{
+"k": "PC7_riscos!L8",
+"x": "Revisão da norma e ensaios de compatibilidade de vedantes"
+},
+{
+"k": "PC7_riscos!C5",
+"x": "Motor da classe mais pesado do que o PT6A-67D. Entre os cinco motores certificados analisados, o GE H85 ultrapassa o limiar"
+},
+{
+"k": "PC7_riscos!D7",
+"x": "R4.1: metal acima de 1200 K, com redução da vida da pá"
+},
+{
+"k": "PC7_riscos!B6",
+"x": "Crescimento da massa da aeronave durante o projeto"
+},
+{
+"k": "PC1!C6",
+"x": "-"
+},
+{
+"k": "PC7_riscos!B9",
+"x": "Disponibilidade e custo do SAF"
+},
+{
+"k": "PC7_riscos!K8",
+"x": "Operar com a mistura aprovada; vedantes compatíveis com 100 % de SAF"
+},
+{
+"k": "PC6!A123",
+"x": "SAF. PT6A-67D com perdas de instalação"
+},
+{
+"k": "PC1!C48",
+"x": "W"
+},
+{
+"k": "PC1!C13",
+"x": "min"
+},
+{
+"k": "PC7_riscos!D9",
+"x": "Objetivo de CO₂: utilização parcial de SAF. Sem efeito na massa e no volume"
+},
+{
+"k": "PC7_riscos!L5",
+"x": "Massa seca e massa instalada do motor, garantidas pelo fabricante"
+},
+{
+"k": "PC1!C16",
+"x": "kPa"
+},
+{
+"k": "PC1!C50",
+"x": "W"
+},
+{
+"k": "PC7_riscos!C7",
+"x": "Perfil de temperatura não uniforme à saída da câmara de combustão. O modelo calcula uma temperatura média por pá"
+},
+{
+"k": "PC1!C28",
+"x": "min"
+},
+{
+"k": "PC1!C24",
+"x": "min"
+},
+{
+"k": "PC7_riscos!D8",
+"x": "Objetivo de CO₂: operação limitada a misturas. Sem efeito na massa e no volume"
+},
+{
+"k": "PC1!C59",
+"x": "MJ"
+},
+{
+"k": "PC1!C45",
+"x": "W"
+},
+{
+"k": "PC7_riscos!L7",
+"x": "Análise térmica 2D ou 3D da pá e ensaio da câmara de combustão"
+},
+{
+"k": "PC1!C33",
+"x": "kg"
+},
+{
+"k": "PC6!A121",
+"x": "SAF. Base do projeto: PT6A-67D"
+},
+{
+"k": "PC1!C49",
+"x": "W"
+},
+{
+"k": "PC7_riscos!K9",
+"x": "Contratos de fornecimento de longo prazo; operação com mistura"
+},
+{
+"k": "PC1!C42",
+"x": "-"
+},
+{
+"k": "PC1!C46",
+"x": "s"
 }
 ]
 }

@@ -251,6 +251,12 @@ switch n
         rotulo(1:2, I5.total, string(round(I5.total)));
         legend(ax, [fliplr(b) yl], {'Permutador','Alimentação','Tanque de LH₂','Combustível','Hélices, nacelas e instalação','Turbinas','Limite'}, 'Location', 'east', 'Box', 'on', 'Color', 'w', 'EdgeColor', [.7 .7 .7]);
         L = "SAF " + f0(I5.total(1)) + " kg, LH₂ " + f0(I5.total(2)) + " kg, para um limite de " + f0(M.m_proj) + " kg.|O LH₂ requer menos " + f0(I5.parcelas(3,1)-I5.parcelas(3,2)) + " kg de combustível, mas acrescenta " + f0(I5.extra(2)) + " kg de tanque, alimentação e permutador.";
+    case 30
+        rb = jsondecode(fileread(fullfile(fileparts(mfilename('fullpath')), '..', 'dados', 'robustez.json')));  y = rb.a_mais_pct;  k = numel(y);
+        barh(ax, 1:k, y, 0.7, 'FaceColor', cor.motor, 'EdgeColor', bo);  ax.YDir = 'reverse';  yticks(ax, 1:k);  yticklabels(ax, rb.hipotese);  ylim(ax, [0.3 k+0.7]);
+        text(ax, y + 0.02, 1:k, strrep(compose('%.1f', y), '.', ','), 'VerticalAlignment', 'middle', 'FontSize', 10, 'Color', tinta);
+        xlim(ax, [0 1.15*max(y)]);  xlabel(ax, 'Consumo do ponto do projeto acima do mínimo (%)');
+        L = "O ponto do projeto consome no máximo mais " + vg(max(y),1) + " % do que o mínimo.|O caudal de ar é inferior em " + f0(-max(rb.motor_pct)) + " a " + f0(-min(rb.motor_pct)) + " %, logo o motor é mais pequeno. Dados nominais: 1450 K e OPR 20.";
 end
 hold(ax, 'off');
 virgulas(ax);

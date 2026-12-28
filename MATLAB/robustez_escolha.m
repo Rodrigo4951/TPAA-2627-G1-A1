@@ -1,5 +1,5 @@
 function T = robustez_escolha()
-%ROBUSTEZ_ESCOLHA  A TIT e o OPR escolhidos continuam bons se as hipóteses mudarem? (folha PC3, secção 6)
+%ROBUSTEZ_ESCOLHA  A TIT e o OPR escolhidos continuam bons se as hipóteses mudarem? (folha PC3, secção 14)
 %   Repete o varrimento mudando uma hipótese de cada vez e mede quanto gasta a mais o ponto do projeto.
 pasta = fileparts(mfilename('fullpath'));
 addpath(pasta, fullfile(pasta,'modelo'), fullfile(pasta,'apoio'));

@@ -1,9 +1,11 @@
 # Projeto A1: aeronave commuter de 19 lugares
 
 Projeto Integrador de TPAA 2026/27, Universidade de Aveiro.
-Grupo: Gustavo Saturno (111603), Rodrigo Malheiro (115320), Tulio Gonçalves (112879).
 
-Este pacote dimensiona e compara quatro sistemas propulsivos (SAF, LH₂, híbrido e elétrico) para a missão do Anexo A1: 450 km, 4500 m, Mach 0,42 e MTOM de 8800 kg.
+**Grupo**: Gustavo Saturno (111603), Rodrigo Malheiro (115320), Tulio Gonçalves (112879).
+
+Este projeto dimensiona e compara quatro sistemas propulsivos (SAF, LH₂, híbrido e elétrico) para a missão do Anexo A1: 450 km, 4500 m, Mach 0,42 e MTOM de 8800 kg.
+
 **Resultado:** turbo-hélice a SAF, a única arquitetura que cumpre massa e volume nos cenários central e adverso.
 
 ## 1. Executar o caso nominal
@@ -14,7 +16,7 @@ Abrir a pasta `MATLAB` no MATLAB e escrever:
 main_A1
 ```
 
-O comando lê os dados, corre os cálculos da PC1 à PC7, apresenta os resultados e abre as 29 figuras. Valores esperados:
+O comando lê os dados, corre os cálculos da PC1 à PC7, apresenta os resultados e abre as 30 figuras. Valores esperados:
 
 | Resultado | Valor | Folha |
 |---|---|---|
@@ -84,20 +86,19 @@ A decisão aplica primeiro as restrições de massa e volume. A pontuação só 
 
 | Evidência | Resultado | Onde está |
 |---|---|---|
-| Dois cálculos do projeto, em Excel e em MATLAB | Iguais nas 14 111 células calculadas | Todas as folhas |
 | Ciclo ideal, com solução exata | Eficiência térmica igual à teórica (57,5 %) | PC4, linha 64 |
 | Equação de Breguet, cálculo independente | Diferença de 1,7 % no combustível de cruzeiro | PC4, linha 61; PC6, secção 6 |
 | Cantera, com propriedades reais dos gases | Diferença máxima de 0,4 % face ao ciclo com cp variável | `validar_cantera`; PC4, linha 125 |
 | Cinco motores com dados publicados | Erro até 3,2 % nos três motores de teste, depois da calibração | PC4, linhas 132 e 190 |
 | Beechcraft 1900D, aeronave de 19 lugares | Combustível por km e por tonelada de MTOM: +6 % | PC6, secção 13 |
 
-Três estudos correm à parte do caso nominal, porque demoram mais ou exigem outro programa. Os resultados estão no Excel:
+Três estudos correm à parte do caso nominal, porque demoram mais ou exigem outro programa. Os resultados estão no Excel e na GUI:
 
 | Comando | Objetivo | Resultado |
 |---|---|---|
-| `validar_cantera` | Compara o ciclo com o Cantera | Ver quadro anterior |
-| `robustez_escolha` | Repete a escolha de TIT e OPR com 16 hipóteses alternativas | O ponto adotado fica até 1,5 % acima do consumo mínimo (PC3, secção 6) |
-| `analise_total` | Mede as interações entre as incertezas do ciclo e da pá | 1,8 % no ciclo e 0,6 % na pá (PC6, secção 19) |
+| `validar_cantera` | Compara o ciclo com o Cantera | Ver quadro anterior (Fig. 4.3) |
+| `robustez_escolha` | Repete a escolha de TIT e OPR com 16 hipóteses alternativas | O ponto adotado fica até 1,5 % acima do consumo mínimo (PC3, secção 14; Fig. 3.3) |
+| `analise_total` | Mede as interações entre as incertezas do ciclo e da pá | 1,8 % no ciclo e 0,6 % na pá (PC6, secção 19; aba 6, quadro "Interações e refinamentos") |
 
 ## 7. Interface
 
@@ -107,7 +108,8 @@ A1_GUI
 
 - **Verificações**, em cima: sete resultados face ao limite. Verde cumpre, amarelo cumpre com folga reduzida, vermelho não cumpre. Um clique abre a etapa.
 - **Parâmetros**, à esquerda: valor, gama e fonte. Só variam dentro da gama documentada.
-- **Abas 1 a 7**: figuras e quadros de cada etapa, pela ordem do projeto. Nos quadros de casos e nos registos, um clique numa linha mostra o detalhe.
+- **Abas 1 a 7**: 30 figuras e 40 quadros com os resultados de cada etapa, pela ordem do projeto. Um clique numa linha dos quadros mostra as fórmulas, as fontes e as notas.
+- **Só no Excel**: cálculo passo a passo, iterações e fundamentação dos dados. O botão `i` de cada aba indica onde estão.
 - **Cenários**, nas abas 3, 4, 6 e 7: um botão por cenário analisado, com o que muda, o resultado e a conclusão. O primeiro botão repõe o caso base.
 - **Explorar**: altera um parâmetro e mostra o efeito em todos os resultados do projeto.
 - **Botão `i`**: explica a etapa, a figura, o quadro ou o cenário. **Guardar**: exporta a figura em PNG ou PDF.

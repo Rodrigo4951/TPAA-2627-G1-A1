@@ -31,7 +31,7 @@ quadros = ["req" "mat" "cen" "met" "mar" "mtz" "ris" "lim" "cal"];   % quadros: 
 nomeQ = ["Requisitos por arquitetura" "Matriz de decisão" "Cenários de pesos" "Métodos de agregação" "Folgas face aos limiares" "Matriz de riscos" "Registo de riscos" "Registo de limitações" "Calibração do ciclo com motores reais"];  reg = {[] []};      % registos: textos das folhas 7.1 e 7.2, valores do caso em ensaio
 figs{7} = [0:-1:-7 figs{7}];  figs{4} = [figs{4} -8];
 LQ = a1_quadros();  mp = [];                             % casos e métodos do Excel, em quadro: números -9 para baixo
-for k = 1:height(LQ), quadros(9+k) = "qd" + k;  nomeQ(9+k) = LQ.nome(k);  j = LQ.etapa(k);  if j < 7, figs{j}(end+1) = -8-k; else, figs{j} = [figs{j}(1:8) -8-k figs{j}(9:end)]; end, end
+for k = 1:height(LQ), quadros(9+k) = "qd" + k;  nomeQ(9+k) = LQ.nome(k);  j = LQ.etapa(k);  n = numel(figs{j});  if j == 7, n = sum(figs{j} < 1); end, figs{j} = [figs{j}(1:n) -8-k figs{j}(n+1:end)]; end      % na etapa 7 os quadros vêm antes das figuras
 eA = 1;  sel = cellfun(@(x) x(1), figs);  nG = 1;       % etapa aberta, escolha em cada etapa e última figura vista
 cen = ones(1,7);  Cn = cell(1,7);                       % cenário escolhido em cada etapa (1: caso base) e cenários já lidos
 letras = ['m' 'a' 't' 'c' 'l' 'u' 'w'];
@@ -402,7 +402,7 @@ if nargout > 0, varargout{1} = fig; end
         end
         if startsWith(c, "etapa")
             E = et(str2double(extractAfter(c, 5)));
-            t = bloco("Objetivo", E.objetivo) + bloco("Entradas", maiuscula(E.recebe) + ".") + bloco("Método", E.calculo) + bloco("Saídas", maiuscula(E.passa) + ".") + bloco("Limitações", E.atencao);
+            t = bloco("Objetivo", E.objetivo) + bloco("Entradas", maiuscula(E.recebe) + ".") + bloco("Método", E.calculo) + bloco("Saídas", maiuscula(E.passa) + ".") + bloco("Limitações", E.atencao) + bloco("Detalhe que só está no Excel", E.excel);
             q_ = registo(2);  m = find(q_.txt(:,2) == "PC" + extractAfter(c, 5))';  t = t + "<h4>Registo de limitações (folha 7.2)</h4><table>";
             for i_ = m, t = t + linha(q_.txt(i_,1) + "<br>" + q_.txt(i_,10), q_.txt(i_,3) + ". <i>" + q_.txt(i_,11) + ".</i>"); end
             t = t + "</table>";

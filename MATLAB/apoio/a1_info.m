@@ -234,10 +234,18 @@ L = {
 'A linha a tracejado é a massa disponível. Fundo verde: cumpre. Amarelo: folga inferior a 10 %. Vermelho: não cumpre.'
 'A massa de H₂ é cerca de um terço da de SAF, mas o tanque, a alimentação e o permutador anulam essa redução. As duas arquiteturas têm massas próximas.'
 'Ao contrário da Fig. 2.1, a massa do LH₂ inclui a alimentação e o permutador. Na SAF, os depósitos estão incluídos no fator de instalação.'
-'a.ig a.f_H2 l.k_alim l.q_perm a.m_ref'};
+'a.ig a.f_H2 l.k_alim l.q_perm a.m_ref'
+
+'PC3'
+'Robustez da TIT e do OPR selecionados'
+'Consumo do ponto do projeto acima do mínimo, com uma hipótese alterada de cada vez.'
+'Uma barra por hipótese. Quanto menor a barra, mais próximo do mínimo está o ponto do projeto.'
+'O limite do metal, a incerteza da convecção e a espessura do TBC têm o maior efeito, porque alteram o ar de arrefecimento necessário.'
+'Cálculo de robustez_escolha.m com os dados nominais: não acompanha os parâmetros em ensaio.'
+'c.TIT c.OPR t.T_lim t.erro_h t.t_tbc'};
 % Número de cada figura: etapa e posição. A ordem da lista acima é a ordem interna de a1_grafico
 num = ["1.1" "1.2" "2.1" "3.1" "4.1" "4.2" "6.1" "6.2" "6.8" "6.9" "7.1" "7.2" "6.3" "6.4" "6.5" ...
-       "6.6" "6.7" "7.3" "4.3" "5.2" "2.2" "6.10" "2.3" "3.2" "6.11" "4.4" "7.4" "7.5" "5.1"];
+       "6.6" "6.7" "7.3" "4.3" "5.2" "2.2" "6.10" "2.3" "3.2" "6.11" "4.4" "7.4" "7.5" "5.1" "3.3"];
 c = {'grupo','titulo','mostra','ler','comp','nota','campos'};
 J = cell2struct(reshape(L, 7, []), c, 1);
 for k = 1:numel(J), J(k).num = num(k); end

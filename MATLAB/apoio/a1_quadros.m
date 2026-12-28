@@ -17,7 +17,24 @@ L = {
 5 "Comparação com o Beechcraft 1900D"        "Folga total de massa do projeto e de uma aeronave real de 19 lugares, na mesma missão."  "A folga total inclui a margem de projeto."
 6 "Valores críticos"                         "Valor de cada dado a partir do qual um requisito deixa de ser cumprido."  "Cada valor crítico admite os restantes dados constantes."
 6 "Sensibilidade normalizada"                "Variação do resultado, em percentagem, por cada 1 % de variação do dado (S*)."  "Permite comparar dados com unidades diferentes. Sinal negativo: o resultado diminui quando o dado aumenta."
-7 "Limiares e ordens dos pesos"              "Peso de cada critério a partir do qual muda a maior pontuação, efeito do intervalo do CO₂e e de outras ordens de importância."  "A pontuação só ordena as alternativas que cumprem as restrições."};
+7 "Limiares e ordens dos pesos"              "Peso de cada critério a partir do qual muda a maior pontuação, efeito do intervalo do CO₂e e de outras ordens de importância."  "A pontuação só ordena as alternativas que cumprem as restrições."
+1 "Hélice e topo da subida"                  "Eficiência da hélice adotada face à máxima teórica, e razão de subida possível a 4500 m."  "A eficiência adotada tem de ser inferior à do disco atuador, que só considera a energia da corrente de ar."
+2 "Combustível por segmento"                 "Potência, duração, consumo específico e combustível em cada segmento da missão."  "O consumo em cruzeiro é o do PT6A-67D. Nos outros segmentos aplica-se a proporção entre fases do PW123."
+2 "Tanque de LH₂: dimensões e resistência"   "Geometria do tanque, espessura da parede face à mínima e evaporação."  "A parede de alumínio suporta a pressão; a espuma só limita a entrada de calor."
+3 "Varrimento da TIT e do OPR"               "Ar mínimo e consumo para cada par de TIT e OPR, e melhor ponto de cada solução."  "Para cada par calcula-se primeiro o ar que mantém a pá no limite, no caso adverso, e só depois o consumo."
+3 "Circuito térmico da pá"                   "Resistências térmicas em série, do gás para o ar de arrefecimento, na descolagem."  "A maior parte da queda de temperatura ocorre na camada com maior resistência."
+3 "Ar de arrefecimento e motores reais"      "Ar adotado face a dados de motores reais, e soluções usadas em motores desta dimensão."  "As duas colunas correspondem à gama de temperatura do gás à saída do estator."
+4 "Ponto de projeto do motor"                "Condições e resultados do ciclo em cruzeiro e na descolagem, e condição que dimensiona cada parte."  "O cruzeiro seleciona a TIT e o OPR. A descolagem define a dimensão do motor e a temperatura da pá."
+4 "Verificação do ciclo"                     "Resultados do ciclo face a cálculos independentes e a um motor real."  "O caso reduzido tem solução exata. As restantes comparações avaliam o modelo completo."
+5 "Volume, energia e eficiência"             "Volume, energia consumida e eficiência global das finalistas, e aquecimento do H₂."  "A eficiência global é a energia propulsiva dividida pela energia do combustível."
+5 "Cumprimento dos requisitos"               "Situação das finalistas em cada requisito da PC1."  "Os requisitos obrigatórios são aplicados antes da pontuação."
+6 "Intervalos dos dados incertos"            "Valor favorável, central e adverso de cada dado incerto."  "Os três valores formam os cenários. A base de cada intervalo está na linha selecionada."
+6 "Ordem de grandeza face a valores reais"   "Valores adotados comparados com motores e aeronaves existentes."  "Real: dentro dos valores atuais. Hipótese 2040: ainda não demonstrado."
+6 "Interações e refinamentos"                "Efeito de variar os dados em conjunto, e efeito de cada refinamento do modelo."  "Interações reduzidas validam a análise de um parâmetro de cada vez."
+7 "Recomendação e condições de revisão"      "Solução recomendada, com os valores que a definem, e limiares que obrigariam a rever a decisão."  "Cada limiar admite os restantes dados constantes."
+7 "Sustentabilidade, maturidade e operação"  "Comparação qualitativa das arquiteturas e evidência da maturidade de cada tecnologia."  "Só o TRL e a intensidade carbónica entram na pontuação."
+7 "Métodos de atribuição de pesos"           "Pesos obtidos da mesma ordem de importância por métodos diferentes, e fração dos pesos favorável à SAF."  "O rank-sum é o método adotado. Os restantes avaliam a dependência do método."
+3 "Robustez da TIT e do OPR"               "Ponto de menor consumo com uma hipótese alterada de cada vez, e consumo com o motor à carga exigida em cruzeiro."  "Cálculo de robustez_escolha.m com os dados nominais: não acompanha os parâmetros em ensaio."};
 if nargin == 0, Q = cell2table(L, 'VariableNames', {'etapa','nome','mostra','ler'});  return, end
 
 Q.det = {};  F = a1_folhas();
@@ -52,6 +69,54 @@ switch k
         q = folha("PC7", "Efeito de outras");  q.txt = q.txt(q.txt(:,9) ~= "",:);  por(q, 1:9, ["" "68px" "68px" "68px" "68px" "68px" "68px" "68px" "120px"], 1, "Outras ordens de importância dos critérios");
         Q.frase = "O LH₂ obtém a maior pontuação com um peso do CO₂ superior a " + strrep(compose("%.0f", 100*R.W.peso_troca), ".", ",") + " %. Não é elegível se não cumprir as restrições no cenário adverso.";
         if R.W.elegivel(2), Q.frase = extractBefore(Q.frase, " Não é"); end
+    case 15, q = folha("PC1", "Hélice: ");  q.txt = q.txt(3:8,:);  por(q, 1:4, ["" "140px" "140px" "90px"], 1, "Hélice");
+        q = folha("PC1", "Topo da subida");  por(q, 1:4, ["" "160px" "130px" "110px"], 1, "Topo da subida, com a potência instalada");
+        Q.frase = "Eficiência adotada de " + num(R.H.usada(1), 2) + " em cruzeiro, inferior à máxima teórica de " + num(R.H.maxima(1), 2) + ".";
+    case 16, q = folha("PC2", "2. ");  por(q, [1 2 3 4 5 8], ["" "120px" "100px" "130px" "150px" "160px"]);
+        Q.frase = "Combustível da missão com SAF: " + num(R.A.comb(1), 0) + " kg, dos quais " + num(R.A.comb_seg(4), 0) + " em cruzeiro.";
+    case 17, q = folha("PC2", "8. ");  q.txt = q.txt([3:5 6:11],:);  por(q, 1:3, ["" "130px" "110px"], 1, "Dimensões");
+        q = folha("PC2", "10. Tanque de LH₂: resist");  q.txt = q.txt([1:6 10 14],:);  por(q, 1:3, ["" "130px" "110px"], 1, "Resistência à pressão e índice");
+        Q.frase = "A parede tem " + num(R.Z.margem, 1) + " vezes a espessura mínima. Diâmetro externo: " + num(R.A.tq.De, 2) + " m.";
+    case 18, l5 = ["" "14%" "14%" "14%" "14%" "14%"];
+        q = folha("PC3", "6. Varrimento: ar");  q.cab(1) = "TIT (K)";  por(q, 1:6, l5, 1, "Ar mínimo na pá, em fração do gás");
+        q = folha("PC3", "6. Varrimento: cons");  q.cab(1) = "TIT (K)";  por(q, 1:6, l5, 1, "Consumo em cruzeiro com esse ar (g/kWh)");
+        q = folha("PC3", "6. Varrimento: melhor");  q.txt(end,:) = [];  por(q, 1:6, ["" "80px" "70px" "120px" "130px" "150px"], 1, "Melhor ponto de cada solução");
+        Q.frase = "O ponto do projeto consome mais " + num(100*(R.B.Bii.c(R.B.base20)/R.B.melhor(3,4) - 1), 1) + " % do que o mínimo, com um motor de menor dimensão.";
+    case 19, q = folha("PC3", "11. Circuito");  por(q, 1:5, ["" "150px" "110px" "100px" "150px"], 1, "Resistências em série");  [~, i] = max(R.Ct.R(1:5,2));
+        Q.frase = "Camada dominante: " + regexprep(minuscula(q.txt(i,1)), ': (.*)$', ' ($1)') + ", com " + num(100*R.Ct.R(i,2), 0) + " % da resistência total.";
+        q = folha("PC3", "11. Verif");  por(q, 1:5, ["" "110px" "110px" "110px" "90px"], 1, "Verificação do método");
+    case 20, q = folha("PC3", "8. ");  por(q, 1:4, ["" "130px" "140px" "90px"], 1, "Verificação do ar adotado");
+        Q.frase = "Ar do rotor no projeto: " + strrep(q.txt(7,2), "%", " %") + " do ar do compressor. Motores reais: " + strrep(q.txt(3,2), "%", "") + " a " + strrep(q.txt(4,3), "%", " %") + ".";
+        q = folha("PC3", "9. ");  por(q, 1:4, ["" "24%" "24%" "22%"], 1, "Soluções em motores reais desta dimensão");
+    case 21, q = folha("PC4", "Ponto de projeto do motor");  por(q, [1 4 5 2], ["" "130px" "130px" "100px"], 1, "Ciclo nos dois pontos de cálculo");
+        q = folha("PC4", "O que dimensiona");  por(q, [1 2 4 5], ["" "42%" "110px" "90px"], [1 2], "Condição que dimensiona cada parte");
+        Q.frase = "Consumo: " + num(R.C.cr.c, 1) + " g/kWh em cruzeiro e " + num(R.C.to.c, 1) + " na descolagem.";
+    case 22, q = folha("PC4", "Verificação independente");  por(q, [1 2 4 5 6], ["" "36%" "100px" "110px" "110px"], [1 2]);
+        Q.frase = "O ciclo ideal coincide com a solução exata. Breguet difere " + num(100*abs(R.C.d_breguet), 1) + " % no combustível de cruzeiro.";
+    case 23, q = folha("PC5", "4. ");  por(q, 1:4, ["" "130px" "130px" "90px"], 1, "Volume, energia e eficiência");
+        q = folha("PC5", "2. ");  q.txt(q.txt(:,2) == "", 2) = "-";  por(q, 1:4, ["" "130px" "130px" "90px"], 1, "Aquecimento do H₂ na descolagem");
+        Q.frase = "Eficiência global: " + num(100*R.I.eta(1), 1) + " % com SAF e " + num(100*R.I.eta(2), 1) + " % com LH₂.";
+    case 24, q = folha("PC5", "7. ");  por(q, 1:4, ["" "17%" "17%" "36%"], [1 4]);
+        n = sum(startsWith(q.txt(:,2), "Não"));  Q.frase = "A SAF cumpre todos os requisitos obrigatórios no caso central.";  if n > 0, Q.frase = "A SAF não cumpre " + n + " requisitos no caso central."; end
+    case 25, q = folha("PC6", "1. ");  por(q, 1:4, ["" "130px" "130px" "130px"]);  Q.frase = "Dados com incerteza: " + size(q.txt, 1) + ". Os três valores de cada um formam os cenários favorável, central e adverso.";
+    case 26, q = folha("PC6", "13. ");  q.txt(end,:) = [];  por(q, 1:4, ["" "120px" "200px" "150px"]);
+        Q.frase = "Valores dentro da gama de motores e aeronaves atuais: " + sum(q.txt(:,4) == "Real") + " de " + size(q.txt, 1) + ". Hipóteses para 2040: " + sum(q.txt(:,4) == "Hipótese 2040") + ".";
+    case 27, q = folha("PC6", "19. ");  q.txt(end,:) = [];  por(q, 1:4, ["" "150px" "170px" "150px"], 1, "Interações entre parâmetros");
+        q = folha("PC6", "16. ");  por(q, 1:4, ["" "90px" "170px" "190px"], 1, "Refinamentos do modelo");
+        Q.frase = "Na massa da SAF, as interações explicam " + num(100*(1 - R.U.fat.R2(1)), 1) + " % da variação: os efeitos somam-se.";
+    case 28, q = folha("PC7", "7. ");  por(q, 1:2, ["" "52%"], 1, "Solução recomendada");
+        q = folha("PC7", "8. ");  por(q, 1:3, ["" "110px" "52%"], [1 3], "Limiares que obrigam a rever a decisão");
+        Q.frase = "Arquitetura recomendada: " + R.W.escolha + ".";
+    case 29, q = folha("PC7", "3. ");  por(q, 1:4, ["" "25%" "25%" "25%"], 1, "Comparação das arquiteturas");
+        q = folha("PC7", "6. Mat");  por(q, 1:4, ["" "26%" "22%" "28%"], 1, "Evidência da maturidade");
+        Q.frase = "TRL: SAF " + R.d.w.TRL_saf + ", LH₂ " + R.d.w.TRL_lh2 + " e híbrida " + R.d.w.TRL_hib + ".";
+    case 30, q = folha("PC7", "9. ");  q.txt = q.txt(q.txt(:,9) ~= "",:);  por(q, 1:9, ["" "68px" "68px" "68px" "68px" "68px" "68px" "68px" "120px"], 1, "Pesos por método");
+        n = sum(q.txt(:,9) == "SAF");  Q.frase = "A SAF tem a maior pontuação em " + n + " de " + size(q.txt, 1) + " métodos, e é a única que cumpre as restrições no cenário adverso.";
+        if sum(R.W.elegivel) ~= 1 || ~R.W.elegivel(1), Q.frase = extractBefore(Q.frase, ", e é") + "."; end
+        q = folha("PC7", "Domínio da SAF");  q.txt(end,:) = [];  por(q, 1:2, ["" "220px"], 1, "Fração dos pesos favorável à SAF");
+    case 31, q = folha("PC3", "14. Robustez");  q.txt(end,:) = [];  por(q, 1:7, ["" "95px" "85px" "115px" "125px" "105px" "125px"], 1, "Uma hipótese alterada de cada vez");  x = numero(erase(q.txt(:,6), "%"));
+        Q.frase = "O ponto do projeto consome no máximo mais " + num(max(x), 1) + " % do que o melhor ponto de cada caso.";
+        q = folha("PC3", "14. Carga");  q.txt(end,:) = [];  q.cab(1) = "TIT (K)";  por(q, 1:6, ["" "14%" "14%" "14%" "14%" "14%"], 1, "Consumo em cruzeiro com o motor à carga exigida (g/kWh)");
 end
 Q.nome = L{k,2};  Q.mostra = L{k,3};  Q.ler = L{k,4};
 
@@ -77,5 +142,6 @@ if isempty(f), t = "Cumprem os " + n + " casos."; else, u = ["Não cumpre: " "N�
 end
 function x = numero(t), x = str2double(replace(regexprep(t, '[\s\x{A0}\x{202F}%]', ''), [",", "−"], [".", "-"])); end
 function t = minuscula(t), p = extractBefore(t, 3);  if strlength(t) > 2 && ~all(isstrprop(char(p), 'upper')), t = lower(extractBefore(t, 2)) + extractAfter(t, 1); end, end
+function t = num(x, c), t = replace(compose("%." + c + "f", x), [".", "-"], [",", "−"]); end
 function t = n0(x), t = strrep(compose("%.0f", x), "-", "−"); end
 function t = sinal(x, c), if nargin < 2, c = 1; end, t = replace(compose("%+." + c + "f", x), [".", "-"], [",", "−"]); end
