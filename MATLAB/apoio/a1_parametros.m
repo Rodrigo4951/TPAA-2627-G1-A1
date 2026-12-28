@@ -78,7 +78,7 @@ L = {
 't.n_furos'   'Número de furos retos de arrefecimento por pá.'
 't.d_furo'    'Diâmetro dos furos. A sua redução melhora o arrefecimento, mas dificulta o fabrico e aumenta o risco de obstrução.'
 't.nervuras'  'Razão entre a transferência de calor do furo e a de um furo liso. O valor 1 corresponde a furos lisos, usuais em motores desta dimensão.'
-'t.perfil'    'Razão entre a temperatura máxima do gás a meia altura da pá e a temperatura média. Aplicada apenas no caso adverso.'
+'t.perfil'    'Acréscimo da temperatura do gás a meia altura da pá, em fração da diferença entre a TIT e a temperatura do ar de arrefecimento. Aplicado apenas no caso adverso.'
 't.erro_h'    'Erro das correlações de convecção, aplicado no sentido desfavorável nos dois lados da pá. Apenas no caso adverso.'
 't.T_738'     'Temperatura máxima admissível da liga Inconel 738.'
 't.T_cmsx'    'Temperatura máxima admissível da liga adotada, CMSX-10.'

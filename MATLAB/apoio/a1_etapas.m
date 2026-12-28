@@ -42,7 +42,7 @@ L = {
 'massa, volume e energia totais das arquiteturas SAF e LH₂'
 'Somam-se as parcelas das etapas anteriores. Na arquitetura LH₂ acrescentam-se o sistema de alimentação e o permutador que aquece o hidrogénio de 20 K a 300 K.'
 'Modelo de dimensão zero (0D): a posição do tanque na aeronave não é definida.'
-'Balanço de massa linha a linha; interfaces e penalizações de integração; condições de exclusão da híbrida e da elétrica.'
+'Balanço de massa linha a linha; interfaces e penalizações de integração; condições de reabertura da híbrida e da elétrica.'
 
 'Incerteza'
 'Sensibilidade e robustez dos resultados face à incerteza dos dados'

@@ -120,7 +120,7 @@ L = {
 'Sensibilidade do combustível do ciclo'
 'Variação do combustível da missão com cada parâmetro do ciclo.'
 'Neste gráfico, valores positivos representam maior consumo.'
-'Predominam as eficiências da hélice, do compressor e da turbina. A TIT e o OPR são variáveis de projeto e não incertezas.'
+'Predominam as eficiências do compressor, da hélice e da turbina. A TIT e o OPR são variáveis de projeto e não incertezas.'
 'Combustível calculado com o ciclo do projeto, para análise de tendências. O balanço de massa utiliza o consumo real do PT6A-67D.'
 'c.npc c.npt m.np c.PCI c.TIT c.OPR'
 
@@ -136,7 +136,7 @@ L = {
 'Varrimento da SAF, cenário adverso'
 'Folga da SAF em função de cada parâmetro, com os restantes no valor adverso.'
 'Fundo verde: cumpre. Amarelo: folga inferior a 10 % da massa disponível. Vermelho: não cumpre.'
-'A folga só se torna negativa para uma massa específica do motor próxima da do GE H85, do L 410 NG.'
+'A folga só se torna negativa com uma massa específica do motor cerca de 19 % superior à adotada. O GE H85, do L 410 NG, excede esse valor.'
 'É a condição mais exigente: a variação de um parâmetro sobreposta ao cenário adverso.'
 'm.CD0 u.np_adv u.d_aer'
 
