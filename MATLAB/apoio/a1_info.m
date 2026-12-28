@@ -153,7 +153,7 @@ L = {
 'Consumo do ciclo com quatro modelos de propriedades dos gases, incluindo o Cantera.'
 'A análise quente é a adotada no projeto. A linha a tracejado é o CT7-5 real.'
 'A análise fria subestima o consumo por utilizar as propriedades do ar em todo o motor. A análise quente é conservadora face ao modelo de cp variável.'
-'Os valores do Cantera correspondem aos dados nominais e não acompanham a alteração dos parâmetros.'
+'O Cantera considera a dissociação dos gases, que o modelo de cp variável não inclui.'
 'c.cpg c.gg c.TIT c.OPR'
 
 'PC5'
@@ -241,13 +241,14 @@ L = {
 'Consumo do ponto do projeto acima do mínimo, com uma hipótese alterada de cada vez.'
 'Uma barra por hipótese. Quanto menor a barra, mais próximo do mínimo está o ponto do projeto.'
 'O limite do metal, a incerteza da convecção e a espessura do TBC têm o maior efeito, porque alteram o ar de arrefecimento necessário.'
-'Cálculo de robustez_escolha.m com os dados nominais: não acompanha os parâmetros em ensaio.'
+'Altera uma hipótese de cada vez: não mede o efeito de várias em simultâneo.'
 'c.TIT c.OPR t.T_lim t.erro_h t.t_tbc'};
 % Número de cada figura: etapa e posição. A ordem da lista acima é a ordem interna de a1_grafico
 num = ["1.1" "1.2" "2.1" "3.1" "4.1" "4.2" "6.1" "6.2" "6.8" "6.9" "7.1" "7.2" "6.3" "6.4" "6.5" ...
        "6.6" "6.7" "7.3" "4.3" "5.2" "2.2" "6.10" "2.3" "3.2" "6.11" "4.4" "7.4" "7.5" "5.1" "3.3"];
 c = {'grupo','titulo','mostra','ler','comp','nota','campos'};
 J = cell2struct(reshape(L, 7, []), c, 1);
-for k = 1:numel(J), J(k).num = num(k); end
+for k = 1:numel(J), J(k).num = num(k);  J(k).estudo = ""; end
+J(num == "4.3").estudo = "validar_cantera";  J(num == "3.3").estudo = "robustez_escolha";      % resultados fixos: a1_estudos
 I = J;
 end

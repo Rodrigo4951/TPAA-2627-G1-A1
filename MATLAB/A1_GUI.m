@@ -80,7 +80,7 @@ nomes = [(1:7) + ". " + string({et.aba}) "Explorar"];
 for k = 1:8, ab(k) = uitab(tg, 'Title', nomes(k), 'BackgroundColor', 'w'); end %#ok<AGROW>
 
 % Página das etapas: uma figura ou um quadro de cada vez, e os resultados ao lado
-pE = uigridlayout(g, [6 2], 'ColumnWidth', {'1x', 290}, 'RowHeight', {24, 36, 28, '1x', 38, 0}, 'Padding', [12 10 12 8], 'RowSpacing', 8, 'ColumnSpacing', 16, 'BackgroundColor', 'w');
+pE = uigridlayout(g, [7 2], 'ColumnWidth', {'1x', 290}, 'RowHeight', {24, 36, 28, '1x', 38, 0, 0}, 'Padding', [12 10 12 8], 'RowSpacing', 8, 'ColumnSpacing', 16, 'BackgroundColor', 'w');
 pE.Layout.Row = 4;  pE.Layout.Column = 2;
 go = uigridlayout(pE, [1 2], 'ColumnWidth', {'1x', 22}, 'Padding', 0, 'ColumnSpacing', 4, 'BackgroundColor', 'w');  go.Layout.Column = [1 2];
 to = uilabel(go, 'Text', '', 'FontSize', 15, 'FontWeight', 'bold');
@@ -99,6 +99,7 @@ bG = uibutton(gf, 'Text', 'Guardar', 'FontSize', 11, 'Tooltip', 'Guardar esta fi
 pf = uigridlayout(pE, [1 1], 'Padding', 0, 'BackgroundColor', 'w');  pf.Layout.Row = 4;  pf.Layout.Column = 1;     % esconder a caixa esconde também as curvas
 ax = uiaxes(pf);
 tl = uilabel(pE, 'Text', '', 'WordWrap', 'on', 'FontSize', 14, 'FontWeight', 'bold', 'VerticalAlignment', 'top');  tl.Layout.Row = 5;  tl.Layout.Column = 1;
+nt = uilabel(pE, 'Text', '', 'FontSize', 11, 'FontColor', [.35 .35 .35], 'VerticalAlignment', 'top', 'WordWrap', 'on');  nt.Layout.Row = 7;  nt.Layout.Column = 1;      % aviso de resultado fixo
 gr = uigridlayout(pE, [1 1], 'RowHeight', {'1x'}, 'Padding', 0, 'RowSpacing', 8, 'BackgroundColor', 'w');  gr.Layout.Row = [3 5];  gr.Layout.Column = 2;
 te = quadro_html(gr);
 
@@ -109,9 +110,10 @@ pX = [];  gx = [];  x1 = [];  x2 = [];  x3 = [];  x4 = [];  x5 = [];  x6 = [];  
 gi = [];  hi = [];                                      % explicações
 
 %% Legenda das cores
-gl = uigridlayout(g, [1 9], 'ColumnWidth', {14, 70, 14, 160, 14, 86, 14, 175, 22}, 'Padding', 0, 'ColumnSpacing', 5, 'BackgroundColor', cor.fundo);  gl.Layout.Row = 5;  gl.Layout.Column = 2;
+gl = uigridlayout(g, [1 10], 'ColumnWidth', {14, 58, 14, 150, 14, 76, 14, 160, 92, 22}, 'Padding', 0, 'ColumnSpacing', 5, 'BackgroundColor', cor.fundo);  gl.Layout.Row = 5;  gl.Layout.Column = 2;
 cl = [cor.estado; cor.mudou];  tx = ["✓ Cumpre" "! Cumpre, folga reduzida" "✗ Não cumpre" "Alterado face ao caso base"];
 for k = 1:4, uilabel(gl, 'Text', '', 'BackgroundColor', cl(k,:));  uilabel(gl, 'Text', tx(k), 'FontSize', 11); end
+uilabel(gl, 'Text', 'Parâmetro fixo', 'FontSize', 11, 'FontColor', [.5 .5 .5], 'FontAngle', 'italic');
 botaoInfo(gl, @() "cores");
 
 abrirEtapa();  atualizar();
@@ -138,11 +140,18 @@ if nargout > 0, varargout{1} = fig; end
         else                                            % só os que mais mudam a figura ou o quadro aberto
             c = "w.massa w.energia w.trl w.co2 w.TRL_lh2";  if sel(eA) == -8, c = "c.TIT c.OPR c.npc c.npt c.nn t.zeta m.P_esp"; elseif sel(eA) < -8, c = camposQuadro(eA); elseif sel(eA) < -4, c = "a.m_ref m.aeronave t.perfil t.zeta c.TIT m.CLmax u.np_adv"; end
             if sel(eA) > 0, c = string(info(sel(eA)).campos); end
+            if robusto(), c = camposQuadro(eA); end          % resultado fixo: mostram-se os da etapa
             idx = arrayfun(@(x) find(strcmp(P.campo, x)), split(c));
         end
+        t_ = "Parâmetros com maior efeito nesta figura";  if sel(eA) < 1, t_ = "Parâmetros com maior efeito neste quadro"; end
+        if robusto(), t_ = "Parâmetros da etapa (sem efeito no resultado fixo)"; end
+        dg.Items = [t_ grupos];
         if ~ismember(iP, idx), iP = idx(1); end
-        if dg.Value > 0, ge.RowHeight = {22, 26, '1x', 190, 34, 0}; else, ge.RowHeight = {22, 26, 24*numel(idx) + 30, 190, 34, '1x'}; end
+        if dg.Value > 0, ge.RowHeight = {22, 26, '1x', 240, 34, 0}; else, ge.RowHeight = {22, 26, 24*numel(idx) + 30, 250, 34, '1x'}; end
         marcar();
+    end
+    function s = robusto()                              % figura e quadro da robustez: nenhum parâmetro os altera
+        s = false;  if sel(eA) > 0, s = info(sel(eA)).estudo == "robustez_escolha"; elseif sel(eA) < -8, s = nomeQ(1 - sel(eA)) == "Robustez da TIT e do OPR"; end
     end
     function c = camposQuadro(e)                        % parâmetros de maior efeito nos quadros de casos
         v_ = ["m.P_esp m.CLmax m.np_v2 m.np_sub m.dCD m.CD0" "a.ig a.e_bat a.m_ref a.c_cr a.p_pil a.n_pil m.aeronave" "c.TIT c.OPR t.zeta t.t_tbc t.k_tbc t.perfil t.T_lim" "c.TIT c.OPR c.npc c.npt c.dp c.PCI t.zeta" "a.m_ref a.c_cr m.aeronave m.CD0 m.np" "u.np_adv u.ig_adv u.d_aer m.CD0 m.np a.c_cr" "w.massa w.energia w.trl w.co2 w.TRL_lh2 w.fe_saf w.fe_lh2"];
@@ -237,7 +246,7 @@ if nargout > 0, varargout{1} = fig; end
     function abrirEtapa()                               % pergunta e lista de figuras da etapa aberta
         to.Text = et(eA).objetivo;  n_ = figs{eA};  x = strings(1, numel(n_));
         for k_ = 1:numel(n_)
-            if n_(k_) < 1, x(k_) = nomeQ(1 - n_(k_)); else, x(k_) = "Fig. " + info(n_(k_)).num + "  " + info(n_(k_)).titulo; end
+            if n_(k_) < 1, x(k_) = "Quadro  " + nomeQ(1 - n_(k_)); else, x(k_) = "Fig. " + info(n_(k_)).num + "  " + info(n_(k_)).titulo; end
         end
         lg.Items = x;  lg.ItemsData = n_;  lg.Value = sel(eA);  desenharParametros();
         C = lerCenarios();  pE.RowHeight{2} = 36*~isempty(C);  gs.Visible = ~isempty(C);
@@ -288,7 +297,7 @@ if nargout > 0, varargout{1} = fig; end
         for k_ = 1:numel(C), bc(k_).BackgroundColor = [.96 .96 .96];  bc(k_).FontWeight = 'normal'; end
         if ~isempty(C), bc(cen(eA)).BackgroundColor = cor.mudou;  bc(cen(eA)).FontWeight = 'bold'; end
         gf.Visible = ~ha;  tl.Visible = ~ha;  if ~isempty(pC), pC.Visible = ha; end
-        pE.RowHeight{6} = 0;  if ~isempty(pK), pK.Visible = sel(eA) == -8 && ~ha; end
+        pE.RowHeight{6} = 0;  pE.RowHeight{7} = 0;  nt.Text = "";  if ~isempty(pK), pK.Visible = sel(eA) == -8 && ~ha; end
         if ha
             gr.Visible = 'off';  pf.Visible = 'off';  if ~isempty(tD), tD.Visible = 'off'; end
             pE.RowHeight{4} = '1x';  pE.RowHeight{5} = 38;  mostrarCenario();  if startsWith(chave, ["fig" "dec" "reg" "cen" "lin"]), mostrarInfo(atual()); end
@@ -303,6 +312,7 @@ if nargout > 0, varargout{1} = fig; end
             mostrarResultados();
             nG = n_;  i = a1_grafico(ax, nG, R);  ax.Toolbar.Visible = 'off';
             leitura = i.resultado + " " + i.leitura;  tl.Text = i.resultado;
+            if info(n_).estudo ~= "", nt.Text = a1_estudos(info(n_).estudo).nota;  p_ = fig.Position(3) < 1300;  pE.RowHeight{5} = 20 + 18*p_;  pE.RowHeight{7} = 18 + 14*p_; end      % janela pequena: duas linhas
         end
         if startsWith(chave, ["fig" "dec" "reg" "cen" "lin"]), mostrarInfo(atual()); end
     end
@@ -332,7 +342,8 @@ if nargout > 0, varargout{1} = fig; end
     function m = mapaAtual(), if isempty(mp), mp = a1_mapa(R); end, m = mp; end
     function mostrarCasos(k)                            % casos e métodos das folhas do Excel
         q_ = a1_quadros(R, mapaAtual(), k);  leitura = q_.frase;  tl.Text = q_.frase;
-        mostrarHTML(tD, q_.blocos, q_.frase, "Selecionar uma linha para ver as fórmulas, as fontes e as notas do Excel.");
+        n_ = "Selecionar uma linha para ver as fórmulas, as fontes e as notas do Excel.";  if q_.estudo ~= "", nt.Text = a1_estudos(q_.estudo).nota;  n_ = nt.Text + " " + n_; end
+        mostrarHTML(tD, q_.blocos, q_.frase, n_);
     end
     function q = registo(k)                             % 1 riscos, 2 limitações: o mesmo texto do Excel, com os valores do caso em ensaio
         if isempty(reg{k}), n_ = ["PC7_riscos" "PC7_limites"];  L = a1_folhas();  reg{k} = a1_folhas(mapaAtual(), find(L.folha == n_(k), 1)); end
@@ -369,6 +380,18 @@ if nargout > 0, varargout{1} = fig; end
     end
 
 %% ---------------------------------------------------------------- Explicações (botão "i"): ocupam o lugar dos parâmetros
+    function t = blocoEstudo(nome)                      % resultado fixo: a razão, no botão "i"
+        t = "";  if nome == "", return, end
+        E_ = a1_estudos(nome);  t = bloco("Resultado fixo", E_.nota + " " + E_.razao + " Não se deve a falta de referência. Só é necessário atualizá-lo se o caso base do projeto mudar: correr " + E_.script + ".m e substituir os valores guardados.");
+    end
+    function t = valoresFixos()                         % os dois tipos de valores fixos, para o botão "i"
+        c_ = ["unica" "requisito" "constante" "medido" "calculado"];  n_ = ["Sem gama publicada" "Requisito do Anexo A1" "Constante ou propriedade" "Medido em equipamento real" "Calculado pelo modelo"];
+        tp_ = arrayfun(@(i) gama(P.campo{i}).tipo, (1:height(P))');  t = "<h4>1. Parâmetros fixos</h4><p>A cinzento e itálico: não podem ser alterados. A razão consta da ficha de cada um. Selecionar um grupo para ver a lista.</p>";
+        for i_ = 1:5, m = ~livre & tp_ == c_(i_);  t = t + "<details><summary>" + n_(i_) + " (" + sum(m) + ")</summary><p>" + join(string(P.nome(m)), "; ") + ".</p></details>"; end
+        t = t + "<h4>2. Resultados fixos</h4><p>Três estudos feitos à parte com o caso base. Os parâmetros podem ser alterados, mas estes resultados não se atualizam. Não se deve a falta de referência.</p><table>";
+        for E_ = a1_estudos()', t = t + linha(E_.script, E_.razao); end
+        t = t + "</table>";
+    end
     function alternarInfo(c)
         if chave == c, fecharInfo(); else, mostrarInfo(c); end
     end
@@ -390,7 +413,7 @@ if nargout > 0, varargout{1} = fig; end
         if startsWith(c, "fig")
             q_ = info(str2double(extractAfter(c, 3)));
             t = "";  if c == "fig" + nG, t = bloco("Resultado", leitura); end
-            t = t + bloco("Descrição", q_.mostra) + bloco("Leitura", q_.ler) + bloco("Análise", q_.comp) + bloco("Limitações", q_.nota) ;
+            t = t + bloco("Descrição", q_.mostra) + bloco("Leitura", q_.ler) + bloco("Análise", q_.comp) + bloco("Limitações", q_.nota) + blocoEstudo(q_.estudo);
             return
         end
         if startsWith(c, "cen_")                        % razão, alterações e resultado de um cenário
@@ -432,7 +455,7 @@ if nargout > 0, varargout{1} = fig; end
         end
         if startsWith(c, "dec_qd")                      % quadro de casos: o que mostra e de onde vem
             k_ = str2double(extractAfter(c, 6));  q_ = a1_quadros(R, mapaAtual(), k_);
-            t = bloco("Descrição", q_.mostra) + bloco("Leitura", q_.ler) + bloco("Resultado", q_.frase) + bloco("Utilização", "A seleção de uma linha apresenta as fórmulas, as fontes e as notas.") + bloco("Origem", q_.origem + ".");  return
+            t = bloco("Descrição", q_.mostra) + bloco("Leitura", q_.ler) + bloco("Resultado", q_.frase) + bloco("Utilização", "A seleção de uma linha apresenta as fórmulas, as fontes e as notas.") + bloco("Origem", q_.origem + ".") + blocoEstudo(q_.estudo);  return
         end
         if startsWith(c, "lin_")                        % uma linha de um quadro de casos, com todas as colunas do Excel
             x = str2double(split(extractAfter(c, 4), "_"));  q_ = a1_quadros(R, mapaAtual(), x(1));  q_ = q_.det{x(2)};  i_ = min(x(3), size(q_.txt,1));  t = "<h4>" + q_.txt(i_,1) + "</h4><table>";
@@ -475,7 +498,7 @@ if nargout > 0, varargout{1} = fig; end
                     bloco("Leitura", "Folga positiva: limiar não atingido. Amarelo: folga reduzida. A última coluna indica a consequência de ultrapassar o limiar.") + ...
                     bloco("Análise", "Os parâmetros mais críticos são o TRL do LH₂, o peso do CO₂, a temperatura do metal da pá e a potência com um motor inoperativo.") + ...
                     bloco("Limitações", "Cada folga admite que os restantes parâmetros se mantêm constantes. O LH₂ só pode ser recomendado se também cumprir o limite de massa no cenário adverso.");
-            case "cores", t = bloco("Código de cores", "Verde: cumpre. Vermelho: não cumpre. Amarelo: cumpre com folga inferior a:") + "<table>" + ...
+            case "cores", t = valoresFixos() + bloco("Código de cores", "Verde: cumpre. Vermelho: não cumpre. Amarelo: cumpre com folga inferior a:") + "<table>" + ...
                     linha("Massa", "10 % da massa disponível (" + num(mg.massa,0) + " kg)") + linha("Volume", "10 % do limite (" + num(mg.vol,1) + " m³)") + linha("Potência", "5 % da exigida") + ...
                     linha("Metal da pá", "25 K") + linha("Pontuação", "0,05 pontos") + linha("Pesos", "5 pontos percentuais") + linha("TRL", "1 nível") + linha("Eficiência da hélice", "0,05") + "</table>" + ...
                     bloco("Cores nos gráficos", "Cada cor representa sempre a mesma grandeza, na interface e no Excel. O tom claro identifica a segunda condição, por exemplo o caso adverso.") + "<table>" + ...
@@ -488,7 +511,7 @@ if nargout > 0, varargout{1} = fig; end
                     "<h4>Coluna Diferença</h4><table>" + linha("Azul", "Valor alterado face ao caso base") + linha("Vermelho", "Valor em ensaio fora do limite") + linha("Independente", "O resultado não depende do parâmetro") + linha("Sem variação", "Existe dependência, mas o resultado não varia neste valor") + ...
                     linha("Não documentada", "É expectável uma dependência, sem relação quantificada nas fontes") + linha("*", "Variação parcial: uma das dependências não está documentada") + "</table>" + ...
                     bloco("Relações incluídas", "Eficiência do compressor em função da altura das pás; ar mínimo de arrefecimento; consumo real do PT6A-67D corrigido pelo ciclo à carga de cruzeiro; energia consumida pelo LH₂; massa do tanque em função da área e do isolamento. A soma dos pesos da decisão mantém-se igual a 1.") + ...
-                    bloco("Limitações", "Cada parâmetro varia apenas na gama documentada. Os requisitos, as constantes e os parâmetros sem gama publicada são fixos. No caso base, os valores coincidem com os do Excel. Os restantes casos são exploratórios e não alteram a decisão do projeto.");
+                    bloco("Limitações", "Cada parâmetro varia apenas na gama documentada. Os parâmetros sem gama aplicável são fixos e têm a indicação (fixo). A lista, por razão, está no botão i da legenda, ao fundo da janela. No caso base, os valores coincidem com os do Excel. Os restantes casos são exploratórios e não alteram a decisão do projeto.");
         end
     end
 
@@ -780,7 +803,7 @@ function t = linha(a, b), t = "<tr><td class=c>" + a + "</td><td>" + b + "</td><
 function virgula(a)
 for q = 'XY'
     t = string(a.([q 'TickLabel']));
-    if any(contains(t, '.')), a.([q 'Tick']) = a.([q 'Tick']);  a.([q 'TickLabel']) = strrep(t, '.', ','); end
+    if any(contains(t, ["." "-"])), a.([q 'Tick']) = a.([q 'Tick']);  a.([q 'TickLabel']) = strrep(strrep(t, '.', ','), '-', '−'); end
 end
 end
 

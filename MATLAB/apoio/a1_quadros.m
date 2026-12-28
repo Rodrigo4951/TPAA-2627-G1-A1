@@ -34,10 +34,10 @@ L = {
 7 "Recomendação e condições de revisão"      "Solução recomendada, com os valores que a definem, e limiares que obrigariam a rever a decisão."  "Cada limiar admite os restantes dados constantes."
 7 "Sustentabilidade, maturidade e operação"  "Comparação qualitativa das arquiteturas e evidência da maturidade de cada tecnologia."  "Só o TRL e a intensidade carbónica entram na pontuação."
 7 "Métodos de atribuição de pesos"           "Pesos obtidos da mesma ordem de importância por métodos diferentes, e fração dos pesos favorável à SAF."  "O rank-sum é o método adotado. Os restantes avaliam a dependência do método."
-3 "Robustez da TIT e do OPR"               "Ponto de menor consumo com uma hipótese alterada de cada vez, e consumo com o motor à carga exigida em cruzeiro."  "Cálculo de robustez_escolha.m com os dados nominais: não acompanha os parâmetros em ensaio."};
+3 "Robustez da TIT e do OPR"               "Ponto de menor consumo com uma hipótese alterada de cada vez, e consumo com o motor à carga exigida em cruzeiro."  "Quanto menor a diferença para o mínimo, mais robusta é a seleção da TIT e do OPR."};
 if nargin == 0, Q = cell2table(L, 'VariableNames', {'etapa','nome','mostra','ler'});  return, end
 
-Q.det = {};  F = a1_folhas();
+Q.det = {};  Q.estudo = "";  F = a1_folhas();
 switch k
     case 1, q = folha("PC1", "Verificação da potência");  m = q.txt(:,3) == "Cumpre" | q.txt(:,3) == "Não cumpre";  q.txt = q.txt(m & q.txt(:,2) ~= "" & q.txt(:,4) ~= "",:);
         por(q, 1:4, ["" "120px" "120px" "120px"]);  [~, i] = min(numero(q.txt(:,4)));  Q.frase = conta(q.txt, 1, 3) + " Menor folga: " + strrep(q.txt(i,4), "%", " %") + " (" + minuscula(q.txt(i,1)) + ").";
@@ -101,7 +101,7 @@ switch k
     case 25, q = folha("PC6", "1. ");  por(q, 1:4, ["" "130px" "130px" "130px"]);  Q.frase = "Dados com incerteza: " + size(q.txt, 1) + ". Os três valores de cada um formam os cenários favorável, central e adverso.";
     case 26, q = folha("PC6", "13. ");  q.txt(end,:) = [];  por(q, 1:4, ["" "120px" "200px" "150px"]);
         Q.frase = "Valores dentro da gama de motores e aeronaves atuais: " + sum(q.txt(:,4) == "Real") + " de " + size(q.txt, 1) + ". Hipóteses para 2040: " + sum(q.txt(:,4) == "Hipótese 2040") + ".";
-    case 27, q = folha("PC6", "19. ");  q.txt(end,:) = [];  por(q, 1:4, ["" "150px" "170px" "150px"], 1, "Interações entre parâmetros");
+    case 27, Q.estudo = "analise_total";  q = folha("PC6", "19. ");  q.txt(end,:) = [];  i = startsWith(q.txt(:,1), ["Ciclo" "Pá"]);  q.txt(i,1) = q.txt(i,1) + " (caso base)";  por(q, 1:4, ["" "150px" "170px" "150px"], 1, "Interações entre parâmetros");
         q = folha("PC6", "16. ");  por(q, 1:4, ["" "90px" "170px" "190px"], 1, "Refinamentos do modelo");
         Q.frase = "Na massa da SAF, as interações explicam " + num(100*(1 - R.U.fat.R2(1)), 1) + " % da variação: os efeitos somam-se.";
     case 28, q = folha("PC7", "7. ");  por(q, 1:2, ["" "52%"], 1, "Solução recomendada");
@@ -114,7 +114,7 @@ switch k
         n = sum(q.txt(:,9) == "SAF");  Q.frase = "A SAF tem a maior pontuação em " + n + " de " + size(q.txt, 1) + " métodos, e é a única que cumpre as restrições no cenário adverso.";
         if sum(R.W.elegivel) ~= 1 || ~R.W.elegivel(1), Q.frase = extractBefore(Q.frase, ", e é") + "."; end
         q = folha("PC7", "Domínio da SAF");  q.txt(end,:) = [];  por(q, 1:2, ["" "220px"], 1, "Fração dos pesos favorável à SAF");
-    case 31, q = folha("PC3", "14. Robustez");  q.txt(end,:) = [];  por(q, 1:7, ["" "95px" "85px" "115px" "125px" "105px" "125px"], 1, "Uma hipótese alterada de cada vez");  x = numero(erase(q.txt(:,6), "%"));
+    case 31, Q.estudo = "robustez_escolha";  q = folha("PC3", "14. Robustez");  q.txt(end,:) = [];  por(q, 1:7, ["" "95px" "85px" "115px" "125px" "105px" "125px"], 1, "Uma hipótese alterada de cada vez");  x = numero(erase(q.txt(:,6), "%"));
         Q.frase = "O ponto do projeto consome no máximo mais " + num(max(x), 1) + " % do que o melhor ponto de cada caso.";
         q = folha("PC3", "14. Carga");  q.txt(end,:) = [];  q.cab(1) = "TIT (K)";  por(q, 1:6, ["" "14%" "14%" "14%" "14%" "14%"], 1, "Consumo em cruzeiro com o motor à carga exigida (g/kWh)");
 end

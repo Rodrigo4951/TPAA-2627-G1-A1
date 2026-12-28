@@ -63,7 +63,7 @@ switch n
         h(1) = plot(ax, g.P, g.m, 'o', 'MarkerSize', 9, 'MarkerFaceColor', cor.real, 'MarkerEdgeColor', bo);
         h(2) = plot(ax, xx, polyval(g.coef, xx), '--', 'Color', cor.real, 'LineWidth', 1.5);
         h(3) = plot(ax, g.P_nosso, g.m_nosso, 'd', 'MarkerSize', 11, 'MarkerFaceColor', tinta, 'MarkerEdgeColor', bo);
-        dx = [20 20 -20 20 20];  al = {'left','left','right','left','left'};
+        dx = [20 20 -20 20 20];  al = {'left','left','right','left','left'};  j = g.nomes == "GE H85";  dx(j) = -20;  al{j} = 'right';      % à esquerda, para não cruzar a reta
         for i = 1:5, text(ax, g.P(i)+dx(i), g.m(i), g.nomes(i), 'FontSize', 10, 'HorizontalAlignment', al{i}, 'Color', tinta); end
         text(ax, 1000, 170, "massa = " + vg(g.coef(2),1) + " + " + vg(g.coef(1),4) + "·P     R² = " + vg(g.R2,2), 'FontSize', 11, 'Color', [.35 .35 .35]);
         xlabel(ax, 'Potência máxima (kW)');  ylabel(ax, 'Massa seca (kg)');  ylim(ax, [140 440]);  xlim(ax, xx);
@@ -149,7 +149,7 @@ switch n
         for i = 1:4, b(i).FaceColor = cc(i,:);  rotulo(b(i).XEndPoints, y(i,:), strrep(compose("%.0f", y(i,:)), '.', ',')); end
         h = plot(ax, [1.6 2.4], d.c.c_real*[1 1], '--', 'Color', cor.real, 'LineWidth', 2.5);
         categorias(["Cruzeiro" "Descolagem"]);  ylabel(ax, 'Consumo do ciclo (g/kWh)');  ylim(ax, [0 1.3*d.c.c_real]);
-        legend(ax, [b h], {'Análise fria','Análise quente (adotada)','cp variável','Cantera (dados nominais)','CT7-5 real'}, 'Location', 'northwest', 'Box', 'on', 'Color', 'w', 'EdgeColor', [.7 .7 .7]);
+        legend(ax, [b h], {'Análise fria','Análise quente (adotada)','cp variável','Cantera (caso base)','CT7-5 real'}, 'Location', 'northwest', 'Box', 'on', 'Color', 'w', 'EdgeColor', [.7 .7 .7]);
         L = "Face ao cp variável, a análise quente apresenta mais " + vg(100*X.erro_quente(1),1) + " % em cruzeiro e " + vg(100*X.erro_quente(2),1) + " % na descolagem.|É uma opção conservadora. Com cp variável, o consumo é " + f0(-100*X.d_real) + " % inferior ao do CT7-5.";
     case 20
         d2 = d;  d2.a.f_H2 = 1;  R2 = a1_modelo(d2);
@@ -164,7 +164,7 @@ switch n
         Z = R.Z;
         h(1) = linha(Z.volume, Z.evapora, cor.lh2, 'o');  h(2) = linha(Z.volume_adv, Z.evapora, cor.lh2_c, 's');
         h(3) = xline(ax, d.m.V_lim, '--', 'Color', cor.lim, 'LineWidth', 1.5);
-        text(ax, Z.volume, Z.evapora + 0.35, string(Z.isol) + " mm", 'HorizontalAlignment', 'right', 'FontSize', 10, 'Color', tinta);
+        text(ax, Z.volume - 0.12, Z.evapora - 0.4, string(Z.isol) + " mm", 'HorizontalAlignment', 'right', 'FontSize', 10, 'Color', tinta);
         xlabel(ax, 'Volume do tanque (m³)');  ylabel(ax, 'H₂ evaporado (kg/h)');  ylim(ax, [0 1.15*max(Z.evapora)]);  xlim(ax, [3.5 max(10, 1.03*max(Z.volume_adv))]);
         legend(ax, h, {'Cenário central','Cenário adverso','Limite de volume'}, 'Location', 'northeast', 'Box', 'on', 'Color', 'w', 'EdgeColor', [.7 .7 .7]);
         ev = interp1(Z.isol, Z.evapora, min(max(d.a.isol,50),300));
@@ -207,7 +207,12 @@ switch n
     case 25
         J = R.J;  y = [J.ganha(1:4); J.ganha(5:8)]';
         b = bar(ax, 1:4, y, 0.75, 'EdgeColor', bo);  b(1).FaceColor = cor.saf;  b(2).FaceColor = cor.saf_c;
-        for i = 1:2, rotulo(b(i).XEndPoints, y(:,i)', string(y(:,i)')); end
+        for i = 1:2
+            for k = 1:4                                     % junto à linha das 128, o número fica dentro da barra
+                if y(k,i) > 110, text(ax, b(i).XEndPoints(k), y(k,i) - 2, string(y(k,i)), 'HorizontalAlignment', 'center', 'VerticalAlignment', 'top', 'FontSize', 10, 'Color', [1 1 1]*(i == 1));
+                else, rotulo(b(i).XEndPoints(k), y(k,i), string(y(k,i))); end
+            end
+        end
         categorias("SAF " + strrep(compose("%.1f", J.FE(:,1)'), '.', ',') + ", LH₂ " + strrep(compose("%.1f", J.FE(:,2)'), '.', ','));
         h = yline(ax, 128, '--', 'Color', tinta, 'LineWidth', 1.5);  ylim(ax, [0 175]);
         xlabel(ax, 'CO₂e de ciclo de vida (g/MJ)');  ylabel(ax, 'Combinações em que a SAF é selecionada');
@@ -256,10 +261,12 @@ switch n
         barh(ax, 1:k, y, 0.7, 'FaceColor', cor.motor, 'EdgeColor', bo);  ax.YDir = 'reverse';  yticks(ax, 1:k);  yticklabels(ax, rb.hipotese);  ylim(ax, [0.3 k+0.7]);
         text(ax, y + 0.02, 1:k, strrep(compose('%.1f', y), '.', ','), 'VerticalAlignment', 'middle', 'FontSize', 10, 'Color', tinta);
         xlim(ax, [0 1.15*max(y)]);  xlabel(ax, 'Consumo do ponto do projeto acima do mínimo (%)');
-        L = "O ponto do projeto consome no máximo mais " + vg(max(y),1) + " % do que o mínimo.|O caudal de ar é inferior em " + f0(-max(rb.motor_pct)) + " a " + f0(-min(rb.motor_pct)) + " %, logo o motor é mais pequeno. Dados nominais: 1450 K e OPR 20.";
+        L = "O ponto do projeto consome no máximo mais " + vg(max(y),1) + " % do que o mínimo.|O caudal de ar é inferior em " + f0(-max(rb.motor_pct)) + " a " + f0(-min(rb.motor_pct)) + " %, logo o motor é mais pequeno.";
 end
 hold(ax, 'off');
 virgulas(ax);
+sinal = @(t) regexprep(t, '(?<![\w,.])-(?=\d)', '−');  L = sinal(string(L));       % o mesmo sinal de menos em toda a interface
+for h = findobj(ax, 'Type', 'text')', h.String = sinal(h.String); end
 p = split(string(L), "|");  p(end+1) = "";
 info.num = I(n).num;  info.titulo = string(I(n).titulo);  info.resultado = p(1);  info.leitura = p(2);
 
@@ -276,7 +283,7 @@ info.num = I(n).num;  info.titulo = string(I(n).titulo);  info.resultado = p(1);
         h = plot(ax, x, y, ['-' q], 'Color', c, 'LineWidth', 1.5, 'MarkerFaceColor', c, 'MarkerEdgeColor', bo, 'MarkerSize', 7);
     end
     function tornado(X, nm, eixo, maisEmelhor)
-        k = size(X,1):-1:1;
+        [~, k] = sort(max(X,[],2) - min(X,[],2));  k = k';           % a de maior efeito fica no topo
         h1 = barh(ax, 1:numel(k), X(k,1), 0.7, 'FaceColor', cor.escuro, 'EdgeColor', bo);
         h2 = barh(ax, 1:numel(k), X(k,2), 0.7, 'FaceColor', cor.claro, 'EdgeColor', bo);
         g = 0.015*max(abs(X(:)));
@@ -308,10 +315,14 @@ end
 
 function t = maior(X, nm), [~, i] = max(max(X,[],2) - min(X,[],2)); t = nm(i); end
 function virgulas(ax)
-% Vírgula decimal também nos eixos
+% Vírgula decimal e sinal de menos também nos eixos
 for q = 'XY'
     t = string(ax.([q 'TickLabel']));
-    if any(contains(t, '.')) && ~any(contains(t, lettersPattern))
+    if any(contains(t, lettersPattern)), continue, end
+    if any(contains(t, '-'))                                % marcas definidas pelos limites, para não dependerem do tamanho da janela
+        l = ax.([q 'Lim']);  s = diff(l)/10;  p = 10^floor(log10(s));  s = p*min([1 2 5 10] + 100*([1 2 5 10]*p < 0.999*s));  v = ceil(l(1)/s - 1e-9)*s:s:l(2);  v(abs(v) < s/1e6) = 0;
+        ax.([q 'Tick']) = v;  ax.([q 'TickLabel']) = strrep(strrep(compose('%g', round(v, 6)), '.', ','), '-', '−');
+    elseif any(contains(t, '.'))
         ax.([q 'Tick']) = ax.([q 'Tick']);  ax.([q 'TickLabel']) = strrep(t, '.', ',');
     end
 end

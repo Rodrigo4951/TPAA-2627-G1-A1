@@ -92,7 +92,7 @@ A decisão aplica primeiro as restrições de massa e volume. A pontuação só 
 | Cinco motores com dados publicados | Erro até 3,2 % nos três motores de teste, depois da calibração | PC4, linhas 132 e 190 |
 | Beechcraft 1900D, aeronave de 19 lugares | Combustível por km e por tonelada de MTOM: +6 % | PC6, secção 13 |
 
-Três estudos correm à parte do caso nominal, porque demoram mais ou exigem outro programa. Os resultados estão no Excel e na GUI:
+Três estudos correm à parte do caso nominal, porque demoram mais ou exigem outro programa. Usam o caso base, pelo que não acompanham os parâmetros alterados na GUI. Os resultados estão no Excel e na GUI:
 
 | Comando | Objetivo | Resultado |
 |---|---|---|
