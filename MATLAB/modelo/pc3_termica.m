@@ -33,8 +33,10 @@ T.Ts    = T.to.Ts;                                              % K, superfície
 T.phi_min = (c.TIT - t.T_lim)./(c.TIT - T.Tc);                  % [cruzeiro descolagem], Anexo, secção 10
 T.phi     = (c.TIT - T.Tm)/(c.TIT - T.Tc(2));                   % obtida, na descolagem
 T.phi_cr  = (c.TIT - T.cr.Tm)/(c.TIT - T.Tc(1));
+Tga = c.TIT + t.perfil*(c.TIT - T.Tc(2));                       % K, gás do caso adverso
 T.cumpre  = veredicto(T.Tm <= t.T_lim);
 T.Tm_adv  = [b2.T_rel i2.Tm b2.Tm];
+T.phi_adv = [Tga - t.T_lim, Tga - T.Tm_adv(3)]/(Tga - T.Tc(2)); % [mínima obtida], caso adverso
 T.cumpre_adv = veredicto(T.Tm_adv <= t.T_lim);
 T.Tm_cr   = [t.f_rel*c.TIT i3.Tm T.cr.Tm];
 fr = (Tr - T.Tm)/(Tr - T.Tc(2));                                % fração arrefecida, com os mesmos caudais

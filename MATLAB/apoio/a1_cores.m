@@ -23,5 +23,6 @@ c.escuro = h('4D4D4D');  c.claro = h('BFBFBF');
 c.lim = h('B00000');  c.tinta = [.1 .1 .1]; c.bordo = [.25 .25 .25];
 c.estado = [h('C6E5C3'); h('FFE89A'); h('F4B6B0')];                     % cumpre · folga curta · não cumpre
 c.mudou  = h('D6E6F7');                                                 % alterado face à base
+c.relev  = [h('A9BACB'); h('DDE5EC')];                                   % relevância elevada · moderada (riscos e limitações)
 c.fundo  = [.94 .94 .94];  c.barra = h('DDE1E6');
 end

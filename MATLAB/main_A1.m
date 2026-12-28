@@ -15,6 +15,14 @@ for i = 1:height(T)
 end
 fprintf('\nArquitetura recomendada: %s (pontuação %.3f)\n', R.W.escolha, max([R.W.pont(1, R.W.nomes == R.W.escolha) NaN]));
 
+%% Riscos e limitações de relevância elevada (registos completos nas folhas 7.1 e 7.2)
+mapa = a1_mapa(R);  L = a1_folhas();  t = ["Riscos" "Limitações"];  n = ["PC7_riscos" "PC7_limites"];
+for k = 1:2
+    q = a1_folhas(mapa, find(L.folha == n(k), 1));  m = q.txt(:,10) == "Elevada";
+    fprintf('\n%s: %d (relevância elevada: %d)\n', t(k), numel(m), sum(m));
+    fprintf('  %s  %s\n', [q.txt(m,1) q.txt(m,1+k)]');
+end
+
 %% Gráficos: um por janela, pela ordem das etapas (Fig. 4.2 = segunda figura da PC4)
 I = a1_info();  [~, ordem] = sort(cellfun(@(s) str2double(split(s,'.'))'*[100; 1], cellstr([I.num])));
 for n = ordem

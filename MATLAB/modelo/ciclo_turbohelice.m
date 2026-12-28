@@ -9,6 +9,7 @@ cpa = e.ga*e.R/(e.ga-1);   kg = (e.gg-1)/e.gg;
 s.V0 = e.M*sqrt(e.ga*e.R*e.T0);
 s.T2 = e.T0*(1 + (e.ga-1)/2*e.M^2);
 s.p2 = e.p0*(s.T2/e.T0)^(e.ga/(e.ga-1));
+if isfield(e,'pid'), s.p2 = s.p2*e.pid; end                     % perda na admissão: só nas hipóteses alternativas
 
 % 2 -> 3  compressor
 s.T3 = s.T2*e.OPR^((e.ga-1)/(e.ga*e.npc));

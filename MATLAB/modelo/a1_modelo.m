@@ -14,6 +14,7 @@ R.A  = pc2_screening(d, R.M, R.K);                      % PC2 quatro arquitetura
 R.B  = pc3_varrimento(d, R.M);                          % PC3 que TIT, OPR e arrefecimento?
 R.C  = pc4_ciclo(d, R.M, R.A);                          % PC4 ciclo do motor
 R.T  = pc3_termica(d, R.M, R.C);                        % PC3 os furos arrefecem a pá?
+R.Ct = pc3_circuito(d, R.T);                            % PC3 resistências, revestimento e eficácia
 R.S  = pc4_tendencias(d, R.M, R.C, R.B);                % PC4 um dado de cada vez
 R.X  = pc4_cp_variavel(d, R.M, R.C, R.S);              % PC4 cp variável, com SAF e com H₂
 R.Q  = pc3_consequencias(d, R.C, R.S, R.B);             % PC3 custo do arrefecimento
@@ -30,4 +31,7 @@ R.L  = carga_parcial(e, R.M.P_cr/(R.V.fracao*R.M.P_inst));   % PC4 cruzeiro com 
 R.N  = pc7_metodos(R.W);                               % PC7 e com outra forma de pontuar?
 R.O  = pc7_pesos(d, R.W);                               % PC7 de onde vêm os pesos?
 R.J  = pc7_multi(d, R);                                 % PC6 a decisão com tudo a variar
+R.Cal = calibracao_ciclo(d, R);                         % PC4 calibração com motores reais
+R.Sn = sensibilidade_normalizada(d, R);                 % PC6 S*, por diferenças centrais
+R.E  = pc7_riscos(R);                                   % PC7.1 e PC7.2 riscos e limitações
 end

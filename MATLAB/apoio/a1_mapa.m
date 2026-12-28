@@ -1,7 +1,7 @@
 function mapa = a1_mapa(R)
 %A1_MAPA  Liga cada célula calculada do Excel ao valor correspondente do MATLAB.
 %   mapa('PC1!B45') devolve a potência no veio em cruzeiro, em W.
-%   Serve para comparar com o Excel (validar_excel) e para a GUI mostrar as folhas.
+%   Serve para a GUI mostrar os quadros das folhas com os valores do caso em ensaio.
 mapa = containers.Map('KeyType','char','ValueType','any');
 d=R.d; M=R.M; K=R.K; A=R.A; T=R.T; C=R.C; S=R.S; Q=R.Q; I=R.I; V=R.V; U=R.U; W=R.W;
 m=d.m; a=d.a; c=d.c; t=d.t;
@@ -203,6 +203,17 @@ poe('B43',W.peso_troca); poe('B46:F49',W.co2_int);
 poe('B73',W.peso_troca); poe('B74',M.P_inst/1000); poe('B76',I.total(1)); poe('B77',I.m_desc(1)); poe('B78',I.volume(1)); poe('B79',I.E_in(1)); poe('B81',W.CO2(1));
 poe('B135:D139',traco(R.N.pont)); poe('F135:F139',R.N.melhor);
 poe('B87:B93',[r.np W.peso_troca W.TRL_min r.ig A.pack_min_e r.consumo r.kgkW]');
+
+%% PC7.1 e PC7.2
+F = 'PC4';  q = R.Cal;  poe('Q192:S196',q.desvio); poe('Q197:S197',q.pior); poe('R200:R201',[q.fixo q.origem]'); poe('S201',q.declive); poe('R213:S216',q.alt); poe('Q204:S208',q.projeto);
+F = 'PC4_sens';  poe('B89:X116',R.S.X(41:68,:)); poe('B120:X122',R.S.X(69:71,:)); poe('B126:N127',R.Cal.ciclo);
+F = 'PC6';  poe('B244:D249',R.Sn.massa); poe('B252:D258',R.Sn.ciclo);
+F = 'PC3';  poe('D88:D89',T.phi_adv');
+q = R.Ct;  poe('B166:E171',q.R); poe('B174:D176',q.verif); poe('C180:E180',[t.t_tbc*1000 t.k_tbc t.T_tbc]); poe('C181:D181',q.lig); poe('C182:E182',[t.t_w*1000 t.k_cmsx t.T_cmsx]);
+poe('B185:C189',q.alt); poe('D185:D189',q.alt_cumpre); poe('E185:E189',q.alt_folga); poe('A194:A200',q.z); poe('B194:D200',q.phi); poe('E194:E200',q.phi_cumpre); poe('B201:D201',[T.phi_min(2) T.phi_adv(1) t.T_lim]);
+F = 'PC7_riscos';  poe('C30:E32',R.E.matriz);  e = R.E.risco;  poe('F5:G18',[e.valor e.limiar]); poe('H5:J18',[e.prob e.sev e.rel]);
+F = 'PC7_limites';  e = R.E.lim;  v = [num2cell(e.efeito) num2cell(e.limiar)];  v(isnan([e.efeito e.limiar])) = {'Não quantificado'};
+q = e.sentido == "Conservador";  v(q,2) = {'Não aplicável'};  poe('E5:F26',[e.sentido e.ambito]); poe('H5:I26',v); poe('J5:J26',e.rel);
 
 F = 'Gráficos';
 g = U.reta;  poe('V52',g.P_nosso); poe('W52',g.m_nosso); poe('V57:V61',[g.coef g.R2 g.m_reta g.dif]');

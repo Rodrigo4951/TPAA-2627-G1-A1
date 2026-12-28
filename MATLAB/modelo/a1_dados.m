@@ -82,16 +82,16 @@ L = {
 'a.n_pil2'    0.62    '-'       0.39   0.62   'PC2!E114' 'Pilha, máximo do Anexo: eficiência'        'Anexo A1, secção 6'
 'a.p_arr'     4.77    'kW/kg'   4.77   20     ''         'Arrefecimento elétrico: calor por massa'   'Nozinski et al. [33]'
 % ------------------------------------------------------------------ PC3 · térmica da pá
-'t.T_lim'     1200    'K'       1172   1323   'PC3!B12'  'Temperatura limite do metal'               'Bermperis et al. [5]; Erickson [42]'
+'t.T_lim'     1200    'K'       1172   1323   'PC3!B12'  'Temperatura limite do metal'               'Limite de projeto: Erickson [42], Schneider [44]; Bermperis et al. [5], estator'
 't.zeta'      0.045   '-'       0      0.05   'PC3!B13'  'Ar de arrefecimento (fração do gás)'       'Decisão de projeto (varrimento da PC3)'
 't.t_w'       0.00064 'm'       NaN    NaN    'PC3!B14' 'Parede entre o furo e o gás'              'Haas e Kofskey [47], fig. 1'
-'t.t_tbc'     0.00015 'm'       0      0.0003 'PC3!B16' 'Espessura do TBC'                          'Sourmail [48]: 100 a 200 µm'
-'t.k_tbc'     1       'W/(m·K)' 1      1.54   'PC3!B17'  'Condutividade do TBC'                      'Boyle [46]'
+'t.t_tbc'     0.00015 'm'       0      0.0003 'PC3!B16' 'Espessura do TBC (YSZ)'                    'Sourmail [48]: 100 a 200 µm; TFE731: 125 µm [107]'
+'t.k_tbc'     1       'W/(m·K)' 1      1.54   'PC3!B17'  'Condutividade do TBC (YSZ)'                'Boyle [46]; Qiao et al. [108]: 1,05'
 't.T_tbc'     1523    'K'       NaN    NaN    'PC3!B18'  'Temperatura limite do TBC'                 'Carvalho et al. [45]'
 't.n_furos'   10      '-'       8      12     'PC3!B19'  'Furos por pá'                              'Decisão de projeto'
 't.d_furo'    0.0009  'm'       0.00076 0.001  'PC3!B20' 'Diâmetro dos furos'                       'Decisão de projeto; mínimo de fabrico 0,76 mm [49]'
 't.nervuras'  1       '-'       NaN    NaN    'PC3!B21'  'Interior dos furos (1 = lisos)'            'Bevilacqua e Lightfoot [50]'
-'t.perfil'    0.10    '-'       0.04   0.15   'PC3!B23'  'Perfil de temperatura do combustor (adverso)' 'Hipótese; publicado: 0,04 a 0,15 [51] [52]'
+'t.perfil'    0.10    '-'       0.04   0.145  'PC3!B23'  'Perfil de temperatura do combustor (adverso)' 'Hipótese; publicado: 0,04 a 0,145 [51] [52]'
 't.erro_h'    0.25    '-'       0      0.25   'PC3!B24'  'Erro das correlações de convecção (adverso)'  'Incropera [53]: até 25 %'
 't.T_738'     1253    'K'       NaN    NaN    'PC3!B120'  'Limite do Inconel 738'                     'Wang et al. [55]'
 't.T_cmsx'    1323    'K'       NaN    NaN    'PC3!C120'  'Limite do CMSX-10'                         'Carvalho et al. [45]'
@@ -102,16 +102,16 @@ L = {
 't.SOT'       1350    'K'       1350   1450   'PC3!B132'  'Temperatura à saída do estator (mín.)'     'Hipótese do grupo'
 % ------------------------------------------------------------------ PC4 · ciclo
 'c.TIT'       1450    'K'       1369   1900   'PC4!B11'  'TIT'                                       'Varrimento da PC3; motores da classe: Strack [40]'
-'c.OPR'       20      '-'       10.6   45     'PC4!B12'  'OPR'                                       'Anexo A1, secção 7; Startsev et al. [68]'
-'c.npc'       0.87    '-'       0.84   0.92   'PC4!B7'   'Eficiência politrópica do compressor'      'Andriani et al. [41]'
-'c.npt'       0.89    '-'       0.85   0.94   'PC4!B8'   'Eficiência politrópica da turbina'         'Bermperis et al. [5]'
+'c.OPR'       20      '-'       10.6   45     'PC4!B12'  'OPR'                                       'Varrimento da PC3; Anexo A1, secção 7 (20 a 45)'
+'c.npc'       0.87    '-'       0.84   0.92   'PC4!B7'   'Eficiência politrópica do compressor'      'Andriani et al. [41], tabela 1; mínimo do Anexo A1'
+'c.npt'       0.89    '-'       0.85   0.94   'PC4!B8'   'Eficiência politrópica da turbina'         'Mínimo do Anexo A1, secção 7; Bermperis et al. [5]: 0,885'
 'c.dp'        4       '%'       2      6      'PC4!B9'   'Perda de pressão no combustor'             'Anexo A1, secção 7'
-'c.nb'        0.99    '-'       0.99   0.999  'PC4!B13'  'Eficiência de combustão'                   'Erk [69]'
-'c.nm'        0.99    '-'       0.98   0.99   'PC4!B4'   'Eficiência mecânica'                       'Erk [69]'
+'c.nb'        0.99    '-'       0.99   0.999  'PC4!B13'  'Eficiência de combustão'                   'Anexo A1, secção 6'
+'c.nm'        0.99    '-'       0.98   0.99   'PC4!B4'   'Eficiência mecânica'                       'Anexo A1, secção 6'
 'c.ncx'       0.99    '-'       NaN    NaN    'PC4!B15'  'Eficiência da caixa redutora'              'Spinelli et al. [1]'
 'c.nn'        0.98    '-'       0.95   0.995  'PC4!B10'  'Eficiência da tubeira'                     'Anexo A1, secção 7'
 'c.PCI'       43      'MJ/kg'   41     44     'PC4!B5'   'PCI do SAF'                                'Anexo A1, secção 6 (41 a 44)'
-'c.rho'       750     'kg/m³'   730    820    'PC4!B6'   'Densidade do SAF'                          'ASTM D7566 [18]'
+'c.rho'       750     'kg/m³'   730    820    'PC4!B6'   'Densidade do SAF'                          'ASTM D7566 [18], em Kurzawska-Pietrowicz et al. [17]'
 'c.cpg'       1148    'J/(kg·K)' NaN    NaN    'PC4!B16'  'cp dos gases quentes'                      'Saravanamuttoo et al. [66], cap. 2'
 'c.gg'        1.333   '-'       NaN    NaN    'PC4!B17'  'γ dos gases quentes'                       'Saravanamuttoo et al. [66], cap. 2'
 'c.Tref'      298.15  'K'       NaN    NaN    'PC4!B18'  'Temperatura de referência do PCI'          'Definição (25 °C)'
@@ -129,10 +129,10 @@ L = {
 'l.q_perm'    20      'kW/kg'   20     35     'PC5!B8'   'Permutador: calor por massa'               'FlyZero (gestão térmica) [79], p. 7'
 'l.p_serv'    2.08    'bar'     1.77   2.08   'PC2!B128' 'Tanque: pressão máxima de serviço'         'Tzoumakis et al. [13], secção 4.2'
 'l.f_prova'   1.5     '-'       NaN    NaN    'PC2!B129' 'Tanque: fator de prova'                    'Tzoumakis et al. [13], secção 4.2'
-'l.sig_adm'   143     'MPa'     NaN    NaN    'PC2!B130' 'Tanque: tensão admissível do alumínio'     'Tzoumakis et al. [13], secção 7'
+'l.sig_adm'   143     'MPa'     NaN    NaN    'PC2!B130' 'Tanque: tensão admissível, alumínio 2219 soldado'     'Tzoumakis et al. [13], secção 7'
 'l.m_fonte'   673.7   'kg'      NaN    NaN    'PC2!B135' 'Tanque da fonte: massa'                    'Tzoumakis et al. [13], tabela A1'
 'l.p_max'     2.35    'bar'     1.45   3.5    'PC2!B183' 'Tanque: pressão máxima (absoluta)'          'Tzoumakis et al. [13], secção 4.2'
-'l.rho_esp'   32      'kg/m³'   NaN    NaN    'PC2!B171' 'Tanque: densidade da espuma'               'Tzoumakis et al. [13], secção 4.3.3'
+'l.rho_esp'   32      'kg/m³'   NaN    NaN    'PC2!B171' 'Tanque: densidade da espuma de poliuretano'               'Tzoumakis et al. [13], secção 4.3.3'
 'l.t_chao'    10      'h'       0      10     'PC2!B172' 'Tempo entre abastecer e voar (H₂)'         'FlyZero (infraestrutura) [38], p. 45: até 10 h'
 'l.passo'     0.76    'm'       NaN    NaN    'PC2!B159' 'Distância entre filas de bancos'           'Dornier 228 [35] e L 410 NG [36]'
 % ------------------------------------------------------------------ PC6 · incerteza
@@ -183,10 +183,14 @@ d.u.motores = {'PT6A-67F', 259.3, 1268, NaN
                'CT7-9B',   365.1, 1394, NaN
                'GE H85',   201.0,  634, NaN};    % do L 410 NG, de 19 lugares: brochura do fabricante [36]
 
-% Motores da classe para validar o ciclo (PC4, secção 13): nome, potência (kW), OPR, TIT (K), consumo na descolagem (g/kWh)
+% Motores da classe para validar o ciclo (PC4, linha 132): nome, potência equivalente (kW, com o jato), OPR, TIT (K), consumo na descolagem (g/kWh)
 % Strack [40], tabela 2. O CT7-5 está em d.c.OPR_ref, d.c.TIT_ref e d.c.c_real; os TPE331 não têm pás arrefecidas
 d.c.classe = {'TPE331-15', 1277, 10.8, 1391, 293.2
               'TPE331-11',  779, 10.6, 1369, 323.0};
+% Motores só para testar a calibração (PC4, linhas 195 e 196). PW120A: SRS [111], tabelas 2.1 e 2.4, com a TIT estimada pela fonte
+% CT7-5 derivado: Strack [40], tabela 2; é uma especificação prevista pelo fabricante, não um valor medido
+d.c.teste = {'PW120A',         1566, 12.14, 1466,    286
+             'CT7-5 derivado', 1734, 20.8,  1583.15, 0.43*608.277};
 
 % Aviões reais de 19 lugares, representativos da classe: largura e altura da cabina (m)
 % Dornier 228 e L 410 NG: brochuras dos fabricantes. 1900D e Jetstream 31: sítios de aviação [37]

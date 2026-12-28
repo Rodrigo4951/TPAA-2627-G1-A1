@@ -5,6 +5,7 @@ function varargout = A1_GUI()
 %   Em cima     : sete verificações. Um clique abre a etapa respetiva.
 %   À esquerda  : os parâmetros que mais mudam a figura aberta. A lista completa escolhe-se no menu por cima.
 %   Abas 1 a 7  : as etapas do projeto (PC1 a PC7), pela ordem de trabalho. Uma figura ou um quadro de cada vez.
+%   Cenários    : nas abas 3, 4, 6 e 7, um botão por cenário analisado: o que muda, o resultado face à base e a conclusão.
 %   Explorar    : muda um parâmetro e mostra o efeito em todos os resultados do projeto, etapa a etapa.
 %
 %   Botão "i": explica a etapa, a figura ou o quadro. Botão "Guardar": guarda só a figura que está à vista.
@@ -26,10 +27,13 @@ figs = cell(1,7);                               % figuras de cada etapa, pela or
 for k = 1:7
     j = find(string({info.grupo}) == "PC" + k);  [~, q] = sort(str2double(extractAfter(string({info(j).num}), ".")));  figs{k} = j(q);
 end
-quadros = ["req" "mat" "cen" "met" "mar"];      % quadros da decisão: na etapa 7 têm os números 0 a -4
-nomeQ = ["Requisitos por arquitetura" "Matriz de decisão" "Cenários de pesos" "Métodos de agregação" "Folgas face aos limiares"];
-figs{7} = [0:-1:-4 figs{7}];
+quadros = ["req" "mat" "cen" "met" "mar" "mtz" "ris" "lim" "cal"];   % quadros: na etapa 7 têm os números 0 a -7; a calibração, na etapa 4, é o -8
+nomeQ = ["Requisitos por arquitetura" "Matriz de decisão" "Cenários de pesos" "Métodos de agregação" "Folgas face aos limiares" "Matriz de riscos" "Registo de riscos" "Registo de limitações" "Calibração do ciclo com motores reais"];  reg = {[] []};      % registos: textos das folhas 7.1 e 7.2, valores do caso em ensaio
+figs{7} = [0:-1:-7 figs{7}];  figs{4} = [figs{4} -8];
+LQ = a1_quadros();  mp = [];                             % casos e métodos do Excel, em quadro: números -9 para baixo
+for k = 1:height(LQ), quadros(9+k) = "qd" + k;  nomeQ(9+k) = LQ.nome(k);  j = LQ.etapa(k);  if j < 7, figs{j}(end+1) = -8-k; else, figs{j} = [figs{j}(1:8) -8-k figs{j}(9:end)]; end, end
 eA = 1;  sel = cellfun(@(x) x(1), figs);  nG = 1;       % etapa aberta, escolha em cada etapa e última figura vista
+cen = ones(1,7);  Cn = cell(1,7);                       % cenário escolhido em cada etapa (1: caso base) e cenários já lidos
 letras = ['m' 'a' 't' 'c' 'l' 'u' 'w'];
 livre = P.maximo > P.minimo;  gama = a1_gamas();         % só se varia o que tem gama com fonte
 iP = find(livre, 1);  idx = [];                         % parâmetro escolhido e lista à vista
@@ -62,8 +66,7 @@ hp = uihtml(ge);
 cs = uislider(ge, 'MajorTicks', [], 'MinorTicks', [], 'ValueChangedFcn', @(s,~) mudar(P.campo{iP}, redondo(s.Value, iP)), 'Tooltip', 'Variar o valor na gama documentada');
 
 %% Verificações
-tk = uitable(g, 'ColumnName', cellstr(V.topo.cab), 'RowName', {}, 'ColumnWidth', repmat({'1x'}, 1, 7), 'FontSize', 12, 'SelectionHighlight', 'off', ...
-             'Tooltip', 'Selecionar uma coluna para abrir a etapa correspondente', 'CellSelectionCallback', @(~,e) irEtapa(e));
+tk = quadro_html(g, @(e) irEtapa(e));  tk.Tooltip = 'Selecionar uma coluna para abrir a etapa correspondente';
 tk.Layout.Row = 1;  tk.Layout.Column = 2;
 
 % Avisos: só aparecem quando há alguma incoerência
@@ -77,28 +80,32 @@ nomes = [(1:7) + ". " + string({et.aba}) "Explorar"];
 for k = 1:8, ab(k) = uitab(tg, 'Title', nomes(k), 'BackgroundColor', 'w'); end %#ok<AGROW>
 
 % Página das etapas: uma figura ou um quadro de cada vez, e os resultados ao lado
-pE = uigridlayout(g, [4 2], 'ColumnWidth', {'1x', 290}, 'RowHeight', {24, 28, '1x', 38}, 'Padding', [12 10 12 8], 'RowSpacing', 8, 'ColumnSpacing', 16, 'BackgroundColor', 'w');
+pE = uigridlayout(g, [6 2], 'ColumnWidth', {'1x', 290}, 'RowHeight', {24, 36, 28, '1x', 38, 0}, 'Padding', [12 10 12 8], 'RowSpacing', 8, 'ColumnSpacing', 16, 'BackgroundColor', 'w');
 pE.Layout.Row = 4;  pE.Layout.Column = 2;
 go = uigridlayout(pE, [1 2], 'ColumnWidth', {'1x', 22}, 'Padding', 0, 'ColumnSpacing', 4, 'BackgroundColor', 'w');  go.Layout.Column = [1 2];
 to = uilabel(go, 'Text', '', 'FontSize', 15, 'FontWeight', 'bold');
 botaoInfo(go, @() "etapa" + eA);
-gf = uigridlayout(pE, [1 7], 'ColumnWidth', {26, 385, 26, 60, '1x', 22, 72}, 'Padding', 0, 'ColumnSpacing', 5, 'BackgroundColor', 'w');
+% Cenários: um botão por cenário analisado no projeto. O primeiro é o caso base
+gs = uigridlayout(pE, [1 9], 'ColumnWidth', [{56} repmat({'1x'}, 1, 8)], 'Padding', 0, 'ColumnSpacing', 5, 'BackgroundColor', 'w');  gs.Layout.Row = 2;  gs.Layout.Column = [1 2];
+uilabel(gs, 'Text', 'Cenário', 'FontWeight', 'bold', 'FontSize', 13);
+for k = 1:8, bc(k) = uibutton(gs, 'Text', '', 'FontSize', 11, 'WordWrap', 'on', 'ButtonPushedFcn', @(~,~) escolherCenario(k)); end %#ok<AGROW>
+gf = uigridlayout(pE, [1 7], 'ColumnWidth', {26, '8x', 26, 60, '1x', 22, 72}, 'Padding', 0, 'ColumnSpacing', 5, 'BackgroundColor', 'w');  gf.Layout.Row = 3;  gf.Layout.Column = 1;
 uibutton(gf, 'Text', '‹', 'FontSize', 16, 'Tooltip', 'Anterior', 'ButtonPushedFcn', @(~,~) passo(-1));
 lg = uidropdown(gf, 'FontSize', 13, 'ValueChangedFcn', @(~,~) escolherGrafico());
 uibutton(gf, 'Text', '›', 'FontSize', 16, 'Tooltip', 'Seguinte', 'ButtonPushedFcn', @(~,~) passo(1));
 nf = uilabel(gf, 'Text', '', 'FontColor', [.4 .4 .4]);  uilabel(gf, 'Text', '');
 botaoInfo(gf, @() atual());
 bG = uibutton(gf, 'Text', 'Guardar', 'FontSize', 11, 'Tooltip', 'Guardar esta figura (PNG ou PDF)', 'ButtonPushedFcn', @(~,~) guardarGrafico());
-pf = uigridlayout(pE, [1 1], 'Padding', 0, 'BackgroundColor', 'w');  pf.Layout.Row = 3;  pf.Layout.Column = 1;     % esconder a caixa esconde também as curvas
+pf = uigridlayout(pE, [1 1], 'Padding', 0, 'BackgroundColor', 'w');  pf.Layout.Row = 4;  pf.Layout.Column = 1;     % esconder a caixa esconde também as curvas
 ax = uiaxes(pf);
-tl = uilabel(pE, 'Text', '', 'WordWrap', 'on', 'FontSize', 14, 'FontWeight', 'bold', 'VerticalAlignment', 'top');  tl.Layout.Row = 4;  tl.Layout.Column = 1;
-gr = uigridlayout(pE, [3 1], 'RowHeight', {28, 150, '1x'}, 'Padding', 0, 'RowSpacing', 8, 'BackgroundColor', 'w');  gr.Layout.Row = [2 4];  gr.Layout.Column = 2;
-uilabel(gr, 'Text', 'Resultados da etapa', 'FontWeight', 'bold', 'FontSize', 13);
-te = uitable(gr, 'ColumnName', {'Resultado','Valor','Limite'}, 'RowName', {}, 'ColumnWidth', {'1x', 78, 58}, 'SelectionHighlight', 'off');
+tl = uilabel(pE, 'Text', '', 'WordWrap', 'on', 'FontSize', 14, 'FontWeight', 'bold', 'VerticalAlignment', 'top');  tl.Layout.Row = 5;  tl.Layout.Column = 1;
+gr = uigridlayout(pE, [1 1], 'RowHeight', {'1x'}, 'Padding', 0, 'RowSpacing', 8, 'BackgroundColor', 'w');  gr.Layout.Row = [3 5];  gr.Layout.Column = 2;
+te = quadro_html(gr);
 
 % Criados só na primeira vez que são precisos, para a janela abrir depressa
-tD = [];                                                % quadros da decisão
-pX = [];  gx = [];  x1 = [];  x2 = [];  x3 = [];  x4 = [];  x5 = [];  x6 = [];  x7 = [];  x8 = [];  x9 = [];  fx = [];  tx = [];  lx = [];  qx = [];  axx = [];  d2 = [];  nx = [];  sx = [];  ta = [];  bL = [];  hx = [];   % explorar
+tD = [];  pK = [];  axk = [];                           % quadros da decisão e da calibração
+pC = [];  tc = [];  axc = [];  cm = [];  fc = [];      % cenários
+pX = [];  gx = [];  x1 = [];  x2 = [];  x3 = [];  x4 = [];  x5 = [];  x6 = [];  x7 = [];  x8 = [];  x9 = [];  fx = [];  tx = [];  DX = {};  DA = {};  lx = [];  qx = [];  axx = [];  d2 = [];  nx = [];  sx = [];  ta = [];  bL = [];  hx = [];   % explorar
 gi = [];  hi = [];                                      % explicações
 
 %% Legenda das cores
@@ -109,8 +116,8 @@ botaoInfo(gl, @() "cores");
 
 abrirEtapa();  atualizar();
 fig.Visible = 'on';
-% Funções de acesso, usadas nos testes automáticos
-fig.UserData = struct('mudar', @mudar, 'repor', @repor, 'separador', @separador, 'grafico', @irGrafico, 'decisao', @irDecisao, 'verificacao', @irEtapa, 'info', @mostrarInfo, 'fechar', @fecharInfo, ...
+% Funções de acesso à interface por código
+fig.UserData = struct('mudar', @mudar, 'repor', @repor, 'separador', @separador, 'grafico', @irGrafico, 'decisao', @irDecisao, 'cenario', @irCenario, 'quadro', @irQuadro, 'clicar', @clicarQuadro, 'desenho', @exportarDesenho, 'verificacao', @irEtapa, 'info', @mostrarInfo, 'fechar', @fecharInfo, ...
                       'grupo', @grupo, 'parametro', @verParametro, 'editar', @editar, 'estado', @estado, 'passo', @passo, 'guardarGrafico', @guardarGrafico, 'mostrarBase', @() a1_saidas(Rb), ...
                       'guardar', @guardar, 'abrir', @abrir, 'exportar', @exportar, 'escreverExploracao', @escreverExploracao, 'escreverFolhas', @escreverFolhas, 'explorar', @explorarTeste, 'curva', @(j) escolherCurva(j), 'referencias', @verReferencias);
 if nargout > 0, varargout{1} = fig; end
@@ -129,12 +136,17 @@ if nargout > 0, varargout{1} = fig; end
     function desenharParametros()
         if dg.Value > 0, idx = find(startsWith(string(P.campo), letras(dg.Value) + "."));
         else                                            % só os que mais mudam a figura ou o quadro aberto
-            c = "w.massa w.energia w.trl w.co2 w.TRL_lh2";  if sel(eA) > 0, c = string(info(sel(eA)).campos); end
+            c = "w.massa w.energia w.trl w.co2 w.TRL_lh2";  if sel(eA) == -8, c = "c.TIT c.OPR c.npc c.npt c.nn t.zeta m.P_esp"; elseif sel(eA) < -8, c = camposQuadro(eA); elseif sel(eA) < -4, c = "a.m_ref m.aeronave t.perfil t.zeta c.TIT m.CLmax u.np_adv"; end
+            if sel(eA) > 0, c = string(info(sel(eA)).campos); end
             idx = arrayfun(@(x) find(strcmp(P.campo, x)), split(c));
         end
         if ~ismember(iP, idx), iP = idx(1); end
         if dg.Value > 0, ge.RowHeight = {22, 26, '1x', 190, 34, 0}; else, ge.RowHeight = {22, 26, 24*numel(idx) + 30, 190, 34, '1x'}; end
         marcar();
+    end
+    function c = camposQuadro(e)                        % parâmetros de maior efeito nos quadros de casos
+        v_ = ["m.P_esp m.CLmax m.np_v2 m.np_sub m.dCD m.CD0" "a.ig a.e_bat a.m_ref a.c_cr a.p_pil a.n_pil m.aeronave" "c.TIT c.OPR t.zeta t.t_tbc t.k_tbc t.perfil t.T_lim" "c.TIT c.OPR c.npc c.npt c.dp c.PCI t.zeta" "a.m_ref a.c_cr m.aeronave m.CD0 m.np" "u.np_adv u.ig_adv u.d_aer m.CD0 m.np a.c_cr" "w.massa w.energia w.trl w.co2 w.TRL_lh2 w.fe_saf w.fe_lh2"];
+        c = v_(e);
     end
     function x = ler(q, i), c = split(P.campo{i}, '.');  x = q.(c{1}).(c{2}); end
     function x = dentro(x, i), x = min(max(x, P.minimo(i)), P.maximo(i)); end
@@ -144,7 +156,7 @@ if nargout > 0, varargout{1} = fig; end
     function marcar()
         x = arrayfun(@(i) ler(d,i), idx);  y = arrayfun(@(i) ler(base,i), idx);
         tp.Data = [P.nome(idx), cellstr(arrayfun(@(z) num(z,[]), x)), strrep(P.unidade(idx), '-', '')];  removeStyle(tp);
-        addStyle(tp, uistyle('HorizontalAlignment', 'right'), 'column', 2);
+        addStyle(tp, uistyle('HorizontalAlignment', 'left'), 'column', 2);
         m = find(x ~= y);  if ~isempty(m), addStyle(tp, uistyle('BackgroundColor', cor.mudou, 'FontWeight', 'bold'), 'row', m); end
         m = find(~livre(idx));  if ~isempty(m), addStyle(tp, uistyle('FontColor', [.5 .5 .5], 'FontAngle', 'italic'), 'row', m); end
         m = find(x < P.minimo(idx) | x > P.maximo(idx));  if ~isempty(m), addStyle(tp, uistyle('BackgroundColor', cor.estado(3,:)), 'cell', [m 2*ones(numel(m),1)]); end
@@ -199,18 +211,17 @@ if nargout > 0, varargout{1} = fig; end
             uialert(fig, "Valor rejeitado: " + erro.message, 'Sem solução', 'Icon', 'warning');
         end
     end
-    function repor(), d = base;  R = Rb;  curva.i = 0;  atualizar(); end
+    function repor(), d = base;  R = Rb;  curva.i = 0;  cen(:) = 1;  atualizar(); end
 
 %% ---------------------------------------------------------------- Mostrar resultados
     function atualizar()
-        marcar();  V = a1_verifica(R);
+        marcar();  V = a1_verifica(R);  reg = {[] []};  Cn = cell(1,7);  mp = [];
         x = V.topo.txt(1,:);  b = Vb.topo.txt(1,:);  s = ["" "✓ " "! " "✗ "];  muda = any(x ~= b);
         t = s(V.topo.est + 1) + x;  if muda, t = [t; "base: " + b]; end
-        tk.Data = cellstr(t);  removeStyle(tk);  addStyle(tk, uistyle('HorizontalAlignment', 'center'));  addStyle(tk, uistyle('FontWeight', 'bold'), 'row', 1);
-        for k_ = find(V.topo.est > 0), addStyle(tk, uistyle('BackgroundColor', cor.estado(V.topo.est(k_),:)), 'cell', [1 k_]); end
-        m = find(x ~= b);  if ~isempty(m), addStyle(tk, uistyle('BackgroundColor', cor.mudou), 'cell', [2*ones(numel(m),1) m(:)]); end
+        e_ = V.topo.est;  if muda, e_ = [e_; 4*(x ~= b)]; end
+        mostrarHTML(tk, {quadro_bloco(V.topo.cab, t, 'est', e_, 'esq', [], 'nl', 1, 'clique', true, 'cls', "u p")});
         av.Text = join(avisos(R.d, d), "   |   ");
-        g.RowHeight(1:2) = {55 + 24*muda, 24*(strlength(av.Text) > 0)};
+        g.RowHeight(1:2) = {51 + 24*muda, 24*(strlength(av.Text) > 0)};
         mostrar();
     end
     function trocar()                                   % mudou de aba
@@ -229,50 +240,121 @@ if nargout > 0, varargout{1} = fig; end
             if n_(k_) < 1, x(k_) = nomeQ(1 - n_(k_)); else, x(k_) = "Fig. " + info(n_(k_)).num + "  " + info(n_(k_)).titulo; end
         end
         lg.Items = x;  lg.ItemsData = n_;  lg.Value = sel(eA);  desenharParametros();
+        C = lerCenarios();  pE.RowHeight{2} = 36*~isempty(C);  gs.Visible = ~isempty(C);
+        for k_ = 1:8, bc(k_).Visible = k_ <= numel(C);  if k_ <= numel(C), bc(k_).Text = C(k_).botao;  bc(k_).Tooltip = C(k_).titulo; end, end
     end
     function mostrar()
         k_ = find(ab == tg.SelectedTab);
         if k_ < 8, mostrarEtapa(); else, prepararExplorar(); end
     end
     function c = atual()                                % chave da explicação do que está à vista
+        if cen(eA) > 1, c = "cen_" + eA + "_" + cen(eA);  return, end
         c = "fig" + sel(eA);  if sel(eA) < 1, c = "dec_" + quadros(1 - sel(eA)); end
     end
+    function C = lerCenarios()                          % cenários da etapa aberta, com os parâmetros em ensaio
+        if isempty(Cn{eA}), Cn{eA} = a1_cenarios(R, eA); end
+        C = Cn{eA};
+    end
+    function escolherCenario(k), cen(eA) = k;  mostrarEtapa(); end
+    function mostrarCenario()                           % o que muda, o resultado face à base e a conclusão
+        if isempty(pC)
+            pC = uigridlayout(pE, [3 2], 'ColumnWidth', {'1x', 430}, 'RowHeight', {24, '1x', 44}, 'Padding', 0, 'RowSpacing', 8, 'ColumnSpacing', 16, 'BackgroundColor', 'w');  pC.Layout.Row = [3 6];  pC.Layout.Column = [1 2];
+            q_ = uigridlayout(pC, [1 3], 'ColumnWidth', {'1x', 22, 72}, 'Padding', 0, 'ColumnSpacing', 5, 'BackgroundColor', 'w');  q_.Layout.Column = [1 2];
+            tc = uilabel(q_, 'Text', '', 'FontWeight', 'bold', 'FontSize', 14);  botaoInfo(q_, @() atual());
+            uibutton(q_, 'Text', 'Guardar', 'FontSize', 11, 'Tooltip', 'Guardar o gráfico do cenário (PNG ou PDF)', 'ButtonPushedFcn', @(~,~) guardarCenario());
+            q_ = uigridlayout(pC, [1 1], 'Padding', 0, 'BackgroundColor', 'w');  axc = uiaxes(q_);
+            cm = quadro_html(pC);
+            fc = uilabel(pC, 'Text', '', 'WordWrap', 'on', 'FontSize', 14, 'FontWeight', 'bold', 'VerticalAlignment', 'top');  fc.Layout.Column = [1 2];
+        end
+        C = lerCenarios();  k_ = cen(eA);  q_ = C(k_);  tc.Text = "Cenário: " + q_.titulo;  fc.Text = q_.frase;  leitura = q_.frase;
+        e_ = zeros(size(q_.res));  e_(:,3) = q_.est(:);
+        mostrarHTML(cm, {quadro_bloco(["Dado" "Base" "Cenário"], q_.muda, 'larg', ["" "27%" "27%"], 'nc', 3, 'tit', "O que muda", 'cls', "p"), ...
+                         quadro_bloco(["Resultado" "Base" "Cenário" "Limite"], q_.res, 'est', e_, 'larg', ["" "64px" "68px" "64px"], 'nc', 3, 'tit', "Resultado", 'cls', "p")}, ...
+                    "", "O cenário não altera os parâmetros nem as verificações do topo, que se referem sempre ao caso em ensaio.");
+        a1_grafico_cenario(axc, C, k_);  axc.Toolbar.Visible = 'off';
+    end
+    function mostrarCalibracao()                        % motores reais, erro antes e depois, e fator em função da potência
+        if isempty(pK), pK = uigridlayout(pE, [1 1], 'Padding', 0, 'BackgroundColor', 'w');  pK.Layout.Row = 6;  pK.Layout.Column = [1 2];  axk = uiaxes(pK); end
+        K_ = R.Cal;  e = 100*K_.desvio;  f = @(x, c) arrayfun(@(z) num(z, c), x(:));  s_ = zeros(5,9);  j_ = K_.papel(:) == "Teste";  s_(j_,9) = 1 + 2*(abs(e(j_,3)) > 5);
+        cal = {quadro_bloco(["Motor" "Função" "Potência equivalente (kW)" "OPR" "TIT (K)" "Real (g/kWh)" "Ciclo (g/kWh)" "Erro sem fator (%)" "Erro com fator (%)"], ...
+              [K_.nome(:) K_.papel(:) f(K_.P_mot,0) f(K_.OPR,1) f(K_.TIT,0) f(K_.real,1) f(K_.mod,1) arrayfun(@(z) sinal(z,1), e(:,[1 3]))], ...
+              'est', s_, 'nc', 9, 'larg', ["" "70px" "150px" "58px" "68px" "100px" "100px" "128px" "128px"])};
+        pE.RowHeight{4} = 24*6 + 78;  pE.RowHeight{6} = '1x';  a1_grafico_calibracao(axk, R);  axk.Toolbar.Visible = 'off';
+        leitura = "Fator de " + num(K_.fator,3) + " à potência do projeto. Erro máximo nos motores de teste: " + num(100*K_.pior(3),1) + " % (tolerância: 5 %). Consumo em cruzeiro, com carga parcial: " + num(K_.projeto(3,1),1) + " → " + num(K_.projeto(3,2),1) + " g/kWh. O balanço de massa não se altera.";
+        tl.Text = leitura;  mostrarHTML(tD, cal, leitura);
+    end
     function mostrarEtapa()
-        n_ = sel(eA);  nf.Text = find(figs{eA} == n_) + " de " + numel(figs{eA});  quadro = n_ < 1;
-        bG.Visible = ~quadro;  gr.Visible = ~quadro;  pf.Visible = ~quadro;
+        C = lerCenarios();  ha = cen(eA) > 1;               % há um cenário à vista
+        for k_ = 1:numel(C), bc(k_).BackgroundColor = [.96 .96 .96];  bc(k_).FontWeight = 'normal'; end
+        if ~isempty(C), bc(cen(eA)).BackgroundColor = cor.mudou;  bc(cen(eA)).FontWeight = 'bold'; end
+        gf.Visible = ~ha;  tl.Visible = ~ha;  if ~isempty(pC), pC.Visible = ha; end
+        pE.RowHeight{6} = 0;  if ~isempty(pK), pK.Visible = sel(eA) == -8 && ~ha; end
+        if ha
+            gr.Visible = 'off';  pf.Visible = 'off';  if ~isempty(tD), tD.Visible = 'off'; end
+            pE.RowHeight{4} = '1x';  pE.RowHeight{5} = 38;  mostrarCenario();  if startsWith(chave, ["fig" "dec" "reg" "cen" "lin"]), mostrarInfo(atual()); end
+            return
+        end
+        n_ = sel(eA);  nf.Text = find(figs{eA} == n_) + " de " + numel(figs{eA});  quadro = n_ < 1;  tl.Visible = ~quadro;  gf.Layout.Column = 1:1+quadro;  pE.RowHeight{5} = 38*~quadro;
+        bG.Visible = ~quadro || n_ == -8;  gr.Visible = ~quadro;  pf.Visible = ~quadro;
         if ~isempty(tD), tD.Visible = quadro; end
         if quadro, mostrarQuadro(1 - n_);
         else
-            pE.RowHeight{3} = '1x';
+            pE.RowHeight{4} = '1x';
             mostrarResultados();
             nG = n_;  i = a1_grafico(ax, nG, R);  ax.Toolbar.Visible = 'off';
             leitura = i.resultado + " " + i.leitura;  tl.Text = i.resultado;
         end
-        if startsWith(chave, "fig") || startsWith(chave, "dec"), mostrarInfo(atual()); end
+        if startsWith(chave, ["fig" "dec" "reg" "cen" "lin"]), mostrarInfo(atual()); end
     end
     function mostrarResultados()
         q_ = V.etapa(eA);  m = find(q_.txt(:,2) ~= Vb.etapa(eA).txt(:,2));
         c = 2 + any(q_.est);                            % sem limites não se mostra a coluna
-        cab_ = {'Resultado','Valor','Limite'};  w = {'1x', 78, 58};
-        te.Data = cellstr(q_.txt(:,1:c));  te.ColumnName = cab_(1:c);  te.ColumnWidth = w(1:c);  gr.RowHeight{2} = 24*size(q_.txt,1) + 28;  removeStyle(te);
-        addStyle(te, uistyle('HorizontalAlignment', 'center'), 'column', 2:c);  addStyle(te, uistyle('FontWeight', 'bold'), 'column', 2);
-        if ~isempty(m), addStyle(te, uistyle('BackgroundColor', cor.mudou), 'cell', [m ones(numel(m),1)]); end
-        pintar(te, q_.est(:), 2);
+        cab_ = ["Resultado" "Valor" "Limite"];  w = ["" "86px" "68px"];  n_ = size(q_.txt, 1);  e_ = zeros(n_, c);  e_(m,1) = 4;  e_(:,2) = q_.est(:);
+        mostrarHTML(te, {quadro_bloco(cab_(1:c), q_.txt(:,1:c), 'est', e_, 'larg', w(1:c), 'nc', 2, 'tit', "Resultados da etapa", 'cls', "p")});
     end
-    function pintar(t, est, col)                        % verde, amarelo e vermelho; col: coluna, ou [] se est for a tabela toda
-        for s = 1:3
-            [a, b] = find(est == s);  if ~isempty(col), b = col*ones(size(a)); end
-            if ~isempty(a), addStyle(t, uistyle('BackgroundColor', cor.estado(s,:)), 'cell', [a(:) b(:)]); end
-        end
+    function mostrarHTML(h, blocos, frase, nota)         % põe um ou mais quadros num componente de quadro_html
+        if nargin < 3, frase = ""; end
+        if nargin < 4, nota = ""; end
+        h.Data = struct('b', {blocos}, 'frase', char(frase), 'nota', char(nota));
     end
     function mostrarQuadro(k)
-        if isempty(tD), tD = uitable(pE, 'RowName', {}, 'FontSize', 13, 'SelectionHighlight', 'off');  tD.Layout.Row = 3;  tD.Layout.Column = [1 2]; end
-        w = {{'1x',100,110,110,110,110}, {'1x',100,130,130,130}, {'1x',110,110,110,120,120}, {'1x',110,110,110,120}, {'1x',90,100,100,120,200}};
-        q_ = V.(quadros(k));  n = numel(q_.cab);  removeStyle(tD);
-        tD.Data = cellstr(q_.txt);  tD.ColumnName = cellstr(q_.cab);  tD.ColumnWidth = w{k};
-        addStyle(tD, uistyle('HorizontalAlignment', 'center'), 'column', 2:n-(k == 5));  pintar(tD, q_.est, []);
-        if k < 3, addStyle(tD, uistyle('FontWeight', 'bold'), 'row', size(q_.txt,1)); else, addStyle(tD, uistyle('FontWeight', 'bold'), 'column', n-(k == 5)); end
-        pE.RowHeight{3} = 25*size(q_.txt,1) + 32;  leitura = q_.frase;  tl.Text = q_.frase;       % a conclusão fica logo por baixo
+        if isempty(tD), tD = quadro_html(pE, @(e) abrirRegisto(e));  tD.Layout.Row = 4;  tD.Layout.Column = [1 2]; end
+        pE.RowHeight{4} = '1x';
+        if k > 9, mostrarCasos(k - 9);  return, end
+        if k == 9, mostrarCalibracao();  return, end
+        if k == 6, mostrarMatriz();  return, end
+        if k > 6, mostrarRegisto(k - 6);  return, end
+        w = {["" "11%" "12%" "12%" "12%" "12%"], ["" "11%" "14%" "14%" "14%"], ["" "12%" "12%" "12%" "13%" "15%"], ["" "12%" "12%" "12%" "15%"], ["" "10%" "11%" "11%" "15%" "24%"]};
+        q_ = V.(quadros(k));  n = numel(q_.cab);  neg = {'nc', n - (k == 5)};  if k < 3, neg = {'nl', size(q_.txt,1)}; end
+        esq_ = 1;  if k == 5, esq_ = [1 n]; end
+        leitura = q_.frase;  tl.Text = q_.frase;  mostrarHTML(tD, {quadro_bloco(q_.cab, q_.txt, 'est', q_.est, 'larg', w{k}, 'esq', esq_, neg{:})}, q_.frase);
+    end
+    function m = mapaAtual(), if isempty(mp), mp = a1_mapa(R); end, m = mp; end
+    function mostrarCasos(k)                            % casos e métodos das folhas do Excel
+        q_ = a1_quadros(R, mapaAtual(), k);  leitura = q_.frase;  tl.Text = q_.frase;
+        mostrarHTML(tD, q_.blocos, q_.frase, "Selecionar uma linha para ver as fórmulas, as fontes e as notas do Excel.");
+    end
+    function q = registo(k)                             % 1 riscos, 2 limitações: o mesmo texto do Excel, com os valores do caso em ensaio
+        if isempty(reg{k}), n_ = ["PC7_riscos" "PC7_limites"];  L = a1_folhas();  reg{k} = a1_folhas(mapaAtual(), find(L.folha == n_(k), 1)); end
+        q = reg{k};
+    end
+    function mostrarMatriz()                            % riscos por probabilidade e severidade
+        x = R.E.matriz;  e_ = zeros(3,4);  e_(:,2:4) = 5*startsWith(x, "Elevada") + 6*startsWith(x, "Moderada");  q_ = R.E.risco;  m = q_.rel == "Elevada";
+        leitura = "Riscos de relevância elevada: " + join(q_.id(m)', ", ") + ". O detalhe está no registo de riscos.";  tl.Text = leitura;
+        mostrarHTML(tD, {quadro_bloco(["Probabilidade" "Severidade baixa" "Severidade média" "Severidade alta"], [["Alta";"Média";"Baixa"] regexprep(x, '(R-\d\d) (?=R)', '$1, ')], 'est', e_, 'esq', [], 'nc', 1, 'larg', ["16%" "28%" "28%" "28%"])}, leitura);
+    end
+    function mostrarRegisto(k)
+        q_ = registo(k);  c = {[1 2 6 7 8 9 10], [1 2 3 5 8 9 10]};  w = {["54px" "" "116px" "92px" "110px" "98px" "98px"], ["54px" "58px" "" "118px" "124px" "124px" "98px"]};
+        x = regexprep(q_.txt(:,c{k}), '(\d)%', '$1 %');  e_ = zeros(size(x));  e_(:,7) = 5*(x(:,7) == "Elevada") + 6*(x(:,7) == "Moderada");  n_ = ["Riscos" "Limitações"];      % tons de azul: relevância, não cumprimento
+        a = find(e_(:,7) == 5);  b = find(e_(:,7) == 6);
+        leitura = n_(k) + " de relevância elevada: " + numel(a) + " de " + size(x,1) + ". Moderada: " + numel(b) + ". Selecionar uma linha para ver o detalhe.";  tl.Text = leitura;
+        mostrarHTML(tD, {quadro_bloco(q_.cab(c{k}), x, 'est', e_, 'larg', w{k}, 'esq', k + 1, 'nc', 7, 'clique', true)}, leitura);
+    end
+    function abrirRegisto(e)                            % clique numa linha do registo: detalhe no painel da esquerda
+        if isempty(e.Indices), return, end
+        if sel(eA) < -8, mostrarInfo("lin_" + (-8 - sel(eA)) + "_" + e.Indices(3) + "_" + e.Indices(1));  return, end
+        if eA ~= 7 || sel(7) > -6 || sel(7) < -7, return, end
+        mostrarInfo("reg" + (-sel(7) - 5) + "_" + e.Indices(1,1));
     end
     function escolherGrafico()
         sel(eA) = lg.Value;  if dg.Value == 0, desenharParametros(); end
@@ -311,11 +393,68 @@ if nargout > 0, varargout{1} = fig; end
             t = t + bloco("Descrição", q_.mostra) + bloco("Leitura", q_.ler) + bloco("Análise", q_.comp) + bloco("Limitações", q_.nota) ;
             return
         end
+        if startsWith(c, "cen_")                        % razão, alterações e resultado de um cenário
+            x = str2double(split(extractAfter(c, 4), "_"));  C = a1_cenarios(R, x(1));  q_ = C(x(2));  t = bloco("Cenário", q_.titulo + ".") + bloco("Razão da análise", q_.porque) + "<h4>O que muda</h4><table>";
+            for i_ = 1:size(q_.muda,1), t = t + linha(q_.muda(i_,1), q_.muda(i_,2) + " → " + q_.muda(i_,3)); end
+            t = t + "</table>" + bloco("O que acontece", q_.frase) + bloco("Origem", q_.excel + " do Excel. Sem alterações aos parâmetros, os valores coincidem.") + ...
+                bloco("Utilização", "O primeiro botão repõe o caso base e as figuras. Se os parâmetros forem alterados, o cenário é recalculado com os novos valores.");
+            return
+        end
         if startsWith(c, "etapa")
             E = et(str2double(extractAfter(c, 5)));
-            t = bloco("Objetivo", E.objetivo) + bloco("Entradas", maiuscula(E.recebe) + ".") + bloco("Método", E.calculo) + bloco("Saídas", maiuscula(E.passa) + ".") + bloco("Limitações", E.atencao);  return
+            t = bloco("Objetivo", E.objetivo) + bloco("Entradas", maiuscula(E.recebe) + ".") + bloco("Método", E.calculo) + bloco("Saídas", maiuscula(E.passa) + ".") + bloco("Limitações", E.atencao);
+            q_ = registo(2);  m = find(q_.txt(:,2) == "PC" + extractAfter(c, 5))';  t = t + "<h4>Registo de limitações (folha 7.2)</h4><table>";
+            for i_ = m, t = t + linha(q_.txt(i_,1) + "<br>" + q_.txt(i_,10), q_.txt(i_,3) + ". <i>" + q_.txt(i_,11) + ".</i>"); end
+            t = t + "</table>";
+            if c == "etapa3"
+                q_ = R.Ct;  t = t + "<h4>Circuito térmico, do gás para o ar</h4><table>" + linha("<b>Camada</b>", "<b>Parte do total e queda</b>");
+                for i_ = 1:5, t = t + linha(q_.nomes(i_), num(100*q_.R(i_,2),1) + " %, " + num(q_.R(i_,3),0) + " K"); end
+                t = t + "</table><h4>Revestimento: metal no caso adverso</h4><table>";
+                for i_ = 1:5, t = t + linha(q_.alt_nome(i_), num(q_.alt(i_,2),0) + " K, " + lower(q_.alt_cumpre(i_))); end
+                t = t + "</table><p>Conjunto: liga CMSX-10, ligação NiCoCrAlY e cerâmica YSZ (folha 3, secção 12).</p>";
+            elseif c == "etapa4"
+                q_ = R.Cal;  t = t + "<h4>Calibração com motores reais</h4><p>Detalhe no quadro Calibração do ciclo com motores reais e no botão Ciclo calibrado.</p><table>" + linha("Fator", num(q_.fator,3) + " à potência do projeto") + linha("Motores de teste", join(q_.nome([2 4 5]) + ": " + arrayfun(@(z) num(z,1), 100*q_.desvio([2 4 5],3)') + " %", "<br>")) + ...
+                    linha("Cruzeiro", num(q_.projeto(3,1),1) + " → " + num(q_.projeto(3,2),1) + " g/kWh") + "</table><p>O fator corrige o consumo previsto pelo ciclo. O balanço de massa continua a utilizar o consumo real do PT6A-67D.</p><h4>Hipóteses alternativas: efeito no consumo</h4><table>" + linha("Admissão, eficiência 0,95", sinal(100*q_.alt(1,2),1) + " %") + linha("Admissão, razão de pressão 0,97", sinal(100*q_.alt(2,2),1) + " %") + linha("Caixa redutora, 0,95", sinal(100*q_.alt(3,2),1) + " %") + linha("cp variável", sinal(100*q_.alt(4,2),1) + " %") + "</table>";
+            elseif c == "etapa6"
+                q_ = R.Sn;  t = t + "<h4>Sensibilidade normalizada S*</h4><p>Variação do resultado, em %, por cada +1 % no dado.</p><table>" + linha("<b>Massa da SAF</b>", "");
+                for i_ = 1:6, t = t + linha(q_.massa_nome(i_), num(q_.massa(i_,1),2)); end
+                t = t + linha("<b>Consumo do ciclo</b>", "");
+                for i_ = 1:7, t = t + linha(q_.ciclo_nome(i_), num(q_.ciclo(i_,1),2)); end
+                t = t + "</table>";
+            end
+            return
+        end
+        if startsWith(c, "reg")                         % uma linha do registo, com todos os campos
+            x = split(extractAfter(c, 3), "_");  q_ = registo(str2double(x(1)));  i_ = str2double(x(2));  j_ = 2 + (x(1) == "2");
+            t = "<h4>" + q_.txt(i_,1) + ": " + q_.txt(i_,j_) + "</h4>";  m = setdiff(1:numel(q_.cab), [1 j_]);  t = t + "<table>";
+            for j_ = m, t = t + linha(q_.cab(j_), q_.txt(i_,j_)); end
+            t = t + "</table>";  return
+        end
+        if startsWith(c, "dec_qd")                      % quadro de casos: o que mostra e de onde vem
+            k_ = str2double(extractAfter(c, 6));  q_ = a1_quadros(R, mapaAtual(), k_);
+            t = bloco("Descrição", q_.mostra) + bloco("Leitura", q_.ler) + bloco("Resultado", q_.frase) + bloco("Utilização", "A seleção de uma linha apresenta as fórmulas, as fontes e as notas.") + bloco("Origem", q_.origem + ".");  return
+        end
+        if startsWith(c, "lin_")                        % uma linha de um quadro de casos, com todas as colunas do Excel
+            x = str2double(split(extractAfter(c, 4), "_"));  q_ = a1_quadros(R, mapaAtual(), x(1));  q_ = q_.det{x(2)};  i_ = min(x(3), size(q_.txt,1));  t = "<h4>" + q_.txt(i_,1) + "</h4><table>";
+            for j_ = 2:numel(q_.cab), if q_.txt(i_,j_) ~= "", w_ = q_.cab(j_);  if w_ == "", w_ = "Notas"; end, t = t + linha(w_, q_.txt(i_,j_)); end, end
+            t = t + "</table>";  return
         end
         switch c
+            case "dec_mtz", t = bloco("Descrição", "Distribuição dos riscos pela probabilidade de ocorrência e pela severidade da consequência.") + ...
+                    bloco("Leitura", "A relevância resulta das duas classes: elevada com severidade alta e probabilidade média ou alta, ou severidade média e probabilidade alta. O critério de cada classe está na explicação do registo de riscos.") + ...
+                    bloco("Limitações", "Classificação qualitativa: não representa uma probabilidade de falha. Os tons de azul indicam relevância, não cumprimento.");
+            case "dec_ris", t = bloco("Descrição", "Riscos da solução recomendada, ordenados por relevância. A seleção de uma linha apresenta a causa, a consequência, a mitigação e a evidência necessária.") + ...
+                    bloco("Leitura", "Cada risco compara o valor documentado mais desfavorável com o limiar admitido pelo projeto. Probabilidade alta: a condição já se verifica. Média: o valor ultrapassa o limiar. Baixa: não o atinge, ou só conduz a incumprimento em coincidência com o cenário adverso.") + ...
+                    bloco("Severidade", "Alta: incumprimento de um requisito obrigatório. Média: limitação operacional ou penalização de um objetivo. Baixa: sem efeito nos requisitos.") + ...
+                    bloco("Limitações", "As classes são qualitativas e não representam probabilidades de falha. Os tons de azul indicam relevância, não cumprimento. Os valores acompanham os parâmetros alterados; os textos são os da folha 7.1 do Excel.");
+            case "dec_lim", t = bloco("Descrição", "Limitações do projeto, ordenadas por relevância. A seleção de uma linha apresenta a fundamentação, a consequência na seleção e a forma de a superar.") + ...
+                    bloco("Leitura", "Otimista: o modelo favorece o resultado. Conservador: penaliza o resultado. Relevância elevada: o efeito iguala ou excede o limiar admissível, ou não está quantificado num requisito obrigatório. Reduzida: efeito inferior a 10 % do limiar, ou sentido conservador.") + ...
+                    bloco("Limitações", "Os tons de azul indicam relevância, não cumprimento. As limitações de cada etapa estão também na explicação da respetiva aba.");
+            case "dec_cal", t = bloco("Descrição", "O ciclo prevê um consumo inferior ao dos motores reais. A calibração multiplica-o por um fator, obtido com motores da classe.") + ...
+                    bloco("Método", "Fator = consumo real / consumo do ciclo, com o OPR e a TIT de cada motor. O fator é ajustado com o CT7-5 e o TPE331-11, varia com a potência entre os dois e é constante acima de " + num(R.Cal.P_mot(1),0) + " kW. Os restantes três motores não entram no ajuste: servem para testar.") + ...
+                    bloco("Leitura", "Verde: erro do motor de teste até 5 % (aula 10, diapositivo 3). Nos motores de ajuste o erro é nulo por construção. A potência e o consumo dos motores reais são valores equivalentes, com a potência do jato incluída, como nas fontes [40] e [111]. No ciclo do projeto o jato é nulo na descolagem, pelo que a comparação é coerente. No gráfico, os pontos dentro da faixa cumprem a tolerância.") + ...
+                    bloco("Aplicação", "Estima o consumo absoluto do motor do projeto. Não entra no balanço de massa, que utiliza o consumo real do PT6A-67D, nem altera a decisão.") + ...
+                    bloco("Limitações", "A TIT do PW120A é estimada pela fonte [111]. O CT7-5 derivado é uma especificação prevista pelo fabricante, não um valor medido (Strack [40]).") + bloco("Origem", "Folha 4 do Excel, linhas 190 a 209.");
             case "dec_req", t = bloco("Descrição", "Verificação das restrições de massa e de volume de cada arquitetura.") + ...
                     bloco("Leitura", "Verde cumpre, amarelo cumpre com menos de 10 % de folga, vermelho não cumpre. A última linha resume os quatro primeiros requisitos.") + ...
                     bloco("Análise", "A elétrica é excluída pela massa da bateria. O LH₂ e a híbrida cumprem no cenário central, mas não no adverso. A SAF cumpre em ambos.") + ...
@@ -358,10 +497,12 @@ if nargout > 0, varargout{1} = fig; end
     function f = verReferencias()
         F = a1_refs();  f = uifigure('Name', 'Referências (numeração da folha Referências do Excel)', 'Color', 'w', 'Position', [80 80 1100 620]);
         gx = uigridlayout(f, [2 1], 'RowHeight', {26, '1x'}, 'BackgroundColor', 'w');
-        tx = uitable(gx, 'ColumnName', {'N.º','Autores','Ano','Título','Publicação','Aplicação ao projeto'}, 'RowName', {}, 'ColumnWidth', {42,230,60,'1x',250,150});  tx.Layout.Row = 2;
-        X = [cellstr(string(F.n)) F.autores F.ano F.titulo F.publicacao F.aplicacao];  tx.Data = X;
+        th = quadro_html(gx);  th.Layout.Row = 2;  X = [string(F.n) string(F.autores) string(F.ano) string(F.titulo) string(F.publicacao) string(F.aplicacao)];  filtrar("");
         cx_ = uieditfield(gx, 'Placeholder', 'Pesquisar por autor, título ou número', 'ValueChangingFcn', @(~,e) filtrar(e.Value));  cx_.Layout.Row = 1;
-        function filtrar(s), tx.Data = X(any(contains(X, s, 'IgnoreCase', true), 2), :); end
+        function filtrar(s)
+            y_ = X(any(contains(X, s, 'IgnoreCase', true), 2), :);  if s == "", y_ = X; end
+            mostrarHTML(th, {quadro_bloco(["N.º" "Autores" "Ano" "Título" "Publicação" "Aplicação ao projeto"], y_, 'larg', ["46px" "22%" "60px" "" "24%" "13%"], 'esq', [2 4 5 6], 'cls', "p")});
+        end
     end
 
 %% ---------------------------------------------------------------- Explorar: muda-se um parâmetro e vê-se até onde chega o efeito
@@ -384,7 +525,7 @@ if nargout > 0, varargout{1} = fig; end
         x8 = uilabel(q_, 'Text', '');
         fx = uidropdown(q_, 'Items', {'Mostrar: resultados alterados','Mostrar: todos os resultados'}, 'ItemsData', [0 1], 'Value', 0, 'ValueChangedFcn', @(~,~) mostrarExplorar());
         % Resultados à esquerda; à direita, a curva do resultado escolhido
-        tx = uitable(pX, 'ColumnName', {'Resultado','Base','Ensaio','Diferença','%'}, 'RowName', {}, 'ColumnWidth', {'1x', 66, 66, 96, 48}, 'CellSelectionCallback', @(~,e) escolherLinha(e));  tx.Layout.Row = 4;  tx.Layout.Column = 1;
+        tx = quadro_html(pX, @(e) escolherLinha(e));  tx.Layout.Row = 4;  tx.Layout.Column = 1;
         q_ = uigridlayout(pX, [4 1], 'RowHeight', {22, '1x', 26, 52}, 'Padding', 0, 'RowSpacing', 6, 'BackgroundColor', 'w');  q_.Layout.Row = 4;  q_.Layout.Column = 2;
         lx = uilabel(q_, 'Text', '', 'FontWeight', 'bold', 'FontSize', 13);  qx = uigridlayout(q_, [1 1], 'Padding', 0, 'BackgroundColor', 'w', 'Visible', 'off');  axx = uiaxes(qx);
         q2 = uigridlayout(q_, [1 2], 'ColumnWidth', {132, '1x'}, 'Padding', 0, 'BackgroundColor', 'w');  uilabel(q2, 'Text', 'Parâmetro secundário');
@@ -394,7 +535,7 @@ if nargout > 0, varargout{1} = fig; end
         % No lugar da lista de parâmetros: o que está em ensaio e a descrição do parâmetro
         gx = uigridlayout(g, [4 1], 'RowHeight', {22, 150, 26, '1x'}, 'Padding', 0, 'RowSpacing', 6, 'BackgroundColor', cor.fundo, 'Visible', 'off');  gx.Layout.Row = [1 4];  gx.Layout.Column = 1;
         uilabel(gx, 'Text', 'Alterações em ensaio', 'FontWeight', 'bold', 'FontSize', 14);
-        ta = uitable(gx, 'ColumnName', {'Parâmetro','Base','Ensaio'}, 'RowName', {}, 'ColumnWidth', {'1x', 62, 62}, 'SelectionHighlight', 'off');
+        ta = quadro_html(gx);
         bL = uibutton(gx, 'Text', 'Repor o caso base', 'FontSize', 11, 'ButtonPushedFcn', @(~,~) repor());  hx = uihtml(gx);
     end
     function escolherGrupo()
@@ -472,14 +613,12 @@ if nargout > 0, varargout{1} = fig; end
                 fora = (x - s.limite(j_))*s.sentido(j_) < 0 & s.sentido(j_) ~= 0;  if fora, est(end+1,:) = [size(D,1) 3]; end %#ok<AGROW>
             end
         end
-        tx.Data = D;  linhas = lin;  removeStyle(tx);  addStyle(tx, uistyle('HorizontalAlignment', 'center'), 'column', 2:5);
-        if ~isempty(cb), addStyle(tx, uistyle('BackgroundColor', cor.barra, 'FontWeight', 'bold'), 'row', cb); end
-        cc = [cor.mudou; .90 .86 .95; cor.estado(3,:)];  cl_ = [4 4 3];      % azul: mudou · lilás: sem fonte · vermelho: passa o limite
-        for j_ = 1:3, m = est(est(:,2) == j_, 1);  if ~isempty(m), addStyle(tx, uistyle('BackgroundColor', cc(j_,:)), 'cell', [m cl_(j_)*ones(numel(m),1)]); end, end
-        m = find(ismember(string(D(:,4)), ["independente" "sem variação"]));  if ~isempty(m), addStyle(tx, uistyle('FontColor', [.55 .55 .55]), 'cell', [repmat(m,2,1) repelem([3;4], numel(m))]); end
+        linhas = lin;  DX = D;  n_ = size(D,1);  e_ = zeros(n_, 5);  cd = [4 7 3];  cl_ = [4 4 3];      % azul: mudou · lilás: sem fonte · vermelho: passa o limite
+        for j_ = 1:3, m = est(est(:,2) == j_, 1);  e_(m, cl_(j_)) = cd(j_); end
+        mostrarHTML(tx, {quadro_bloco(["Resultado" "Base" "Ensaio" "Diferença" "%"], D, 'est', e_, 'larg', ["" "68px" "68px" "104px" "56px"], 'grupo', cb, 'clique', true, 'cls', "p")});
         % O que está em ensaio
         A = cell(0,3);  for j_ = 1:height(P), x = ler(d,j_);  y = ler(base,j_);  if x ~= y, A(end+1,:) = {P.nome{j_}, char(num(y,[])), char(num(x,[]))}; end, end %#ok<AGROW>
-        ta.Data = A;  removeStyle(ta);  addStyle(ta, uistyle('HorizontalAlignment', 'center'), 'column', 2:3);  bL.Enable = ~isempty(A);
+        DA = A;  mostrarHTML(ta, {quadro_bloco(["Parâmetro" "Base" "Ensaio"], A, 'larg', ["" "64px" "64px"], 'cls', "p")});  bL.Enable = ~isempty(A);
         % Uma frase com o essencial
         if ~livre(iX), sx.Text = "Parâmetro fixo. " + gama(P.campo{iX}).origem;
         elseif curva.i == 0
@@ -563,7 +702,7 @@ if nargout > 0, varargout{1} = fig; end
     function r = explorarTeste(campo, x, i2)            % para os testes automáticos
         separador(8);  iX = find(strcmp(P.campo, campo));  prepararExplorar();  if livre(iX), porValor(x);  correr(); end
         if nargin > 2, d2.Value = find(strcmp(P.campo, i2));  cruzar(); end
-        r = struct('situacao', situacao(a1_saidas(R)), 'frase', sx.Text, 'nota', nx.Text, 'linhas', numel(linhas), 'curva', curva, 'tabela', {tx.Data}, 'd', d, 'R', R);
+        r = struct('situacao', situacao(a1_saidas(R)), 'frase', sx.Text, 'nota', nx.Text, 'linhas', numel(linhas), 'curva', curva, 'tabela', {DX}, 'd', d, 'R', R);
     end
 
 %% ---------------------------------------------------------------- Ficheiros
@@ -597,23 +736,34 @@ if nargout > 0, varargout{1} = fig; end
         end
     end
     function guardarGrafico()                           % só a figura à vista; o título fica no nome do ficheiro
-        t = "Fig_" + strrep(info(nG).num, ".", "_") + "_" + regexprep(strrep(info(nG).titulo, ":", ""), '\s+', '_') + ".png";
-        [f, p] = uiputfile({'*.png';'*.pdf'}, 'Guardar figura', char(t));  figure(fig);
-        if f == 0, return, end
-        h = figure('Visible', 'off', 'Color', 'w', 'Position', [50 50 760 480]);     % desenhada à parte: fundo branco e tamanho sempre igual
-        a1_grafico(nexttile(tiledlayout(h, 1, 1, 'Padding', 'compact')), nG, R);  exportgraphics(h, fullfile(p,f), 'Resolution', 300, 'Padding', 'figure');  close(h);
+        t = "Fig_" + strrep(info(nG).num, ".", "_") + "_" + regexprep(strrep(info(nG).titulo, ":", ""), '\s+', '_') + ".png";  desenho = @(a) a1_grafico(a, nG, R);
+        if sel(eA) == -8, t = "Calibracao_do_ciclo.png";  desenho = @(a) a1_grafico_calibracao(a, R); end
+        guardarDesenho(t, desenho);
+    end
+    function guardarCenario()
+        C = lerCenarios();  k_ = cen(eA);  guardarDesenho("Cenario_PC" + eA + "_" + regexprep(regexprep(C(k_).botao, '[:,]', ''), '\s+', '_') + ".png", @(a) a1_grafico_cenario(a, C, k_));
+    end
+    function guardarDesenho(t, desenho)
+        [f, p] = uiputfile({'*.png';'*.pdf'}, 'Guardar figura', char(t));  figure(fig);  if f ~= 0, exportarDesenho(fullfile(p,f), desenho); end
+    end
+    function exportarDesenho(nome, desenho)             % desenhada à parte: fundo branco e tamanho sempre igual
+        h = figure('Visible', 'off', 'Color', 'w', 'Position', [50 50 760 480]);  desenho(nexttile(tiledlayout(h, 1, 1, 'Padding', 'compact')));
+        exportgraphics(h, nome, 'Resolution', 300, 'Padding', 'figure');  close(h);
     end
 
 %% ---------------------------------------------------------------- Acesso para os testes
     function s = estado()
-        s = struct('d', d, 'R', R, 'V', V, 'etapa', eA, 'figura', sel(eA), 'grupo', dg.Value, 'objetivo', to.Text, 'titulo', lg.Items{lg.ValueIndex}, 'leitura', leitura, 'frase', tl.Text, ...
+        s = struct('d', d, 'R', R, 'V', V, 'etapa', eA, 'figura', sel(eA), 'cenario', cen(eA), 'grupo', dg.Value, 'objetivo', to.Text, 'titulo', lg.Items{lg.ValueIndex}, 'leitura', leitura, 'frase', tl.Text, ...
                    'aviso', av.Text, 'linhas', numel(idx), 'info', "", 'ficha', hp.HTMLSource, 'alt', {{}}, 'res', {{}});
         if ~isempty(hi), s.info = hi.HTMLSource; end
-        if ~isempty(pX), s.alt = ta.Data;  s.res = tx.Data; end
+        if ~isempty(pX), s.alt = DA;  s.res = DX; end
     end
     function separador(k), tg.SelectedTab = ab(k);  trocar(); end
-    function irGrafico(k), eA = str2double(extractAfter(info(k).grupo, 2));  sel(eA) = k;  separador(eA); end
-    function irDecisao(k), sel(7) = k;  separador(7); end
+    function irGrafico(k), eA = str2double(extractAfter(info(k).grupo, 2));  sel(eA) = k;  cen(eA) = 1;  separador(eA); end
+    function irDecisao(k), e_ = 7 - 3*(k == -8);  sel(e_) = k;  cen(e_) = 1;  separador(e_); end
+    function irQuadro(k), e_ = LQ.etapa(k);  sel(e_) = -8-k;  cen(e_) = 1;  separador(e_); end
+    function clicarQuadro(i, b), abrirRegisto(struct('Indices', [i 1 b])); end
+    function irCenario(e, k), cen(e) = k;  separador(e); end
     function grupo(k), dg.Value = k;  desenharParametros(); end
     function verParametro(campo), iP = find(strcmp(P.campo, campo));  dg.Value = find(letras == campo(1));  desenharParametros(); end
 end

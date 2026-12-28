@@ -36,11 +36,13 @@ Z = {{"Potência instalada"         M.P_inst/1000     0 " kW"    "≥ " max(R.V.
      {"Metal, valores centrais"    T.Tm(3)           0 " K"     "≤ " d.t.T_lim mg.T
       "Metal, caso adverso"        T.Tm_adv(3)       0 " K"     "≤ " d.t.T_lim mg.T
       "Eficácia φ, centrais"       T.phi(3)          2 ""       "≥ " T.phi_min(2) 0.05
+      "Eficácia φ, caso adverso"   T.phi_adv(2)       2 ""       "≥ " T.phi_adv(1) 0.05
       "Ar de arrefecimento"        100*d.t.zeta      1 " %"     s{:}}
      {"Consumo em cruzeiro"        C.cr.c            1 " g/kWh" s{:}
       "Consumo na descolagem"      C.to.c            1 " g/kWh" s{:}
       "Cruzeiro, carga parcial"    R.L.c             1 " g/kWh" s{:}
-      "Face ao CT7-5 real"         100*C.d_real      0 " %"     s{:}}
+      "Face ao CT7-5 real"         100*C.d_real      0 " %"     s{:}
+      "Cruzeiro, ciclo calibrado"  R.Cal.projeto(3,2) 1 " g/kWh" s{:}}
      {"Massa SAF"                  I.total(1)        0 kg       "≤ " M.m_proj mg.massa
       "Massa LH₂"                  I.total(2)        0 kg       "≤ " M.m_proj mg.massa
       "Volume SAF"                 I.volume(1)       1 " m³"    "≤ " d.m.V_lim mg.vol

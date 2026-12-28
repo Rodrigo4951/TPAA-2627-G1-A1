@@ -15,6 +15,7 @@ L = {
 'Consumo do ciclo em cruzeiro'              C.cr.c             'g/kWh'  'PC4'  1  -1
 'Consumo do ciclo na descolagem'            C.to.c             'g/kWh'  'PC4'  1  -1
 'Consumo em cruzeiro, com cp variável'      R.X.cr.c           'g/kWh'  'Extra' 1  -1
+'Consumo em cruzeiro, carga parcial e calibrado' R.Cal.projeto(3,2) 'g/kWh'  'PC4'  1  -1
 'Diferença face ao CT7-5 real'              100*C.d_real       '%'      'PC4'  1   0
 'Massa SAF: propulsão + energia'            I.total(1)         'kg'     'PC5'  0  -1
 'Massa LH₂: propulsão + energia'            I.total(2)         'kg'     'PC5'  0  -1

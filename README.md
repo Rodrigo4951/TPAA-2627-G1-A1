@@ -1,112 +1,127 @@
-# Projeto A1 em MATLAB
+# Projeto A1: aeronave commuter de 19 lugares
 
-Commuter de 19 lugares: mesmos cálculos, resultados e gráficos do ficheiro `A1 Project Mission.xlsx`.
+Projeto Integrador de TPAA 2026/27, Universidade de Aveiro.
+Grupo: Gustavo Saturno (111603), Rodrigo Malheiro (115320), Tulio Gonçalves (112879).
 
-## Como correr
+Este pacote dimensiona e compara quatro sistemas propulsivos (SAF, LH₂, híbrido e elétrico) para a missão do Anexo A1: 450 km, 4500 m, Mach 0,42 e MTOM de 8800 kg.
+**Resultado:** turbo-hélice a SAF, a única arquitetura que cumpre massa e volume nos cenários central e adverso.
 
-| Objetivo | Comando no MATLAB (com esta pasta aberta) |
+## 1. Executar o caso nominal
+
+Abrir a pasta `MATLAB` no MATLAB e escrever:
+
+```matlab
+main_A1
+```
+
+O comando lê os dados, corre os cálculos da PC1 à PC7, apresenta os resultados e abre as 29 figuras. Valores esperados:
+
+| Resultado | Valor | Folha |
+|---|---|---|
+| Potência instalada, dois motores | 2148 kW | PC1 |
+| Massa disponível para propulsão e energia | 2436 kg | PC1 |
+| Metal da pá no caso adverso (limite 1200 K) | 1186 K | PC3 |
+| Consumo do ciclo em cruzeiro | 223,4 g/kWh | PC4 |
+| Massa de propulsão e energia: SAF / LH₂ | 1707 / 1763 kg | PC5 |
+| Folga de massa no cenário adverso: SAF / LH₂ | +204 / −232 kg | PC6 |
+| Pontuação: SAF / LH₂ / híbrida | 0,923 / 0,890 / 0,845 | PC7 |
+
+Os mesmos cálculos estão, passo a passo, em `A1 Project Mission.xlsx`.
+
+## 2. Conteúdo do pacote
+
+| Ficheiro ou pasta | Conteúdo |
 |---|---|
-| Resultados e os 29 gráficos | `main_A1` |
-| A interface | `A1_GUI` |
-| Confirmar que é igual ao Excel | `validar_excel` |
-| Testes físicos ao modelo | `testes_A1` |
-| Validar o ciclo com o Cantera | `validar_cantera` |
-| Robustez da TIT e do OPR selecionados face a outras hipóteses | `robustez_escolha` |
-| Interações entre as incertezas do ciclo e da pá | `analise_total` |
+| `A1 Project Mission.xlsx` | Projeto completo: folhas 1 a 7 (PC1 a PC7), folhas de apoio, riscos (7.1), limitações (7.2), gráficos e referências |
+| `A1_Project_Flux.canvas` e `.png` | Fluxograma dos cálculos e das decisões (o `.canvas` abre no Obsidian) |
+| `MATLAB/` | Os mesmos cálculos em código, com interface |
+| `MATLAB/modelo/` | Cálculo físico: uma função por passo |
+| `MATLAB/apoio/` | Apresentação: gráficos, quadros, textos e gamas dos parâmetros. Sem cálculo físico |
+| `MATLAB/dados/` | Referências e textos das folhas, copiados do Excel |
 
-Não requer toolboxes. Testado no MATLAB R2026b.
-`validar_cantera` requer adicionalmente: Cantera 3.2 no Python que o MATLAB usa (`py -m pip install cantera`).
+## 3. Versões
 
-## A interface
+| Programa | Versão | Necessário para |
+|---|---|---|
+| MATLAB | R2026b, sem toolboxes | Tudo o que está em `MATLAB/` |
+| Microsoft Excel | Microsoft 365 | Abrir e recalcular a folha |
+| Python e Cantera | Python 3.13 e Cantera 3.2 (`py -m pip install cantera`) | Só `validar_cantera` |
 
-- **Estrutura**: cada aba apresenta o objetivo da etapa, uma figura ou um quadro e a respetiva conclusão. O detalhe está no botão `i`.
-- **Verificações**, em cima: sete resultados com a cor do cumprimento. A seleção abre a etapa correspondente.
-- **Abas 1 a 7**: as etapas do projeto (PC1 a PC7), pela ordem de trabalho. As setas passam à figura seguinte.
-- **Explorar**: escolhe-se a etapa, o parâmetro e o valor, e a tabela mostra o efeito em todos os resultados do projeto, etapa a etapa.
-  A seleção de um resultado apresenta a curva em toda a gama. As alterações são cumulativas e refletem-se nas figuras das etapas.
-  "Independente" indica ausência de dependência. "Não document." indica uma dependência expectável, sem dados que a quantifiquem (`apoio/a1_lacunas.m`).
-- **Ligações**: a GUI usa `a1_ligado`. No ponto de projeto, coincide com `a1_modelo` e com o Excel. Fora dele, as alterações propagam-se: TIT → ar da pá → ciclo → consumo → combustível → tanque → folga → decisão.
-- **Gamas**: cada parâmetro varia apenas na gama documentada nas fontes (`apoio/a1_gamas.m`). Requisitos do enunciado, constantes, valores medidos e dados com um só valor publicado são apresentados, mas não alteráveis.
-- **Parâmetros**, à esquerda: os de maior efeito na figura aberta. A lista completa de cada etapa está no menu por cima. Escreve-se com vírgula ou ponto.
-- **Guardar**: guarda a figura à vista, em PNG (300 dpi) ou PDF. O número e o título ficam no nome do ficheiro.
-- **Número das figuras**: o primeiro número é a etapa (Fig. 4.2 = segunda figura da PC4). É o mesmo no Excel.
-- **Botão `i`**: explica a etapa, a figura ou o quadro.
-- **Referências**: junto de cada parâmetro aparece só o número. A seleção da fonte apresenta a referência completa; a lista está no menu Referências. Os números são os da folha Referências do Excel.
-- **Cores**: verde cumpre, amarelo cumpre com folga reduzida, vermelho não cumpre, azul alterado face à base.
-- **Cores dos gráficos**: cada cor representa sempre a mesma grandeza, na interface e no Excel (SAF azul, LH₂ laranja, híbrida roxa, motor do projeto azul-ardósia, motores reais cinzento). A lista está em `apoio/a1_cores.m` e no `i` do fundo da janela.
-  Os limiares do amarelo (10 % da massa, 25 K na pá, ...) são uma convenção de leitura, definida em `apoio/a1_verifica.m`, e não alteram os cálculos.
-- Os textos das explicações estão em `apoio/a1_etapas.m`, `apoio/a1_info.m` e `apoio/a1_parametros.m`.
-- Os quadros completos das folhas exportam-se em Ficheiro > Exportar quadros para Excel.
+## 4. Dados, unidades e fontes
 
-## Percurso dos cálculos
+- **Dados de entrada:** todos em `modelo/a1_dados.m`. Cada linha tem valor, unidade, gama, célula do Excel, nome e fonte.
+- **Unidades:** SI nos cálculos. A unidade está indicada em cada dado e em cada resultado. O consumo é apresentado em g/kWh.
+- **Fontes:** `[n]` é o número na folha Referências do Excel (111 referências). A coluna "Aplicação ao projeto" indica se a fonte é da classe de 19 lugares, de potência semelhante, de uma aeronave maior ou de física geral.
+- **Gamas:** a origem de cada uma está em `apoio/a1_gamas.m`. Os requisitos do enunciado, as constantes e os dados com um só valor publicado são fixos.
+- **Hipóteses para 2040:** estão assinaladas na coluna "Tipo" do Excel e discutidas na PC6, secção 17.
 
-`a1_modelo.m` chama uma função por passo, pela ordem em que os dados são precisos:
-
-PC1 a PC7 são as folhas 1 a 7 do Excel (PC3_varrimento é a 3.1, PC4_sens a 4.1 e PC6_fatorial a 6.1).
-
- Ordem | Função | Folha | Objetivo
-|---|---|---|---|
-| 1 | `pc1_missao` | PC1 | Potência, energia e massa disponível |
-| 2 | `pc6_intervalos` | PC6, secção 1 | Valores favorável, central e adverso |
-| 3 | `pc2_screening` | PC2 | Seleção preliminar das quatro arquiteturas |
-| 4 | `pc3_varrimento` | PC3, secção 6 e PC3_varrimento | TIT, OPR e arrefecimento de menor consumo |
-| 5 | `pc4_ciclo` | PC4 | Desempenho do ciclo |
-| 5b | `pc3_termica` | PC3, secções 2-5 e 7 | Verificação térmica da pá e sensibilidade |
-| 6 | `pc4_tendencias` | PC4_sens | Tendências do consumo |
-| 7 | `pc4_cp_variavel` | não está no Excel | Validação da análise quente e efeito do H₂ |
-| 8 | `pc3_consequencias` | PC3, secções 8 e 10 | Verificação do ar de arrefecimento e efeito no consumo |
-| 9 | `pc5_integracao` | PC5 | Integração e folga total face ao Beechcraft 1900D |
-| 10 | `pc1_verificacao` | PC1, linhas 80-92 | Verificação da potência instalada |
-| 11 | `pc6_incerteza` | PC6 | Cenários, sensibilidade e fatorial |
-| 12 | `pc6_datas` | PC6, secção 17 | Horizonte tecnológico comum |
-| 13 | `verificar_tanque` | PC2, secções 10 e 12 | Resistência, evaporação e isolamento do tanque de LH₂ |
-| 14 | `verificar_fuselagem` | PC2, secção 11 | Integração do tanque numa aeronave de 19 lugares |
-| 15 | `verificar_helice` | PC1, linhas 104-113 | Verificação da eficiência da hélice |
-| 16 | `pc7_decisao` | PC7 | Restrições, pontuação e recomendação |
-| 17 | `carga_parcial` | PC4, "Carga parcial" | Consumo em carga parcial |
-| 18a | `pc7_metodos` | PC7, secção 11 | Influência do método de agregação |
-| 18b | `pc7_pesos` | PC7, secções 9 e 10 | Origem e limiares dos pesos |
-| 19 | `pc7_multi` | PC6, secção 18 | Análise multiparamétrica da decisão |
-
-Funções físicas usadas por várias folhas: `atmosfera`, `ciclo_turbohelice`, `pa_furos`, `tanque_lh2`, `eficiencia_tamanho`, `massa_bateria`, `gas_ideal`, `h2_saturado`, `ciclo_cp_variavel`.
-
-## As três análises do ciclo
-
-| Análise | Gases | Cruzeiro (g/kWh) | Descolagem (g/kWh) |
-|---|---|---|---|
-| Fria | cp do ar em todo o motor | 204,7 | 225,6 |
- **Quente (adotada)**  cp 1148, γ 1,333 | **223,4** | **246,7** |
-| cp variável | NASA TM-4513, combustão completa | 212,5 | 232,2 |
-| Cantera (validação) | GRI-Mech 3.0, equilíbrio químico | 213,1 | 232,9 |
-
-- O cálculo próprio e o Cantera diferem 0,3 %. Sem dissociação (`validar_cantera(false)`) diferem 0,02 %.
-- A análise quente apresenta um consumo 5 a 6 % superior ao do cp variável: é conservadora.
-- A massa não é afetada: o balanço utiliza a massa e o consumo reais do PT6A-67D (Beechcraft 1900D).
-- Com os gases do H₂, o LH₂ consome menos 3,3 % de energia do que a SAF: `d.a.f_H2 = 0,967` (PC4, B19 no Excel).
-
-## Pastas
-
-- `modelo/` — os cálculos do projeto.
-  Os dados estão todos em `a1_dados.m`, com unidade, intervalo, célula do Excel e fonte.
-- `apoio/` — apresentação: gráficos, quadros, ligação às células do Excel. Sem cálculo físico.
-- `dados/referencias.json` — a lista numerada das fontes, igual à do Excel.
-- `dados/folhas_excel.json` — textos e disposição das folhas, copiados do Excel na versão de 28/12/2026.
-  Utilizados apenas na exportação dos quadros. Alterações posteriores aos **textos** do Excel não são refletidas. Os números são sempre calculados.
-
-## Alterar um valor sem a GUI
+Para alterar um dado:
 
 ```matlab
 d = a1_dados();
-d.c.OPR = 30;            % c = ciclo; ver os nomes em a1_dados.m
+d.c.OPR = 30;          % grupos: m missão, a arquiteturas, t térmica, c ciclo, l hidrogénio, u incerteza, w decisão
 R = a1_modelo(d);
-R.C.cr.c                 % consumo em cruzeiro, g/kWh
+R.C.cr.c               % consumo em cruzeiro, g/kWh
 ```
 
-## Limitações
+## 5. Sequência de cálculo
 
-As medidas da cabina e da hélice são de aeronaves reais de 19 lugares, usados como **representativos da classe**. O Anexo não as define.
+`a1_modelo.m` corre todas as funções, com a ordem indicada no próprio ficheiro. Por etapa:
 
-As mesmas do Excel: modelo 0D, ciclo otimista face ao CT7-5, arrefecimento apenas da pá, combustível não utilizável não incluído.
-A recomendação respeita primeiro as restrições de massa e volume (central e adverso) e só depois a pontuação.
+| Etapa | Objetivo | Funções principais |
+|---|---|---|
+| PC1 | Potência, energia e massa disponível | `pc1_missao`, `pc1_verificacao`, `verificar_helice` |
+| PC2 | Seleção preliminar das quatro arquiteturas; tanque de LH₂ | `pc2_screening`, `verificar_tanque`, `verificar_fuselagem` |
+| PC3 | Escolha de TIT, OPR e ar; temperatura da pá e revestimento | `pc3_varrimento`, `pc3_termica`, `pc3_circuito`, `pc3_consequencias` |
+| PC4 | Ciclo, tendências, carga parcial e calibração | `pc4_ciclo`, `pc4_tendencias`, `pc4_cp_variavel`, `carga_parcial`, `calibracao_ciclo` |
+| PC5 | Fecho de massa, volume e energia das finalistas | `pc5_integracao` |
+| PC6 | Cenários, sensibilidade, valores críticos e fatorial | `pc6_intervalos`, `pc6_incerteza`, `pc6_datas`, `sensibilidade_normalizada` |
+| PC7 | Restrições, pontuação, pesos, riscos e limitações | `pc7_decisao`, `pc7_metodos`, `pc7_pesos`, `pc7_multi`, `pc7_riscos` |
 
-Valores muito fora dos intervalos de `a1_dados` conduzem a resultados sem validade física; a GUI avisa a vermelho.
+A decisão aplica primeiro as restrições de massa e volume. A pontuação só ordena as arquiteturas que as cumprem.
+
+## 6. Verificação e validação
+
+| Evidência | Resultado | Onde está |
+|---|---|---|
+| Dois cálculos do projeto, em Excel e em MATLAB | Iguais nas 14 111 células calculadas | Todas as folhas |
+| Ciclo ideal, com solução exata | Eficiência térmica igual à teórica (57,5 %) | PC4, linha 64 |
+| Equação de Breguet, cálculo independente | Diferença de 1,7 % no combustível de cruzeiro | PC4, linha 61; PC6, secção 6 |
+| Cantera, com propriedades reais dos gases | Diferença máxima de 0,4 % face ao ciclo com cp variável | `validar_cantera`; PC4, linha 125 |
+| Cinco motores com dados publicados | Erro até 3,2 % nos três motores de teste, depois da calibração | PC4, linhas 132 e 190 |
+| Beechcraft 1900D, aeronave de 19 lugares | Combustível por km e por tonelada de MTOM: +6 % | PC6, secção 13 |
+
+Três estudos correm à parte do caso nominal, porque demoram mais ou exigem outro programa. Os resultados estão no Excel:
+
+| Comando | Objetivo | Resultado |
+|---|---|---|
+| `validar_cantera` | Compara o ciclo com o Cantera | Ver quadro anterior |
+| `robustez_escolha` | Repete a escolha de TIT e OPR com 16 hipóteses alternativas | O ponto adotado fica até 1,5 % acima do consumo mínimo (PC3, secção 6) |
+| `analise_total` | Mede as interações entre as incertezas do ciclo e da pá | 1,8 % no ciclo e 0,6 % na pá (PC6, secção 19) |
+
+## 7. Interface
+
+```matlab
+A1_GUI
+```
+
+- **Verificações**, em cima: sete resultados face ao limite. Verde cumpre, amarelo cumpre com folga reduzida, vermelho não cumpre. Um clique abre a etapa.
+- **Parâmetros**, à esquerda: valor, gama e fonte. Só variam dentro da gama documentada.
+- **Abas 1 a 7**: figuras e quadros de cada etapa, pela ordem do projeto. Nos quadros de casos e nos registos, um clique numa linha mostra o detalhe.
+- **Cenários**, nas abas 3, 4, 6 e 7: um botão por cenário analisado, com o que muda, o resultado e a conclusão. O primeiro botão repõe o caso base.
+- **Explorar**: altera um parâmetro e mostra o efeito em todos os resultados do projeto.
+- **Botão `i`**: explica a etapa, a figura, o quadro ou o cenário. **Guardar**: exporta a figura em PNG ou PDF.
+
+No ponto de projeto, a interface dá os valores do Excel. Fora dele, a alteração propaga-se às grandezas ligadas (`modelo/a1_ligado.m`): por exemplo TIT → ar da pá → ciclo → consumo → combustível → folga → decisão.
+
+## 8. Domínio de validade e limitações
+
+- **Válido para:** missão A1, turbo-hélice de cerca de 1 MW por motor, cruzeiro a 4500 m e Mach 0,42, modelo 0D.
+- **Ciclo otimista:** o consumo calculado é 10 % inferior ao de um motor real comparável. Por isso, o balanço de massa utiliza o consumo publicado do PT6A-67D.
+- **Pá:** uma temperatura média, sem pontos quentes nem análise de tensões.
+- **Não incluído:** combustível não utilizável, posição dos tanques e centro de gravidade.
+- **Textos:** os números do MATLAB são sempre calculados. Os textos das folhas em `dados/` são cópias de 28/12/2026 e não acompanham alterações posteriores do Excel.
+
+O registo completo, com efeito, limiar e forma de superar cada limitação, está na folha 7.2.
+
+A utilização de ferramentas de IA está descrita na declaração entregue com o relatório.

@@ -61,6 +61,15 @@ casos = {
  'Ciclo ideal, parado, frio'   {'ideal',true}
  'TIT mínima do Anexo'         {'TIT',c.TIT+100,'OPR',20,'zeta',B.Bii.zeta(B.anexo)}
  'Análise fria'                {'fria',true}};
+% Sensibilidade normalizada (PC6, secção 20): cada dado ±1 % e ±0,5 %
+par = {'TIT','TIT',c.TIT; 'OPR','OPR',c.OPR; 'ηpc','npc',c.npc; 'ηpt','npt',c.npt; 'Δp','dp',c.dp; 'PCI','PCI',c.PCI; 'ζ','zeta',t.zeta};
+passo = [0.01 -0.01 0.005 -0.005];  txt = {'+1 %' '−1 %' '+0,5 %' '−0,5 %'};
+for i = 1:size(par,1)
+    for j = 1:4, casos(end+1,:) = {[par{i,1} ' ' txt{j}], {par{i,2}, par{i,3}*(1+passo(j))}}; end %#ok<AGROW>
+end
+% Hipóteses alternativas (PC4, linha 211): admissão com perdas (eficiência e razão de pressão) e caixa redutora
+x = (m.gama-1)/2*m.mach^2;
+casos = [casos; {'Admissão 0,95' {'pid',((1+0.95*x)/(1+x))^(m.gama/(m.gama-1))}; 'Admissão πd 0,97' {'pid',0.97}; 'Caixa redutora 0,95' {'ncx',0.95}}];
 n = size(casos,1);  X = NaN(n,23);  cpa = C.cr.cpa;
 for i = 1:n
     X(i,:) = um_caso(casos{i,2});

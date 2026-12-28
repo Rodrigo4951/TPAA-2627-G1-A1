@@ -60,7 +60,7 @@
    "x": 5424,
    "y": 34,
    "width": 708,
-   "height": 4313,
+   "height": 4365,
    "label": ""
   },
   {
@@ -747,27 +747,27 @@
   {
    "id": "n074",
    "type": "text",
-   "text": "## 7.6 Limitações assumidas\n| limitação | efeito |\n|---|---|\n| ciclo 10 % abaixo do CT7-5 | nenhum na massa: utiliza-se o consumo real |\n| arrefecimento apenas da pá móvel, temperatura média | ciclo +0 a +4 % |\n| combustível não utilizável | cerca de 8 kg por cada 1 % |",
+   "text": "## 7.6 Riscos prioritários\n14 riscos registados (folha 7.1), ordenados por relevância. Os cinco primeiros:\n\n| risco | valor desfavorável | limiar | mitigação |\n|---|---|---|---|\n| massa específica do motor | 1,30 | 1,19 | motor até ao limiar |\n| massa da aeronave | +19 % | +10 % | controlo de massa |\n| temperatura local da pá (RTDF) | 0,145 | 0,131 | mais ar ou TIT inferior |\n| SAF a 100 % não aprovado | mistura de 50 % | 100 % | operar com mistura |\n| oferta e custo do SAF | quota de 34 % em 2040 | 100 % | contratos, mistura |",
    "x": 5458,
    "y": 3113,
    "width": 640,
-   "height": 315
+   "height": 444
   },
   {
    "id": "n075",
    "type": "text",
-   "text": "## 7.7 Riscos\n| risco | mitigação |\n|---|---|\n| massa acima do previsto | controlo de massa; reduzir carga ou alcance |\n| potência em altitude | menor razão de subida no topo (300 ft/min) |\n| SAF a 100 % não certificada | mistura até 50 % |\n| temperatura das pás | furos retos e lisos, já utilizados em serviço; caso adverso cumprido |\n| oferta e custo de SAF | contratos, mistura |",
+   "text": "## 7.7 Limitações de relevância elevada\n22 limitações registadas (folha 7.2). Nenhuma das quantificadas altera a seleção.\n\n| limitação | efeito | limiar |\n|---|---|---|\n| temperatura média por pá, sem pontos quentes | +19 K | 14 K |\n| sem análise de tensões, fadiga e vibrações | não quantificado | - |\n| dados de descolagem da classe | 8 pontos de folga | 3 |",
    "x": 5458,
-   "y": 3480,
+   "y": 3609,
    "width": 640,
-   "height": 382
+   "height": 305
   },
   {
    "id": "n076",
    "type": "text",
    "text": "# Recomendação\n## Turbo-hélice a SAF, dois motores\n2148 kW · OPR 20 · TIT 1450 K · furos retos e TBC · 1707 kg · 1,05 m³\n\n**Confiança:** média.\n\n**Fundamento:** única arquitetura que cumpre massa e volume nos cenários central e adverso; tem também a maior pontuação.\n\n**Condições de revisão:** LH₂, se índice do tanque ≥ 0,305 **e** (peso do CO₂ > 14 % ou TRL > 4,9) · SAF, se η_p < 0,71 · consumo +22 % (adverso) · bateria ≥ 1341 Wh/kg (elétrica).",
    "x": 5458,
-   "y": 3914,
+   "y": 3966,
    "width": 640,
    "height": 399,
    "color": "4"

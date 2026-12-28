@@ -451,20 +451,20 @@
 },
 {
 "n": 51,
-"autores": "Autores por identificar",
-"ano": "s.d.",
-"titulo": "Simulação LES da temperatura à saída de um combustor",
-"publicacao": "ResearchGate",
-"ligacao": "www.researchgate.net/publication/305632822",
+"autores": "Kocaman, O. C.; Aksu, T.; Uslu, S.",
+"ano": "2016",
+"titulo": "Large-Eddy Simulation of a Full Annular RQL Combustion Chamber & Fuel Distribution Effects on the Combustor Exit Temperature Profile",
+"publicacao": "52nd AIAA/SAE/ASEE Joint Propulsion Conference, AIAA 2016-4786",
+"ligacao": "doi.org/10.2514/6.2016-4786",
 "aplicacao": "Geral (física ou método)"
 },
 {
 "n": 52,
-"autores": "Universidade de Beihang",
-"ano": "s.d.",
-"titulo": "The effects of flame coupling on exit temperature distribution in…",
-"publicacao": "Portal de investigação",
-"ligacao": "research.buaa.edu.cn/en/publications/the-effects-of-flame-coupling-on-exit-temperature-distribution-in",
+"autores": "Wang, J.; Yan, X.; Wang, Z.; Hui, X.; Zhang, C.; Tao, W.; Sung, C.-J.",
+"ano": "2025",
+"titulo": "The effects of flame-coupling on exit temperature distribution in a centrally-staged combustor",
+"publicacao": "Applied Thermal Engineering, 279, 127875",
+"ligacao": "doi.org/10.1016/j.applthermaleng.2025.127875",
 "aplicacao": "Geral (física ou método)"
 },
 {
@@ -514,12 +514,12 @@
 },
 {
 "n": 58,
-"autores": "Guštin, A. Z.; Žužek, B.; Podgornik, B.",
-"ano": "2022",
-"titulo": "Creep Life Prediction of 10CrMo9-10 Steel by Larson-Miller Model",
-"publicacao": "Materials, 15(13), 4431",
-"ligacao": "doi.org/10.3390/ma15134431",
-"aplicacao": "Fora da classe"
+"autores": "Larson, F. R.; Miller, J.",
+"ano": "1952",
+"titulo": "A Time-Temperature Relationship for Rupture and Creep Stresses",
+"publicacao": "Transactions of the ASME, 74(5), 765-771",
+"ligacao": "doi.org/10.1115/1.4015909",
+"aplicacao": "Geral (física ou método)"
 },
 {
 "n": 59,
@@ -880,5 +880,122 @@
 "publicacao": "Mathematical and Computer Modelling, 49(5-6), 1221-1229",
 "ligacao": "doi.org/10.1016/j.mcm.2008.06.019",
 "aplicacao": "Geral (física ou método)"
+},
+{
+"n": 99,
+"autores": "Cunha, F. J.",
+"ano": "2006",
+"titulo": "Heat Transfer Analysis, secção 4.4 do The Gas Turbine Handbook",
+"publicacao": "National Energy Technology Laboratory (NETL), pp. 389-411",
+"ligacao": "www.netl.doe.gov/sites/default/files/gas-turbine-handbook/4-4.pdf",
+"aplicacao": "Geral (física ou método)"
+},
+{
+"n": 100,
+"autores": "União Europeia",
+"ano": "2023",
+"titulo": "Regulamento (UE) 2023/2405, ReFuelEU Aviation",
+"publicacao": "Jornal Oficial da União Europeia",
+"ligacao": "eur-lex.europa.eu/eli/reg/2023/2405/oj/eng",
+"aplicacao": "Geral (física ou método)"
+},
+{
+"n": 101,
+"autores": "Hamilton, J.; Elliott, K.; Singh, P.; Khandelwal, B.",
+"ano": "2024",
+"titulo": "Investigation on elastomer behaviour when exposed to conventional and sustainable aviation fuels",
+"publicacao": "The Aeronautical Journal, 128(1325), 1485-1500",
+"ligacao": "doi.org/10.1017/aer.2024.59",
+"aplicacao": "Geral (física ou método)"
+},
+{
+"n": 102,
+"autores": "Kuk, V. H. M.; Ireland, P. T.; Jones, T. V.; Rose, M. G.",
+"ano": "1994",
+"titulo": "Particle Deposition in Gas Turbine Blade Film Cooling Holes",
+"publicacao": "AGARD-CP-558; NASA NTRS 19950013245",
+"ligacao": "ntrs.nasa.gov/citations/19950013245",
+"aplicacao": "Avião ou motor maior"
+},
+{
+"n": 103,
+"autores": "NASA",
+"ano": "2016",
+"titulo": "NASA Systems Engineering Handbook, rev. 2, NASA/SP-2016-6105",
+"publicacao": "National Aeronautics and Space Administration",
+"ligacao": "www.nasa.gov/reference/6-4-technical-risk-management",
+"aplicacao": "Geral (física ou método)"
+},
+{
+"n": 104,
+"autores": "Sutherland, H.; Recchia, G.; Dryhurst, S.; Freeman, A. L. J.",
+"ano": "2022",
+"titulo": "How People Understand Risk Matrices, and How Matrix Design Can Improve their Use: Findings from Randomized Controlled Studies",
+"publicacao": "Risk Analysis, 42(5), 1023-1041",
+"ligacao": "doi.org/10.1111/risa.13822",
+"aplicacao": "Geral (física ou método)"
+},
+{
+"n": 105,
+"autores": "Lee, D. S.; Fahey, D. W.; Skowron, A.; et al.",
+"ano": "2021",
+"titulo": "The contribution of global aviation to anthropogenic climate forcing for 2000 to 2018",
+"publicacao": "Atmospheric Environment, 244, 117834",
+"ligacao": "doi.org/10.1016/j.atmosenv.2020.117834",
+"aplicacao": "Geral (física ou método)"
+},
+{
+"n": 106,
+"autores": "Perry, D.",
+"ano": "2023",
+"titulo": "ZeroAvia flies Do 228 modified with hydrogen fuel cell powertrain",
+"publicacao": "FlightGlobal, 19 de janeiro de 2023",
+"ligacao": "www.flightglobal.com/aerospace/zeroavia-flies-do-228-modified-with-hydrogen-fuel-cell-powertrain/151720.article",
+"aplicacao": "Classe de 19 lugares"
+},
+{
+"n": 107,
+"autores": "Strangman, T. E.; Neumann, J. F.; Liu, A.",
+"ano": "1986",
+"titulo": "Thermal barrier coating life prediction model development",
+"publicacao": "Turbine Engine Hot Section Technology 1986, NASA CP-2444, pp. 435-446",
+"ligacao": "ntrs.nasa.gov/citations/19890003549",
+"aplicacao": "Motor pequeno (TFE731)"
+},
+{
+"n": 108,
+"autores": "Qiao, D.; Man, J.; Yan, W.; Xue, B.; Bian, X.; Zeng, W.",
+"ano": "2024",
+"titulo": "Comprehensive Understanding of the Effect of TGO Growth Modes on Thermal Barrier Coating Failure Based on a Simulation",
+"publicacao": "Materials, 17(1), 180",
+"ligacao": "doi.org/10.3390/ma17010180",
+"aplicacao": "Geral (física ou método)"
+},
+{
+"n": 109,
+"autores": "Dinwiddie, R. B.; Beecher, S. C.; Porter, W. D.; Nagaraj, B. A.",
+"ano": "1996",
+"titulo": "The effect of thermal aging on the thermal conductivity of plasma sprayed and EB-PVD thermal barrier coatings",
+"publicacao": "ASME Turbo Expo 96, CONF-9606158-1",
+"ligacao": "www.osti.gov/biblio/244524",
+"aplicacao": "Geral (física ou método)"
+},
+{
+"n": 110,
+"autores": "Zhu, D.; Miller, R. A.",
+"ano": "2004",
+"titulo": "Thermal and Environmental Barrier Coatings for Advanced Propulsion Engine Systems",
+"publicacao": "NASA/TM-2004-213129, ARL-TR-3263",
+"ligacao": "ntrs.nasa.gov/citations/20040110835",
+"aplicacao": "Geral (física ou método)"
+},
+{
+"n": 111,
+"autores": "Specific Range Solutions Ltd.",
+"ano": "2009",
+"titulo": "Parametric Specific Fuel Consumption Analysis of the PW120A Turboprop Engine",
+"publicacao": "SRS-TSD-002, rev. 1",
+"ligacao": "www.srs.aero/wordpress/wp-content/uploads/2009/03/srs-tsd-002-rev-1-pw120a-sfc-analysis.pdf",
+"aplicacao": "Avião ou motor maior"
 }
 ]
