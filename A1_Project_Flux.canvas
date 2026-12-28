@@ -1,0 +1,1309 @@
+{
+ "nodes": [
+  {
+   "id": "g1",
+   "type": "group",
+   "x": 804,
+   "y": 34,
+   "width": 708,
+   "height": 5056,
+   "label": ""
+  },
+  {
+   "id": "g2",
+   "type": "group",
+   "x": 1574,
+   "y": 34,
+   "width": 708,
+   "height": 4366,
+   "label": ""
+  },
+  {
+   "id": "g3",
+   "type": "group",
+   "x": 2344,
+   "y": 34,
+   "width": 708,
+   "height": 4263,
+   "label": ""
+  },
+  {
+   "id": "g4",
+   "type": "group",
+   "x": 3114,
+   "y": 34,
+   "width": 708,
+   "height": 7147,
+   "label": ""
+  },
+  {
+   "id": "g5",
+   "type": "group",
+   "x": 3884,
+   "y": 34,
+   "width": 708,
+   "height": 3309,
+   "label": ""
+  },
+  {
+   "id": "g6",
+   "type": "group",
+   "x": 4654,
+   "y": 34,
+   "width": 708,
+   "height": 4544,
+   "label": ""
+  },
+  {
+   "id": "g7",
+   "type": "group",
+   "x": 5424,
+   "y": 34,
+   "width": 708,
+   "height": 4313,
+   "label": ""
+  },
+  {
+   "id": "n000",
+   "type": "text",
+   "text": "# Como foi feito o projeto A1\nLer da esquerda para a direita. Cada coluna é um PC; dentro dela, de cima para baixo.\n\n**Sequência:** missão → arquiteturas admissíveis → arrefecimento da pá, TIT e OPR → desempenho do ciclo → integração → incerteza → decisão.\n\nEm cada passo: **o que se calculou**, a **fórmula** (com o resultado), **de onde vem** e as **hipóteses**.\n\nCores: azul = objetivo do PC · sem cor = passo · verde = resultados transferidos para a etapa seguinte.\n\nValores da folha `A1 Project Mission.xlsx`. «Aulas, p. N» = número da página do PDF.",
+   "x": 68,
+   "y": 68,
+   "width": 640,
+   "height": 443,
+   "color": "6"
+  },
+  {
+   "id": "n001",
+   "type": "text",
+   "text": "# Três conclusões principais\n1. As **massas** baseiam-se em motores reais (PT6A-67D, de uma aeronave de 19 lugares). O **ciclo** é utilizado para analisar tendências.\n2. **As restrições precedem a pontuação.** Só a **SAF cumpre nos três cenários**, com motores existentes, exceto com a massa específica do motor do L 410 NG. O LH₂ cumpre no central, mas não no adverso, pelo que não é elegível.\n3. Na pontuação, o fator determinante é a **maturidade**. Com o TRL atual, a SAF é selecionada em 496 de 512 combinações. A seleção do LH₂ exigiria um índice do tanque ≥ 0,305 **e** um peso do CO₂ > 14 % ou um TRL > 4,9.",
+   "x": 68,
+   "y": 563,
+   "width": 640,
+   "height": 339,
+   "color": "2"
+  },
+  {
+   "id": "n002",
+   "type": "text",
+   "text": "# PC1 · Missão e requisitos\n**Objetivo:** determinar a potência, a energia e a massa disponível para propulsão e energia.",
+   "x": 838,
+   "y": 68,
+   "width": 640,
+   "height": 189,
+   "color": "5"
+  },
+  {
+   "id": "n003",
+   "type": "text",
+   "text": "## 1.1 Massa disponível para propulsão e energia\nÉ o limite de massa de todas as arquiteturas.\n\n**Partida:** a massa à descolagem é a soma das parcelas e não pode exceder o MTOM.\n\n$$\\begin{aligned} MTOM &\\geq m_{aeronave}+m_{útil}+m_{margem}+m_{tot}\\\\ m_{tot} &\\leq \\underbrace{MTOM-m_{aeronave}-m_{útil}}_{m_{disp}}-m_{margem}\\end{aligned}$$\n\n**Fórmulas usadas e resultado:**\n\n$$m_{disp}=8800-4200-1900=2700\\ kg$$\n\n$$m_{proj}=m_{disp}-0{,}03\\cdot MTOM=2436\\ kg$$\n\n**Vem de:** Anexo A1, secções 1 e 8 (dados e margem de projeto ≥ 3 % do MTOM).",
+   "x": 838,
+   "y": 309,
+   "width": 640,
+   "height": 448
+  },
+  {
+   "id": "n004",
+   "type": "text",
+   "text": "## 1.2 Ar em cruzeiro (4500 m)\n**Partida:** equilíbrio de uma coluna de ar + gás perfeito. Na troposfera $T$ desce 0,0065 K por metro.\n\n$$\\frac{dp}{p}=-\\frac{g_0}{RT}\\,dh \\;\\Rightarrow\\; \\frac{p}{p_{sl}}=\\left(\\frac{T}{T_{sl}}\\right)^{g_0/(R\\alpha)}$$\n\n**Fórmulas usadas e resultado:**\n\n$$T=288{,}15-0{,}0065\\,h=258{,}9\\ K$$\n\n$$p=101325\\left(\\frac{T}{288{,}15}\\right)^{g_0/(R\\alpha)}=57{,}7\\ kPa$$\n\n$$\\rho=\\frac{p}{RT}=0{,}777\\ kg/m^3 \\qquad V=M\\sqrt{\\gamma RT}=135{,}5\\ m/s$$\n\n**Vem de:** Atmosfera ISA, Anexo A1, secção 4 (indica os valores de controlo).",
+   "x": 838,
+   "y": 809,
+   "width": 640,
+   "height": 486
+  },
+  {
+   "id": "n005",
+   "type": "text",
+   "text": "## 1.3 Aerodinâmica em cruzeiro\n**Partida:** voo estabilizado, logo $L=m_{cr}g$ e $T=D$. A polar junta o arrasto sem sustentação ($C_{D0}$) ao induzido ($kC_L^2$).\n\n**Fórmulas usadas e resultado:**\n\n$$q=\\tfrac12\\rho V^2=7128\\ Pa \\qquad C_L=\\frac{m_{cr}\\,g}{q\\,S}=0{,}340$$\n\n$$C_D=C_{D0}+k\\,C_L^2=0{,}0358 \\qquad D=q\\,S\\,C_D=8165\\ N$$\n\n**Vem de:** Anexo A1, secção 9; $C_{D0}$ = 0,030, k = 0,050, S = 32 m².\n\n**Hipóteses:**\n- Cruzeiro a 90 % do MTOM, massa constante (conservador).",
+   "x": 838,
+   "y": 1347,
+   "width": 640,
+   "height": 431
+  },
+  {
+   "id": "n006",
+   "type": "text",
+   "text": "## 1.4 Potência em cruzeiro\n**Partida:** potência propulsiva = arrasto × velocidade; a eficiência da hélice relaciona-a com a potência no veio.\n\n$$P_{prop}=D\\,V=1106\\ kW \\qquad P_{cr}=\\frac{P_{prop}}{\\eta_p}=1317\\ kW$$\n\n**Vem de:** rendimento da hélice: Aulas, «2-Motores Aeróbios», p. 148. η_p = 0,84: Anexo A1, secção 6; publicado 0,85 a 0,86 em cruzeiro (Spinelli, 2025; Habermann, 2023).",
+   "x": 838,
+   "y": 1830,
+   "width": 640,
+   "height": 333
+  },
+  {
+   "id": "n007",
+   "type": "text",
+   "text": "## 1.5 Potência instalada\nO Anexo indica um fator preliminar (2,4 × cruzeiro), que conduz a um motor 47 % mais potente do que o de uma aeronave real. Adota-se a potência específica de uma aeronave de 19 lugares.\n\n$$P_{inst}=\\left(\\frac{P}{MTOM}\\right)_{1900D}\\cdot MTOM=0{,}244\\cdot 8800=2148\\ kW$$\n\n**Vem de:** Beechcraft 1900D, NASA, Cai et al. (2023), tabela VIII.\n\n**Hipóteses:**\n- São 2 motores de 1074 kW cada.",
+   "x": 838,
+   "y": 2215,
+   "width": 640,
+   "height": 384
+  },
+  {
+   "id": "n008",
+   "type": "text",
+   "text": "## 1.6 Subida e descida integradas\nSubstituem os fatores preliminares 1,6 e 0,30 do Anexo.\n\n**Partida:** a potência equilibra o arrasto e a variação de energia potencial. Integração em cinco troços de altitude.\n\n$$P=\\frac{D\\,V \\pm m\\,g\\,\\dot h}{\\eta_p} \\qquad E=\\sum_{i=1}^{5}P_i\\,\\Delta t$$\n\n**Resultado (média):** subida 1296 kW · descida 476 kW.\n\n**Vem de:** perfil a 160 kt e 200 kt equivalentes (Cai et al., 2023); durações do Anexo A1, secção 5.",
+   "x": 838,
+   "y": 2651,
+   "width": 640,
+   "height": 398
+  },
+  {
+   "id": "n009",
+   "type": "text",
+   "text": "## 1.7 Energia da missão\n**Partida:** a energia é a potência integrada no tempo.\n\n$$t_{cr}=\\frac{450\\,000}{V}=3322\\ s \\qquad E=\\sum_i P_i\\,t_i=8147\\ MJ$$\n\n| Segmento | kW | min | MJ |\n|---|---|---|---|\n| táxi | 132 | 10 | 79 |\n| descolagem | 2148 | 1 | 129 |\n| subida | 1296 | 14 | 1088 |\n| cruzeiro | 1317 | 55 | 4374 |\n| descida | 476 | 12 | 343 |\n| reserva | 790 | 45 | 2133 |\n\n**Hipóteses:**\n- Os 450 km são considerados integralmente em cruzeiro (requisito de missão, conservador).\n- Táxi e reserva: fatores 0,1 e 0,6 do Anexo, confirmados.",
+   "x": 838,
+   "y": 3101,
+   "width": 640,
+   "height": 598
+  },
+  {
+   "id": "n010",
+   "type": "text",
+   "text": "## 1.8 Verificação da potência instalada\n| Condição | exigida (kW) | folga |\n|---|---|---|\n| cruzeiro a 4500 m | 1721 | 25 % |\n| topo da subida | 1811 | 19 % |\n| topo, hélice real (0,73) | 2084 | 3 % |\n| um motor inoperativo, 35 °C, MTOM | 2089 | 3 % |\n| idem, com o peso previsto | 1835 | 17 % |\n\n**Vem de:** subir a 2,4 % com um motor: 25.121(b). Sustentação máxima 2,0: Sun et al. (2018).\n\n**Justificação da potência adotada:** as folgas mínimas correspondem a condições exigentes (certificação com um motor inoperativo). No topo da subida exige-se 1055 ft/min. Com os 300 ft/min habituais (Eisenhut et al., 2021) a folga é de 44 %.",
+   "x": 838,
+   "y": 3751,
+   "width": 640,
+   "height": 487
+  },
+  {
+   "id": "n011",
+   "type": "text",
+   "text": "## 1.9 Verificação da eficiência da hélice\n**Partida:** o disco atuador fornece o máximo teórico, por considerar apenas a energia cinética transferida para o ar.\n\n$$\\eta_{max}=\\frac{2}{1+\\sqrt{1+\\dfrac{T}{\\frac12\\rho V^2A}}}$$\n\n| | cruzeiro | V2, um motor |\n|---|---|---|\n| máximo teórico | 0,98 | 0,83 |\n| adotado | 0,84 | 0,64 |\n| Mach na ponta | 0,88 | 0,73 |\n\n**Hipóteses:**\n- Diâmetro 2,79 m e 1700 rpm do Beechcraft 1900D, representativos da classe.",
+   "x": 838,
+   "y": 4290,
+   "width": 640,
+   "height": 502
+  },
+  {
+   "id": "n012",
+   "type": "text",
+   "text": "# Resultado do PC1\n- Limite de massa: **2436 kg** · limite de volume: **9 m³**\n- Potência instalada: **2148 kW** (dimensiona o motor)\n- Energia no veio: **8147 MJ** (dimensiona o combustível)",
+   "x": 838,
+   "y": 4844,
+   "width": 640,
+   "height": 212,
+   "color": "4"
+  },
+  {
+   "id": "n013",
+   "type": "text",
+   "text": "# PC2 · Screening\n**Objetivo:** comparar as quatro arquiteturas com os limites de massa e de volume.",
+   "x": 1608,
+   "y": 68,
+   "width": 640,
+   "height": 163,
+   "color": "5"
+  },
+  {
+   "id": "n014",
+   "type": "text",
+   "text": "## 2.1 Turbina e instalação\nO motor é dimensionado para a potência exigida pela aeronave do enunciado, com a massa específica (kg/kW) de um motor da classe. Acrescentam-se hélices, óleo, comandos e nacelas.\n\n$$m_{turb}=P_{inst}\\,\\frac{233{,}5\\ kg}{954\\ kW}=526\\ kg$$\n\n$$m_{inst}=(1{,}75-1)\\,m_{turb}=394\\ kg$$\n\n**Vem de:** PT6A-67D (Beechcraft 1900D), EASA IM.E.008. Fator 1,75: Marksel e Prapotnik Brdnik (2022), eq. 8.\n\n**Hipóteses:**\n- Mesmo kg/kW do motor de referência. A regressão de cinco motores reais difere 5 %.",
+   "x": 1608,
+   "y": 283,
+   "width": 640,
+   "height": 468
+  },
+  {
+   "id": "n015",
+   "type": "text",
+   "text": "## 2.2 Combustível SAF\nc em kg/kWh: táxi 0,984 · descolagem 0,326 · subida 0,329 · cruzeiro 0,325 · descida 0,704 · reserva 0,325.\n\n**Partida:** consumo específico = combustível por unidade de energia no veio.\n\n$$c\\equiv\\frac{\\dot m_f}{P}\\;\\Rightarrow\\; m_{SAF}=\\sum_i c_i\\,P_i\\,t_i=787\\ kg$$\n\n**Vem de:** Aulas, p. 99. Cruzeiro: PT6A-67D no Beechcraft 1900D, Cai et al. (2023). Proporção entre fases: PW123, Lammen et al. (2025).\n\n**Verificação:** 0,97 kg por km, face a 0,82 do Beechcraft 1900D, de menor massa. Por tonelada de MTOM: +6 %.",
+   "x": 1608,
+   "y": 803,
+   "width": 640,
+   "height": 415
+  },
+  {
+   "id": "n016",
+   "type": "text",
+   "text": "## 2.3 Hidrogénio líquido e tanque\nMenor massa de combustível, compensada pela massa do tanque.\n\n**Partida:** a mesma turbina, com gases de H₂ (mais vapor de água), consome 3,3 % menos de energia: $f_E=0{,}967$ (passo 4.12). O índice do tanque é $\\eta_g\\equiv m_{H_2}/(m_{H_2}+m_{tanque})$.\n\n$$m_{H_2}=m_{SAF}\\,f_E\\,\\frac{PCI_{SAF}}{PCI_{H_2}}=787\\cdot0{,}967\\cdot\\frac{43}{120}=273\\ kg$$\n\n$$m_{tanque}=m_{H_2}\\left(\\frac1{\\eta_g}-1\\right)=507\\ kg$$\n\n**Vem de:** Anexo A1, secção 6, η_g = 0,35 (0,25 a 0,45).\n\n**Hipóteses:**\n- η_g é uma hipótese para 2040; atualmente 0,15 a 0,20.",
+   "x": 1608,
+   "y": 1270,
+   "width": 640,
+   "height": 482
+  },
+  {
+   "id": "n017",
+   "type": "text",
+   "text": "## 2.4 Volume do tanque de LH₂\n**Partida:** massa → volume de líquido → volume interno (97 % cheio) → cilindro com duas meias esferas. O líquido dilata até à abertura da válvula: adota-se a massa volúmica a 2,35 bar, a pressão máxima do tanque.\n\n$$\\rho=66{,}8\\ kg/m^3 \\quad (a\\ 1\\ atm:\\ 70{,}8)$$\n\n$$V_{int}=\\frac{m_{H_2}/\\rho}{0{,}97}=4{,}21\\ m^3$$\n\n$$V_{int}=\\pi D^3\\left(\\frac{L/D}{4}+\\frac16\\right)\\Rightarrow D=1{,}44\\ m$$\n\n$$D_e=D+2\\,(paredes+isolamento)=1{,}65\\ m \\;\\Rightarrow\\; V_{ext}=5{,}83\\ m^3$$\n\n**Vem de:** NIST, confirmado no Cantera; Winnefeld et al. (2018); Tzoumakis et al. (2024), pressão, paredes e razão L/D.",
+   "x": 1608,
+   "y": 1804,
+   "width": 640,
+   "height": 472
+  },
+  {
+   "id": "n018",
+   "type": "text",
+   "text": "## 2.5 Isolamento e integração do tanque\n**Partida:** maior espessura aumenta a massa; menor espessura aumenta a perda de H₂ no solo. Minimiza-se a soma.\n\n| isolamento (mm) | 50 | **100** | 150 | 250 |\n|---|---|---|---|---|\n| espuma + H₂ perdido em 10 h (kg) | 131 | **106** | 118 | 169 |\n| volume no adverso (m³) | 5,9 | **6,8** | 7,8 | 10,0 |\n\nO tanque tem 1,65 m de diâmetro e excede a cabina de 2 das 4 aeronaves representativas. Ajustado, ocupa 4 a 6 filas de bancos: a limitação do LH₂ é **geométrica**.\n\n**Vem de:** 10 h entre abastecer e voar: FlyZero (2022), p. 45. Espuma: Tzoumakis et al. (2024). DLR usa 90 mm (Burschyk et al., 2024). Medidas: Dornier 228, Beechcraft 1900D, L 410 NG e Jetstream 31.",
+   "x": 1608,
+   "y": 2328,
+   "width": 640,
+   "height": 476
+  },
+  {
+   "id": "n019",
+   "type": "text",
+   "text": "## 2.6 Bateria e motor elétrico\n**Partida:** cadeia de conversão a partir do veio. A bateria tem de satisfazer a energia **e** a potência (descarga máxima 2C).\n\n$$P_{bat}=\\frac{P_{el}}{\\eta_{mot}\\eta_{inv}} \\qquad E_{bat}=\\frac{E_{el}}{\\eta_{mot}\\eta_{inv}\\,0{,}9}$$\n\n$$m_{bat}=\\max\\left(\\frac{E_{bat}}{e_{bat}},\\frac{P_{bat}}{2\\,e_{bat}}\\right) \\qquad m_{el}=\\frac{P_{el}}{8}+\\frac{P_{bat}}{15}$$\n\n**Resultado:** híbrida 288 kg de bateria · elétrica 6751 kg.\n\n**Vem de:** Anexo A1, secção 6 (400 Wh/kg, 8 e 15 kW/kg); 2C: Wassink et al. (2021); assistência de 10 %: Finger et al. (2020).",
+   "x": 1608,
+   "y": 2856,
+   "width": 640,
+   "height": 404
+  },
+  {
+   "id": "n020",
+   "type": "text",
+   "text": "## 2.7 LH₂: turbina face a pilha de combustível\n| LH₂ | massa (kg) | folga central | folga adversa |\n|---|---|---|---|\n| turbina | 1763 | 673 | −232 |\n| pilha (2,5 kW/kg) | 2175 | 261 | **−530** |\n\nA pilha consome menos H₂, mas tem maior massa. No adverso nenhuma cumpre; a pilha exigiria 4,9 kW/kg, face ao máximo de 4,0 do Anexo.\n\n**Vem de:** Anexo A1, secção 6; Schröder et al. (2024).",
+   "x": 1608,
+   "y": 3312,
+   "width": 640,
+   "height": 336
+  },
+  {
+   "id": "n021",
+   "type": "text",
+   "text": "## 2.8 Totais e exclusão\n| | SAF | LH₂ | Híbrida | Elétrica |\n|---|---|---|---|---|\n| massa (kg) | 1707 | 1699 | 1928 | 7173 |\n| volume (m³) | 1,05 | 5,83 | 1,19 | 3,86 |\n\n$$m_{tot}\\leq 2436\\ kg \\qquad V\\leq 9\\ m^3$$\n\n**Vem de:** restrições do Anexo A1, secções 1 e 15. As restrições são aplicadas antes de qualquer preferência.\n\nNo LH₂ acrescem a alimentação e o permutador (+64 kg, passo 5.3).",
+   "x": 1608,
+   "y": 3700,
+   "width": 640,
+   "height": 377
+  },
+  {
+   "id": "n022",
+   "type": "text",
+   "text": "# Resultado do PC2\n- **Elétrica excluída** (exigiria 1341 Wh/kg).\n- **Híbrida** admissível, não finalista: mais 221 kg para reduzir 1,6 % da energia.\n- **Finalistas: SAF e LH₂.**\n- Ambas utilizam turbina → PC3: limite térmico da pá.",
+   "x": 1608,
+   "y": 4129,
+   "width": 640,
+   "height": 237,
+   "color": "4"
+  },
+  {
+   "id": "n023",
+   "type": "text",
+   "text": "# PC3 · Térmica da turbina\n**Objetivo:** selecionar um arrefecimento exequível para a dimensão da pá e a TIT e o OPR correspondentes.",
+   "x": 2378,
+   "y": 68,
+   "width": 640,
+   "height": 189,
+   "color": "5"
+  },
+  {
+   "id": "n024",
+   "type": "text",
+   "text": "## 3.1 Soluções exequíveis nesta dimensão\nAs soluções das pás grandes (serpentinas, película) não são redutíveis à escala.\n\n| motor real | arrefecimento da pá |\n|---|---|\n| GE T700 / CT7 | furos retos, 1528 a 1533 K |\n| Garrett TPE331 | sem arrefecimento, 1369 a 1391 K |\n| GE Catalyst (970 kW) | pás arrefecidas, OPR 16 |\n| Safran Ardiden | sem arrefecimento, TIT inferior |\n\n**Casos:** A sem arrefecimento · B.i furos retos · **B.ii furos retos e TBC**.\n\n**Vem de:** Bevilacqua e Lightfoot (GE, 1983); Strack (NASA, 1982); GE Aerospace (2025); Flight International (2002). Com TBC, o arrefecimento interno requer menos ar do que a película: Boyle (NASA, 2007).",
+   "x": 2378,
+   "y": 309,
+   "width": 640,
+   "height": 466
+  },
+  {
+   "id": "n025",
+   "type": "text",
+   "text": "## 3.2 Dimensão da pá\n**Partida:** a mesma forma de uma turbina arrefecida da NASA, ajustada ao caudal corrigido do projeto.\n\n$$s=\\sqrt{\\frac{(\\dot m\\sqrt{T}/p)_{projeto}}{(\\dot m\\sqrt{T}/p)_{NASA}}}=1{,}34 \\qquad h=10{,}51\\,s=14{,}0\\ mm$$\n\n**Decisão de projeto:** 10 furos lisos de 0,9 mm. Mínimo de fabrico: 0,76 mm.\n\n**Vem de:** Haas e Kofskey (1977), NASA TP-1018.",
+   "x": 2378,
+   "y": 827,
+   "width": 640,
+   "height": 333
+  },
+  {
+   "id": "n026",
+   "type": "text",
+   "text": "## 3.3 Convecção dos dois lados\n**Partida:** caudal mássico por unidade de área e correlações publicadas.\n\n$$h_g=0{,}037\\,Re^{0,8}Pr^{1/3}\\frac{k}{c}=3751\\ W/m^2K$$\n\n$$h_c=0{,}023\\,Re^{0,8}Pr^{0,4}\\left[1+\\left(\\tfrac{d}{L}\\right)^{2/3}\\right]\\frac{k}{d}=4298\\ W/m^2K$$\n\n**Vem de:** Incropera, eqs. 7.38, 8.60 e 8.63. Furos lisos, como nos motores em serviço (GE, 1983).\n\n**Hipóteses:**\n- Erro até 25 % em cada uma: entra no caso adverso.",
+   "x": 2378,
+   "y": 1212,
+   "width": 640,
+   "height": 405
+  },
+  {
+   "id": "n027",
+   "type": "text",
+   "text": "## 3.4 Temperatura do metal\n**Partida:** resistências em série, do gás até ao ar: gás, TBC, parede, furo e aquecimento do ar. A temperatura do gás relativa à pá em rotação é inferior à absoluta.\n\n$$T_{rel}=0{,}894\\cdot TIT=1296\\ K$$\n\n$$Q=\\frac{T_{rel}-T_c}{\\sum R} \\qquad T_m=T_{rel}-Q\\,(R_{gás}+R_{TBC})$$\n\n**Hipóteses:**\n- Uma temperatura média por pá: os pontos quentes exigem uma análise 2D.",
+   "x": 2378,
+   "y": 1669,
+   "width": 640,
+   "height": 357
+  },
+  {
+   "id": "n028",
+   "type": "text",
+   "text": "## 3.5 Verificação das soluções (descolagem)\n| metal (K), limite 1200 | A | B.i | **B.ii** |\n|---|---|---|---|\n| valores centrais | 1296 | 1150 | **1099** |\n| caso adverso | 1357 | 1243 | **1186** |\n| φ obtida | 0,23 | 0,44 | **0,52** |\n\n$$\\varphi_{min}=\\frac{TIT-T_{lim}}{TIT-T_c}=0{,}37$$\n\n**Critério:** cumprir no **caso adverso** (convecção com erro de 25 % no sentido desfavorável e gás mais quente a meia altura).\n\n**Vem de:** φ exigida no Anexo A1, secção 10. T_lim: Bermperis et al. (2025).",
+   "x": 2378,
+   "y": 2078,
+   "width": 640,
+   "height": 427
+  },
+  {
+   "id": "n029",
+   "type": "text",
+   "text": "## 3.6 Varrimento de TIT e OPR\n**Partida:** para cada par, primeiro o ar mínimo que mantém a pá a 1200 K no caso adverso; em seguida, o consumo.\n\n| c (g/kWh) | OPR 15 | **OPR 20** | OPR 25 | OPR 30 |\n|---|---|---|---|---|\n| 1350 K | 233,6 | 229,0 | 229,1 | 232,0 |\n| **1450 K** | 234,1 | **230,4** | 231,9 | 236,7 |\n| 1550 K | 235,8 | 233,9 | 237,8 | 246,1 |\n| 1650 K | 238,5 | 238,8 | 245,8 | 258,7 |\n\nO aumento da TIT exige mais ar, que não produz trabalho. O aumento do OPR aquece esse ar e reduz a altura das pás do compressor.\n\n**Justificação de 1450 K face a 1350 K:** consumo superior em 0,6 %, mas o motor é 11 % mais pequeno (caudal de ar) e a TIT está na gama dos motores da classe. Sem arrefecimento, o consumo seria equivalente (−0,3 %), com um motor 37 % maior. Os 1550 K do Anexo exigiriam 7,8 % de ar.",
+   "x": 2378,
+   "y": 2557,
+   "width": 640,
+   "height": 543
+  },
+  {
+   "id": "n030",
+   "type": "text",
+   "text": "## 3.7 Sensibilidade dos furos\n| variação | metal (K) |\n|---|---|\n| 8 / 12 furos | 1103 / 1095 |\n| 0,8 / 1,0 mm | 1090 / 1106 |\n| ar 3 % / 6 % | 1137 / 1070 |\n| dia de 35 °C, central / adverso | 1120 / 1200 |\n| 1550 K no adverso | 1256 (não cumpre) |\n| TBC perdido | 1150 |\n| adverso **e** TBC perdido | 1243 (não cumpre; liga: 1323) |",
+   "x": 2378,
+   "y": 3152,
+   "width": 640,
+   "height": 401
+  },
+  {
+   "id": "n031",
+   "type": "text",
+   "text": "## 3.8 Material e verificação do ar\n| | limite (K) | folga no adverso |\n|---|---|---|\n| Inconel 738 | 1253 | 67 K |\n| **CMSX-10** | 1323 | **137 K** |\n| cerâmico SiC/SiC | 1588 | sem pás rotativas em serviço |\n\nAdotam-se 4,4 % do ar; motores reais, no limite inferior: 2,1 a 3,6 %.\n\n**Vem de:** Wang et al. (2020); Carvalho et al. (2026); NASA/TM-2004-213048; Grieb (2004), em Schneider (2025).",
+   "x": 2378,
+   "y": 3605,
+   "width": 640,
+   "height": 369
+  },
+  {
+   "id": "n032",
+   "type": "text",
+   "text": "# Resultado do PC3\n- **Furos retos e TBC**, pá em **CMSX-10**.\n- **TIT 1450 K, OPR 20**, com 4,5 % de ar → entram no ciclo (PC4).\n- O ar de arrefecimento aumenta o consumo em 5,7 %.\n- Limitação: apenas a pá móvel, com temperatura média.",
+   "x": 2378,
+   "y": 4026,
+   "width": 640,
+   "height": 237,
+   "color": "4"
+  },
+  {
+   "id": "n033",
+   "type": "text",
+   "text": "# PC4 · Ciclo do motor\n**Objetivo:** determinar o desempenho do ciclo e os parâmetros dominantes no consumo.\n\nCálculo por 1 kg de ar, em cruzeiro. **Análise quente, com dois gases:** ar (cp 1005, γ 1,4) e gases de combustão (cp 1148, γ 1,333).",
+   "x": 3148,
+   "y": 68,
+   "width": 640,
+   "height": 252,
+   "color": "5"
+  },
+  {
+   "id": "n034",
+   "type": "text",
+   "text": "## 4.1 Admissão (0 → 2)\n**Partida:** 1.ª lei em volume de controlo, sem calor nem trabalho, e sem perdas.\n\n$$T_{t2}=T_0\\left(1+\\frac{\\gamma-1}{2}M^2\\right)=268\\ K$$\n\n$$p_{t2}=p_0\\left(\\frac{T_{t2}}{T_0}\\right)^{\\gamma/(\\gamma-1)}=65{,}2\\ kPa$$\n\n**Vem de:** Aulas, «2-Motores Aeróbios», p. 96 e 161.",
+   "x": 3148,
+   "y": 372,
+   "width": 640,
+   "height": 323
+  },
+  {
+   "id": "n035",
+   "type": "text",
+   "text": "## 4.2 Compressor (2 → 3)\nOPR = 20 (selecionado no PC3). O trabalho do compressor é fornecido pela turbina.\n\n$$T_{t3}=T_{t2}\\,OPR^{\\frac{\\gamma-1}{\\gamma\\,\\eta_{pc}}}=717\\ K \\qquad p_{t3}=OPR\\cdot p_{t2}=1304\\ kPa$$\n\n$$w_c=c_{pa}\\,(T_{t3}-T_{t2})=451\\ kJ/kg$$\n\n**Vem de:** Aulas, p. 96 e 161; politrópica: El-Sayed. η_pc = 0,87.",
+   "x": 3148,
+   "y": 747,
+   "width": 640,
+   "height": 283
+  },
+  {
+   "id": "n036",
+   "type": "text",
+   "text": "## 4.3 Câmara de combustão (3 → 4)\n**Partida:** o PCI é definido a 25 °C, pelo que a energia é referida a $T_{ref}$ = 298,15 K. Entra ar e energia do combustível; saem 1 + f kg de gases a 1450 K.\n\n$$(1+f)\\,c_{pg}(T_{t4}-T_{ref})=c_{pa}(T_{t3}-T_{ref})+f\\,\\eta_b\\,PCI$$\n\n**Fórmulas usadas e resultado:**\n\n$$f=\\frac{c_{pg}(T_{t4}-T_{ref})-c_{pa}(T_{t3}-T_{ref})}{\\eta_b\\,PCI-c_{pg}(T_{t4}-T_{ref})}=0{,}0219$$\n\n$$p_{t4}=(1-\\Delta p)\\,p_{t3}=1251\\ kPa$$\n\n**Vem de:** balanço de energia do combustor. η_b = 0,99, Δp = 4 %, PCI = 43 MJ/kg.",
+   "x": 3148,
+   "y": 1082,
+   "width": 640,
+   "height": 406
+  },
+  {
+   "id": "n037",
+   "type": "text",
+   "text": "## 4.4 Ar de arrefecimento\nNo PC3, ζ é relativo ao caudal de gás; aqui é convertido em fração do ar do compressor.\n\n$$\\zeta_{ar}=\\frac{\\zeta\\,(1+f)}{1+\\zeta\\,(1+f)}=0{,}044$$\n\n**Hipóteses:**\n- Este ar não produz trabalho na turbina (pessimista).\n- Apenas a pá de alta pressão; estatores e discos não são incluídos (otimista).",
+   "x": 3148,
+   "y": 1540,
+   "width": 640,
+   "height": 345
+  },
+  {
+   "id": "n038",
+   "type": "text",
+   "text": "## 4.5 Velocidade de escape ótima\n**Partida:** compromisso entre tração do jato e trabalho da turbina. O $V_9$ ótimo anula a derivada da potência equivalente.\n\n$$V_9=\\frac{V_0\\,\\eta_n}{\\eta_p\\,\\eta_{cx}\\,\\eta_m\\,\\eta_{pt}}=181\\ m/s$$\n\n**Vem de:** El-Sayed, secção 6.4.3. η_n = 0,98, η_cx = 0,99, η_m = 0,99, η_pt = 0,89. Na descolagem $V_0=0$: toda a potência é extraída no veio.",
+   "x": 3148,
+   "y": 1937,
+   "width": 640,
+   "height": 311
+  },
+  {
+   "id": "n039",
+   "type": "text",
+   "text": "## 4.6 Turbina e tubeira (4 → 9)\nEquação implícita em $T_5$: valor inicial sem jato (732 K) e duas iterações. Com $k_g=(\\gamma_g-1)/\\gamma_g$:\n\n$$T_5=T_{t4}\\left[\\frac{(p_0/p_{t4})^{k_g}}{1-V_9^2/(2c_{pg}\\eta_nT_5)}\\right]^{\\eta_{pt}}=745\\ K$$\n\n$$p_5=p_{t4}\\left(\\frac{T_5}{T_{t4}}\\right)^{1/(k_g\\eta_{pt})}=62{,}5\\ kPa \\qquad T_9=T_5-\\frac{V_9^2}{2c_{pg}}=730\\ K$$\n\n**Vem de:** expansão politrópica na turbina e tubeira convergente até à pressão ambiente.",
+   "x": 3148,
+   "y": 2300,
+   "width": 640,
+   "height": 380
+  },
+  {
+   "id": "n040",
+   "type": "text",
+   "text": "## 4.7 Trabalho útil\nTrabalho disponível para a hélice e contribuição do jato.\n\n$$w_t=(1-\\zeta_{ar})(1+f)\\,c_{pg}(T_{t4}-T_5)=791\\ kJ/kg$$\n\n$$w=(\\eta_m w_t-w_c)\\,\\eta_{cx}=329\\ kJ/kg$$\n\n$$F_j=[1+(1-\\zeta_{ar})f]V_9-V_0=49{,}5\\ N\\,s/kg$$\n\n$$w_{eq}=w+\\frac{F_jV_0}{\\eta_p}=337\\ kJ/kg$$\n\n**Vem de:** balanço no veio; força do jato: Aulas, p. 155.",
+   "x": 3148,
+   "y": 2732,
+   "width": 640,
+   "height": 375
+  },
+  {
+   "id": "n041",
+   "type": "text",
+   "text": "## 4.8 Desempenho\nControlo: resíduo nulo no balanço global de energia.\n\n$$c=\\frac{(1-\\zeta_{ar})f}{w_{eq}}=223{,}4\\ g/kWh$$\n\n$$\\eta_{th}=\\frac{w+F_jV_0}{(1-\\zeta_{ar})f\\,PCI}=37\\ \\% \\qquad \\dot m_{ar}=\\frac{P_{inst}}{w_{TO}}=7{,}5\\ kg/s$$\n\nAnálise fria (ar em todo o motor): 205 g/kWh. A análise quente resulta em mais 9 % e aproxima-se dos motores reais.\n\n**Vem de:** Aulas, p. 99 e 158.",
+   "x": 3148,
+   "y": 3159,
+   "width": 640,
+   "height": 380
+  },
+  {
+   "id": "n042",
+   "type": "text",
+   "text": "## 4.9 Justificação do OPR 20\nNum motor desta dimensão, o aumento da pressão reduz a altura das pás e a eficiência do compressor e aquece o ar de arrefecimento.\n\n| OPR | 15 | **20** | 25 | 30 | 35 |\n|---|---|---|---|---|---|\n| c, η_pc fixo | 231,0 | 223,4 | 220,5 | 220,4 | 222,2 |\n| c, η_pc dependente da altura | 234,3 | **231,0** | 232,9 | 238,6 | 248,2 |\n\n**Vem de:** Bermperis et al. (2025), eq. 1. Startsev et al. (2014) obtêm 26 num turboeixo; o GE Catalyst tem 16.",
+   "x": 3148,
+   "y": 3591,
+   "width": 640,
+   "height": 362
+  },
+  {
+   "id": "n043",
+   "type": "text",
+   "text": "## 4.10 Ligação à missão e verificação\n| Verificação | modelo | referência | diferença |\n|---|---|---|---|\n| Breguet, cruzeiro (kg) | 271 | 267 | 1,7 % |\n| CT7-5 real, descolagem (g/kWh) | 247 | 274 | −10 % |\n| com os dados do CT7-5 | 242 | 274 | −12 % |\n| com os dados do TPE331-15 | 260 | 293 | −11 % |\n| com os dados do TPE331-11 | 263 | 323 | −19 % |\n\n$$m_{Br}=m_0\\left[1-\\exp\\left(-\\frac{R\\,g\\,c}{\\eta_p\\,L/D}\\right)\\right]$$\n\nO ciclo é otimista: com os dados dos motores reais o erro é de 11 a 19 %. Por esse motivo não é utilizado no balanço de massa.\n\n**Vem de:** Strack (1982), NASA TM-82915, tabela 2.",
+   "x": 3148,
+   "y": 4005,
+   "width": 640,
+   "height": 498
+  },
+  {
+   "id": "n044",
+   "type": "text",
+   "text": "## 4.11 Tendências (um parâmetro de cada vez)\n| Aumento de | c (g/kWh) | justificação |\n|---|---|---|\n| η turbina 0,87→0,94 | 232→205 | maior trabalho extraído |\n| η compressor 0,82→0,92 | 245→209 | menor trabalho de compressão |\n| OPR 15→45, η_pc fixo | 231→230 | maior expansão; w diminui |\n| TIT 1350→1550 K, ar fixo | 234→216 | w aumenta; exige mais ar (3.6) |\n| Δp 2→6 % | 221→226 | menor pressão na turbina |\n| PCI 41→44 | 234→218 | mais energia por kg |\n\n**Vem de:** o mesmo ciclo repetido (folha PC4.1). Anexo A1, secção 9.",
+   "x": 3148,
+   "y": 4555,
+   "width": 640,
+   "height": 406
+  },
+  {
+   "id": "n045",
+   "type": "text",
+   "text": "## 4.12 Validação: cp variável, Cantera e H₂\n| c (g/kWh) | cruzeiro | descolagem |\n|---|---|---|\n| quente (adotada) | 223,4 | 246,7 |\n| cp variável (NASA) | 212,5 | 232,2 |\n| Cantera | 213,1 | 232,9 |\n\n- A análise quente é conservadora: consumo 5 a 6 % superior.\n- O Cantera valida o cálculo (0,3 %). Não fornece dados ao projeto.\n- Com H₂, o maior teor de vapor de água aumenta o trabalho específico: energia consumida = 0,967 da SAF.\n\n**Vem de:** McBride et al. (1993), NASA TM-4513; Cantera 3.2 com GRI-Mech 3.0. Cálculo em MATLAB.",
+   "x": 3148,
+   "y": 5013,
+   "width": 640,
+   "height": 443
+  },
+  {
+   "id": "n046",
+   "type": "text",
+   "text": "## 4.13 Ponto de projeto\n**Definição:** a condição única para a qual o motor se define. Aqui: cruzeiro, com 100 % da potência disponível.\n\n| | cruzeiro | descolagem |\n|---|---|---|\n| papel | **ponto de projeto**: TIT e OPR | **dimensionamento**: motor e pá |\n| altitude, Mach | 4500 m, 0,42 | 0 m, 0 |\n| potência no veio (kW) | 1317 | 2148 |\n| exigida / disponível | 80 % | 100 % |\n| ar por motor (kg/s) | 2,50 | 3,75 |\n| consumo (g/kWh) | 223,4 | 246,7 |\n| T à saída do compressor / turbina (K) | 717 / 745 | 771 / 752 |\n\n**Hipóteses:**\n- Mesma TIT e OPR nos dois pontos.\n- η do compressor: 0,87, publicada para um turbo-hélice. Com a correspondente à altura das pás (0,85), o consumo em cruzeiro é 231,0 g/kWh, valor utilizado na seleção da TIT e do OPR.",
+   "x": 3148,
+   "y": 5508,
+   "width": 640,
+   "height": 663
+  },
+  {
+   "id": "n047",
+   "type": "text",
+   "text": "## 4.14 Carga parcial em cruzeiro\n**Partida:** em cruzeiro são exigidos 80 % da potência. Com as turbinas em bloqueio sónico:\n\n$$\\frac{T_{t3}-T_{t2}}{TIT}=const \\qquad \\dot m\\propto\\frac{OPR}{\\sqrt{TIT}}$$\n\n| | motor a 100 % | carga exigida |\n|---|---|---|\n| TIT (K) | 1450 | 1363 |\n| OPR | 20,0 | 17,8 |\n| consumo (g/kWh) | 223,4 | 233,8 |\n\n**Condição adotada:** 100 % para **dimensionar**: potência e massa do motor, pá, TIT, OPR e caudal (PC1, PC3, PC4, PC5). A carga exigida apenas para o **consumo** em cruzeiro. O combustível da PC5 vem do PT6A-67D, não do ciclo. Em carga parcial, 1450 K e OPR 20 ficam a 0,4 % do mínimo.\n\n**Validação.** Cruzeiro máximo / potência máxima: PW127M 78 %, PW120A 83 %, PW124B 87 %. Num estudo a 4570 m e M 0,40, cruzeiro / topo da subida: 80 %. O consumo publicado aumenta 0 a 9 %; no projeto, 4,7 %.\n\n**Vem de:** Saravanamuttoo et al. (2017), cap. 9; folhas da ATR; Cameretti et al. (2018); Habermann et al. (2023).",
+   "x": 3148,
+   "y": 6223,
+   "width": 640,
+   "height": 660
+  },
+  {
+   "id": "n048",
+   "type": "text",
+   "text": "# Resultado do PC4\n- OPR **20**, TIT **1450 K**: c = **223,4 g/kWh**, η_th = 37 %.\n- O ciclo é utilizado para **analisar tendências**.\n- O balanço de massa utiliza o consumo real do **PT6A-67D (787 kg)**.",
+   "x": 3148,
+   "y": 6935,
+   "width": 640,
+   "height": 212,
+   "color": "4"
+  },
+  {
+   "id": "n049",
+   "type": "text",
+   "text": "# PC5 · Integração\n**Objetivo:** verificar os requisitos das duas finalistas integradas.",
+   "x": 3918,
+   "y": 68,
+   "width": 640,
+   "height": 163,
+   "color": "5"
+  },
+  {
+   "id": "n050",
+   "type": "text",
+   "text": "## 5.1 Aquecimento do hidrogénio (LH₂)\nO H₂ sai líquido a 20 K e entra no motor a 300 K. Calor: 3,7 % da potência do combustível, extraído dos gases de escape.\n\n$$\\dot m_{H_2}=P_{TO}\\,c_{TO}\\,f_E\\,\\frac{PCI_{SAF}}{PCI_{H_2}}=0{,}067\\ kg/s$$\n\n$$Q=\\dot m_{H_2}\\,(h_{300K}-h_{20K})=300\\ kW \\qquad m_{perm}=\\frac{Q}{20}=15\\ kg$$\n\n**Vem de:** entalpias do para-H₂: NIST. 20 kW/kg: FlyZero (2022), relatório de gestão térmica.",
+   "x": 3918,
+   "y": 283,
+   "width": 640,
+   "height": 360
+  },
+  {
+   "id": "n051",
+   "type": "text",
+   "text": "## 5.2 Sistema de alimentação de LH₂\nBombas e tubagens criogénicas. Correlação empírica: massa proporcional ao volume de LH₂.\n\n$$m_{alim}=12\\ \\frac{kg}{m^3}\\cdot\\frac{m_{H_2}}{\\rho_{H_2}}=49\\ kg$$\n\n**Vem de:** Karaiskos et al. (2026), eq. 28.",
+   "x": 3918,
+   "y": 695,
+   "width": 640,
+   "height": 282
+  },
+  {
+   "id": "n052",
+   "type": "text",
+   "text": "## 5.3 Balanço de massa fechado\n| kg | SAF | LH₂ |\n|---|---|---|\n| turbinas | 526 | 526 |\n| instalação | 394 | 394 |\n| combustível | 787 | 273 |\n| tanque | 0 | 507 |\n| alimentação + permutador | 0 | 64 |\n| **total** | **1707** | **1763** |\n| **folga para 2436** | **729** | **673** |\n| à descolagem, com margem | 8071 | 8127 |\n\n**Hipóteses:**\n- SAF: tanques incluídos no fator 1,75.",
+   "x": 3918,
+   "y": 1029,
+   "width": 640,
+   "height": 509
+  },
+  {
+   "id": "n053",
+   "type": "text",
+   "text": "## 5.4 Energia e eficiência global\n$$E_{in}=m_{comb}\\,PCI \\qquad \\eta_{global}=\\frac{\\eta_p\\,E_{veio}}{E_{in}}$$\n\n| | SAF | LH₂ |\n|---|---|---|\n| energia (GJ) | 33,8 | 32,7 |\n| eficiência global | 20,2 % | 20,9 % |\n\nCom o consumo do ciclo a SAF teria 29,4 % (otimista).",
+   "x": 3918,
+   "y": 1590,
+   "width": 640,
+   "height": 335
+  },
+  {
+   "id": "n054",
+   "type": "text",
+   "text": "## 5.5 Verificação dos requisitos\n| | SAF | LH₂ |\n|---|---|---|\n| massa ≤ 2436 kg | sim | sim |\n| volume (m³) ≤ 9 | 1,05 | 5,83 |\n| potência em altitude | sim | sim |\n| pá ≤ 1200 K | 1186 no adverso | não analisada |\n| TRL | 7 a 100 % (9 até 50 %) | 4 |\n| segurança e operação | favorável | exigente |\n\n**Hipóteses:**\n- Combustível não utilizável não incluído: cada 1 % representa cerca de 8 kg na SAF.",
+   "x": 3918,
+   "y": 1977,
+   "width": 640,
+   "height": 468
+  },
+  {
+   "id": "n055",
+   "type": "text",
+   "text": "## 5.6 Folga total face a uma aeronave real\nMesma missão de 450 km, com reserva.\n\n| | projeto (SAF) | Beechcraft 1900D |\n|---|---|---|\n| disponível para combustível (kg) | 1780 | 987 |\n| combustível com reserva (kg) | 787 | 776 |\n| **folga total (kg)** | **993** | 211 |\n| folga total / MTOM | 11,3 % | 2,7 % |\n| alcance adicional (km) | 1132 | 257 |\n\nFolga total = folga (729 kg) + margem de projeto (264 kg, 3 % do MTOM).\n\n**Vem de:** Cai et al. (2023), tabelas I e VIII.\n\n**Hipóteses:**\n- A missão de referência do 1900D parte no MTOM.",
+   "x": 3918,
+   "y": 2497,
+   "width": 640,
+   "height": 523
+  },
+  {
+   "id": "n056",
+   "type": "text",
+   "text": "# Resultado do PC5\n- Ambas **cumprem** no caso central.\n- O tanque (+507 kg) compensa quase toda a redução de combustível do LH₂ (−514 kg).\n- No LH₂, a limitação é o **espaço na fuselagem** (PC2), não o limite de 9 m³.",
+   "x": 3918,
+   "y": 3072,
+   "width": 640,
+   "height": 237,
+   "color": "4"
+  },
+  {
+   "id": "n057",
+   "type": "text",
+   "text": "# PC6 · Incerteza\n**Objetivo:** avaliar a sensibilidade e a robustez da decisão face à incerteza dos dados.",
+   "x": 4688,
+   "y": 68,
+   "width": 640,
+   "height": 163,
+   "color": "5"
+  },
+  {
+   "id": "n058",
+   "type": "text",
+   "text": "## 6.1 Efeito dos dados na potência\n**Partida:** razão entre a potência de cruzeiro do caso em análise e a do caso central; $q$, $S$ e $V$ anulam-se.\n\n$$\\kappa=\\frac{P}{P_c}=\\frac{C_{D0}+k\\,C_L^2}{C_{D,c}}\\cdot\\frac{\\eta_{p,c}}{\\eta_p}$$\n\nFavorável 0,84 · central 1 · adverso 1,18. Multiplica turbina, instalação e combustível.",
+   "x": 4688,
+   "y": 283,
+   "width": 640,
+   "height": 287
+  },
+  {
+   "id": "n059",
+   "type": "text",
+   "text": "## 6.2 Três cenários conjuntos\n| parâmetro | favorável | adverso |\n|---|---|---|\n| aeronave | −5 % | +5 % |\n| C_D0 e k | −10 % | +10 % |\n| η_p | 0,90 | 0,78 |\n| η_g tanque | 0,45 | 0,25 |\n| bateria (Wh/kg) | 600 | 300 |\n\n| folga (kg) | fav. | central | adv. |\n|---|---|---|---|\n| **SAF** | 1212 | 729 | **204** |\n| LH₂ | 1310 | 673 | −232 (6,8 m³) |\n| híbrida | 1107 | 508 | −172 |\n\n$$folga=(2436-\\Delta m_{aeronave})-m_{tot}$$\n\n**Vem de:** intervalos do Anexo A1, secções 6, 7 e 12.",
+   "x": 4688,
+   "y": 622,
+   "width": 640,
+   "height": 563
+  },
+  {
+   "id": "n060",
+   "type": "text",
+   "text": "## 6.3 Sensibilidade (um parâmetro de cada vez)\n| efeito na folga (kg) | SAF | LH₂ |\n|---|---|---|\n| massa da aeronave ±5 % | ±210 | ±210 |\n| índice do tanque | – | −312 / +173 |\n| kg/kW do motor (real) | −272 / +151 | igual |\n| C_D0 ±10 % | ±143 | ±148 |\n| η_p 0,78 a 0,90 | −131 / +114 | −136 / +118 |\n| consumo (−14 % a +13 %) | −104 / +109 | −112 / +117 |\n\nPotência instalada com o fator 2,4 do Anexo: −434 kg. É a maior redução isolada.",
+   "x": 4688,
+   "y": 1237,
+   "width": 640,
+   "height": 406
+  },
+  {
+   "id": "n061",
+   "type": "text",
+   "text": "## 6.4 Análise fatorial\nFatorial 2⁷: todas as combinações dos extremos (128 casos), com regressão linear múltipla.\n\n$$folga\\approx\\bar f+\\sum_j b_j\\,x_j \\qquad x_j=\\pm1$$\n\n| | SAF | LH₂ |\n|---|---|---|\n| R² | 0,994 | 0,987 |\n| folga mínima (kg) | −242 | −736 |\n| casos que não cumprem | **2 de 64** | 15 de 128 |\n\nA SAF só não cumpre com quase todos os dados no valor adverso em simultâneo. Os efeitos são aditivos (interações praticamente nulas), o que valida a análise de um parâmetro de cada vez. No ciclo, os efeitos também são aditivos (1,8 % de interações). TIT e OPR são variáveis de projeto, analisadas em conjunto (3.6).",
+   "x": 4688,
+   "y": 1695,
+   "width": 640,
+   "height": 511
+  },
+  {
+   "id": "n062",
+   "type": "text",
+   "text": "## 6.5 Valores críticos (cenário adverso)\n**Partida:** o valor crítico é o que anula a folga.\n\n$$\\Delta c_{max}=\\frac{folga_{adv}}{m_{comb,adv}}=+22\\ \\% \\qquad \\Delta(kg/kW)_{max}=+19\\ \\%$$\n\n$$\\eta_{p,min}=0{,}71 \\qquad \\eta_{g,min}=0{,}30\\ (LH_2)$$\n\nCom o tanque atual mais favorável (0,20), a folga do LH₂ seria −555 kg: não cumpre.",
+   "x": 4688,
+   "y": 2258,
+   "width": 640,
+   "height": 297
+  },
+  {
+   "id": "n063",
+   "type": "text",
+   "text": "## 6.6 Verificação com motores existentes\n| folga no adverso (kg) | SAF | LH₂ |\n|---|---|---|\n| base do projeto | 204 | −232 |\n| CT7-5A2, versão atual | 200 | **−176** |\n| PT6A-67D com perdas de instalação | 80 | **−414** |\n| PT6A-67D com projeção 2035+ | 476 | 101 |\n\nO LH₂ depende de um motor futuro. Com a massa específica do motor do L 410 NG (0,317 kg/kW), a maior da classe, a folga da SAF no adverso é −118 kg: não cumpre.\n\n**Vem de:** fichas da EASA; brochura do L 410 NG; Strack (1982); Pham et al. (2023); Habermann et al. (2023).",
+   "x": 4688,
+   "y": 2607,
+   "width": 640,
+   "height": 428
+  },
+  {
+   "id": "n064",
+   "type": "text",
+   "text": "## 6.7 Credibilidade do modelo\n- Verificação: Breguet, 1,7 %.\n- Validação da missão: 0,97 face a 0,82 kg/km do Beechcraft 1900D; por tonelada, +6 %.\n- Validação do ciclo: −10 % face ao CT7-5 (otimista). Por esse motivo não é utilizado no balanço de massa.\n\n**Hipóteses:**\n- Modelo 0D, válido para a missão A1 (4500 m, M 0,42).",
+   "x": 4688,
+   "y": 3087,
+   "width": 640,
+   "height": 330
+  },
+  {
+   "id": "n065",
+   "type": "text",
+   "text": "## 6.8 Horizonte tecnológico comum\n| folga no adverso (kg) | projeto | tecnologia atual | tecnologia de 2040 |\n|---|---|---|---|\n| **SAF** | 204 | 204 | 476 |\n| LH₂ | −232 | −1094 | 101 |\n| híbrida | −172 | −486 | 91 |\n\nO projeto atribui às alternativas dados de 2040 e à SAF dados atuais. Ainda assim, a SAF tem a maior folga.",
+   "x": 4688,
+   "y": 3469,
+   "width": 640,
+   "height": 331
+  },
+  {
+   "id": "n066",
+   "type": "text",
+   "text": "## 6.9 Análise multiparamétrica da decisão\n128 combinações de massa × 4 casos do CO₂e × 2 níveis de TRL.\n\n| CO₂e SAF / LH₂ (g/MJ) | TRL atual: SAF selecionada | TRL + 1 |\n|---|---|---|\n| 13,9 / 4,3 | 124 de 128 | 62 de 128 |\n| 47,4 / 11,0 | 124 de 128 | 57 de 128 |\n| 13,9 / 11,0 | 124 de 128 | 124 de 128 |\n| 47,4 / 4,3 | 124 de 128 | 11 de 128 |\n\nNo caso mais desfavorável, a diferença de pontuação é 0,0002.",
+   "x": 4688,
+   "y": 3852,
+   "width": 640,
+   "height": 377
+  },
+  {
+   "id": "n067",
+   "type": "text",
+   "text": "# Resultado do PC6\n- **SAF** cumpre nos três cenários: 204 kg de folga no adverso. Não cumpre em 2 de 64 combinações.\n- **LH₂** cumpre no central, mas não no adverso (−232 kg). Só cumpre com um motor de 2035+.\n- Na pontuação, o parâmetro mais crítico é o **TRL do LH₂**.",
+   "x": 4688,
+   "y": 4281,
+   "width": 640,
+   "height": 263,
+   "color": "4"
+  },
+  {
+   "id": "n068",
+   "type": "text",
+   "text": "# PC7 · Decisão\n**Objetivo:** selecionar a arquitetura e definir as condições de revisão da decisão.",
+   "x": 5458,
+   "y": 68,
+   "width": 640,
+   "height": 163,
+   "color": "5"
+  },
+  {
+   "id": "n069",
+   "type": "text",
+   "text": "## 7.1 Admissibilidade e Pareto\n**Regra:** as restrições de massa e volume precedem a pontuação. No central cumprem SAF, LH₂ e híbrida; no adverso, apenas a SAF, **única arquitetura elegível**.\n\n$$B\\text{ domina }A \\iff B\\leq A\\text{ em tudo e }B<A\\text{ em algo}$$\n\n- **SAF:** menor massa. **LH₂:** consome menos energia e emite menos CO₂. Nenhuma domina a outra.\n- **Híbrida:** dominada pelo LH₂, tanto em massa e energia como em massa e CO₂.\n\n**Vem de:** critérios do Anexo A1, secção 14.",
+   "x": 5458,
+   "y": 283,
+   "width": 640,
+   "height": 350
+  },
+  {
+   "id": "n070",
+   "type": "text",
+   "text": "## 7.2 Emissões (ciclo de vida)\n$$CO_2e=E_{in}\\times FE$$\n\n| | SAF | LH₂ | Híbrida |\n|---|---|---|---|\n| FE (g/MJ) | 13,9 | 4,3 | 13,9 |\n| CO₂e por missão (kg), só informação | 471 | 141 | 463 |\n\n**Vem de:** H2Avia (2026), tabela 1. SAF confirmada pela ICAO (13,9). LH₂: 4,3 a 11; a ICCT (2023) indica 11.\n\n**Hipóteses:**\n- Valor mínimo da SAF (HEFA) e do LH₂ (eólica). O 4,3 favorece o LH₂.",
+   "x": 5458,
+   "y": 685,
+   "width": 640,
+   "height": 418
+  },
+  {
+   "id": "n071",
+   "type": "text",
+   "text": "## 7.3 Matriz de decisão\nOrdena as alternativas; não substitui as restrições. **Partida:** pontuação de 0 a 1 por critério (1 no melhor valor), ponderada com $\\sum w_j=1$.\n\n$$nota=\\frac{\\min(valor)}{valor} \\qquad nota_{TRL}=\\frac{TRL}{\\max TRL} \\qquad S=\\sum_j w_j\\,nota_j$$\n\n| | peso | SAF | LH₂ | Híbrida |\n|---|---|---|---|---|\n| massa | 40 % | 1,00 | 0,99 | 0,97 |\n| energia | 25 % | 0,97 | 1,00 | 0,98 |\n| TRL | 25 % | 1,00 | 0,57 | 0,71 |\n| CO₂ | 10 % | 0,31 | 1,00 | 0,31 |\n| **total** | | **0,923** | 0,890 | 0,845 |\n\n**Hipóteses:**\n- O grupo decide a **ordem** $r_j$: massa (1), energia e TRL (2,5 cada), CO₂ (4). O método rank-sum dá os **pesos** (Stillwell et al., 1981):\n\n$$w_j=\\frac{2\\,(n+1-r_j)}{n\\,(n+1)} \\qquad n=4$$\n\n- **CO₂:** entra pela intensidade do combustível (g/MJ), não pelo total da missão, que duplicaria a energia.\n- TRL: SAF 7, LH₂ 4, híbrida 5.",
+   "x": 5458,
+   "y": 1155,
+   "width": 640,
+   "height": 724
+  },
+  {
+   "id": "n072",
+   "type": "text",
+   "text": "## 7.4 Robustez dos pesos\nA SAF tem a maior pontuação em 7 dos 8 cenários de pesos. A exceção é a prioridade à sustentabilidade (CO₂ a 60 %).\n\n**Partida:** atribui-se ao CO₂ o peso $w$ e reduzem-se os restantes na mesma proporção. O limiar corresponde a pontuações iguais.\n\n$$S(w)=(1-w)\\,S_{base}+w\\,n_{CO_2}\\;\\Rightarrow\\; w^*_{CO_2}=14\\ \\%$$\n\n| TRL do LH₂ | 4 | 5 | 6 | 7 |\n|---|---|---|---|---|\n| peso do CO₂ para pontuação igual | 14 % | 9,6 % | 5 % | sempre |\n\nCom os pesos da base, o LH₂ tem maior pontuação a partir de TRL 4,9, mas só é elegível se cumprir o adverso (índice do tanque ≥ 0,305).\n\n| outros métodos, mesma ordem | SAF | LH₂ |\n|---|---|---|\n| centroide (ROC) | **0,950** | 0,907 |\n| sum reciprocal | **0,917** | 0,900 |\n| inverso das ordens | 0,909 | **0,913** |\n\nCom pesos reais de decisores, o melhor método é o sum reciprocal e o rank-sum vem a seguir (Burk e Nehring, 2023).",
+   "x": 5458,
+   "y": 1931,
+   "width": 640,
+   "height": 650
+  },
+  {
+   "id": "n073",
+   "type": "text",
+   "text": "## 7.5 Limiares dos pesos\n| critério | peso | influência | SAF com maior pontuação |\n|---|---|---|---|\n| massa | 40 % | 1 % | qualquer peso |\n| energia | 25 % | 4 % | abaixo de 62 % |\n| **TRL** | 25 % | 57 % | **acima de 19 %** |\n| **CO₂** | 10 % | 37 % | **abaixo de 14 %** |\n\nEm todo o domínio de pesos, a SAF tem a maior pontuação em 36 %; com a ordem do grupo, em 77 %. **Condição:** peso do TRL pelo menos 1,7 vezes o do CO₂; adotado 2,5, justificado pela decisão em 2026.\n\n**Vem de:** SMAA, Lahdelma et al. (1998); influência, Paruolo et al. (2013).",
+   "x": 5458,
+   "y": 2633,
+   "width": 640,
+   "height": 428
+  },
+  {
+   "id": "n074",
+   "type": "text",
+   "text": "## 7.6 Limitações assumidas\n| limitação | efeito |\n|---|---|\n| ciclo 10 % abaixo do CT7-5 | nenhum na massa: utiliza-se o consumo real |\n| arrefecimento apenas da pá móvel, temperatura média | ciclo +0 a +4 % |\n| combustível não utilizável | cerca de 8 kg por cada 1 % |",
+   "x": 5458,
+   "y": 3113,
+   "width": 640,
+   "height": 315
+  },
+  {
+   "id": "n075",
+   "type": "text",
+   "text": "## 7.7 Riscos\n| risco | mitigação |\n|---|---|\n| massa acima do previsto | controlo de massa; reduzir carga ou alcance |\n| potência em altitude | menor razão de subida no topo (300 ft/min) |\n| SAF a 100 % não certificada | mistura até 50 % |\n| temperatura das pás | furos retos e lisos, já utilizados em serviço; caso adverso cumprido |\n| oferta e custo de SAF | contratos, mistura |",
+   "x": 5458,
+   "y": 3480,
+   "width": 640,
+   "height": 382
+  },
+  {
+   "id": "n076",
+   "type": "text",
+   "text": "# Recomendação\n## Turbo-hélice a SAF, dois motores\n2148 kW · OPR 20 · TIT 1450 K · furos retos e TBC · 1707 kg · 1,05 m³\n\n**Confiança:** média.\n\n**Fundamento:** única arquitetura que cumpre massa e volume nos cenários central e adverso; tem também a maior pontuação.\n\n**Condições de revisão:** LH₂, se índice do tanque ≥ 0,305 **e** (peso do CO₂ > 14 % ou TRL > 4,9) · SAF, se η_p < 0,71 · consumo +22 % (adverso) · bateria ≥ 1341 Wh/kg (elétrica).",
+   "x": 5458,
+   "y": 3914,
+   "width": 640,
+   "height": 399,
+   "color": "4"
+  }
+ ],
+ "edges": [
+  {
+   "id": "e3",
+   "fromNode": "n002",
+   "fromSide": "bottom",
+   "toNode": "n003",
+   "toSide": "top"
+  },
+  {
+   "id": "e4",
+   "fromNode": "n003",
+   "fromSide": "bottom",
+   "toNode": "n004",
+   "toSide": "top"
+  },
+  {
+   "id": "e5",
+   "fromNode": "n004",
+   "fromSide": "bottom",
+   "toNode": "n005",
+   "toSide": "top"
+  },
+  {
+   "id": "e6",
+   "fromNode": "n005",
+   "fromSide": "bottom",
+   "toNode": "n006",
+   "toSide": "top"
+  },
+  {
+   "id": "e7",
+   "fromNode": "n006",
+   "fromSide": "bottom",
+   "toNode": "n007",
+   "toSide": "top"
+  },
+  {
+   "id": "e8",
+   "fromNode": "n007",
+   "fromSide": "bottom",
+   "toNode": "n008",
+   "toSide": "top"
+  },
+  {
+   "id": "e9",
+   "fromNode": "n008",
+   "fromSide": "bottom",
+   "toNode": "n009",
+   "toSide": "top"
+  },
+  {
+   "id": "e10",
+   "fromNode": "n009",
+   "fromSide": "bottom",
+   "toNode": "n010",
+   "toSide": "top"
+  },
+  {
+   "id": "e11",
+   "fromNode": "n010",
+   "fromSide": "bottom",
+   "toNode": "n011",
+   "toSide": "top"
+  },
+  {
+   "id": "e12",
+   "fromNode": "n011",
+   "fromSide": "bottom",
+   "toNode": "n012",
+   "toSide": "top"
+  },
+  {
+   "id": "e14",
+   "fromNode": "n013",
+   "fromSide": "bottom",
+   "toNode": "n014",
+   "toSide": "top"
+  },
+  {
+   "id": "e15",
+   "fromNode": "n014",
+   "fromSide": "bottom",
+   "toNode": "n015",
+   "toSide": "top"
+  },
+  {
+   "id": "e16",
+   "fromNode": "n015",
+   "fromSide": "bottom",
+   "toNode": "n016",
+   "toSide": "top"
+  },
+  {
+   "id": "e17",
+   "fromNode": "n016",
+   "fromSide": "bottom",
+   "toNode": "n017",
+   "toSide": "top"
+  },
+  {
+   "id": "e18",
+   "fromNode": "n017",
+   "fromSide": "bottom",
+   "toNode": "n018",
+   "toSide": "top"
+  },
+  {
+   "id": "e19",
+   "fromNode": "n018",
+   "fromSide": "bottom",
+   "toNode": "n019",
+   "toSide": "top"
+  },
+  {
+   "id": "e20",
+   "fromNode": "n019",
+   "fromSide": "bottom",
+   "toNode": "n020",
+   "toSide": "top"
+  },
+  {
+   "id": "e21",
+   "fromNode": "n020",
+   "fromSide": "bottom",
+   "toNode": "n021",
+   "toSide": "top"
+  },
+  {
+   "id": "e22",
+   "fromNode": "n021",
+   "fromSide": "bottom",
+   "toNode": "n022",
+   "toSide": "top"
+  },
+  {
+   "id": "e24",
+   "fromNode": "n023",
+   "fromSide": "bottom",
+   "toNode": "n024",
+   "toSide": "top"
+  },
+  {
+   "id": "e25",
+   "fromNode": "n024",
+   "fromSide": "bottom",
+   "toNode": "n025",
+   "toSide": "top"
+  },
+  {
+   "id": "e26",
+   "fromNode": "n025",
+   "fromSide": "bottom",
+   "toNode": "n026",
+   "toSide": "top"
+  },
+  {
+   "id": "e27",
+   "fromNode": "n026",
+   "fromSide": "bottom",
+   "toNode": "n027",
+   "toSide": "top"
+  },
+  {
+   "id": "e28",
+   "fromNode": "n027",
+   "fromSide": "bottom",
+   "toNode": "n028",
+   "toSide": "top"
+  },
+  {
+   "id": "e29",
+   "fromNode": "n028",
+   "fromSide": "bottom",
+   "toNode": "n029",
+   "toSide": "top"
+  },
+  {
+   "id": "e30",
+   "fromNode": "n029",
+   "fromSide": "bottom",
+   "toNode": "n030",
+   "toSide": "top"
+  },
+  {
+   "id": "e31",
+   "fromNode": "n030",
+   "fromSide": "bottom",
+   "toNode": "n031",
+   "toSide": "top"
+  },
+  {
+   "id": "e32",
+   "fromNode": "n031",
+   "fromSide": "bottom",
+   "toNode": "n032",
+   "toSide": "top"
+  },
+  {
+   "id": "e34",
+   "fromNode": "n033",
+   "fromSide": "bottom",
+   "toNode": "n034",
+   "toSide": "top"
+  },
+  {
+   "id": "e35",
+   "fromNode": "n034",
+   "fromSide": "bottom",
+   "toNode": "n035",
+   "toSide": "top"
+  },
+  {
+   "id": "e36",
+   "fromNode": "n035",
+   "fromSide": "bottom",
+   "toNode": "n036",
+   "toSide": "top"
+  },
+  {
+   "id": "e37",
+   "fromNode": "n036",
+   "fromSide": "bottom",
+   "toNode": "n037",
+   "toSide": "top"
+  },
+  {
+   "id": "e38",
+   "fromNode": "n037",
+   "fromSide": "bottom",
+   "toNode": "n038",
+   "toSide": "top"
+  },
+  {
+   "id": "e39",
+   "fromNode": "n038",
+   "fromSide": "bottom",
+   "toNode": "n039",
+   "toSide": "top"
+  },
+  {
+   "id": "e40",
+   "fromNode": "n039",
+   "fromSide": "bottom",
+   "toNode": "n040",
+   "toSide": "top"
+  },
+  {
+   "id": "e41",
+   "fromNode": "n040",
+   "fromSide": "bottom",
+   "toNode": "n041",
+   "toSide": "top"
+  },
+  {
+   "id": "e42",
+   "fromNode": "n041",
+   "fromSide": "bottom",
+   "toNode": "n042",
+   "toSide": "top"
+  },
+  {
+   "id": "e43",
+   "fromNode": "n042",
+   "fromSide": "bottom",
+   "toNode": "n043",
+   "toSide": "top"
+  },
+  {
+   "id": "e44",
+   "fromNode": "n043",
+   "fromSide": "bottom",
+   "toNode": "n044",
+   "toSide": "top"
+  },
+  {
+   "id": "e45",
+   "fromNode": "n044",
+   "fromSide": "bottom",
+   "toNode": "n045",
+   "toSide": "top"
+  },
+  {
+   "id": "e46",
+   "fromNode": "n045",
+   "fromSide": "bottom",
+   "toNode": "n046",
+   "toSide": "top"
+  },
+  {
+   "id": "e47",
+   "fromNode": "n046",
+   "fromSide": "bottom",
+   "toNode": "n047",
+   "toSide": "top"
+  },
+  {
+   "id": "e48",
+   "fromNode": "n047",
+   "fromSide": "bottom",
+   "toNode": "n048",
+   "toSide": "top"
+  },
+  {
+   "id": "e50",
+   "fromNode": "n049",
+   "fromSide": "bottom",
+   "toNode": "n050",
+   "toSide": "top"
+  },
+  {
+   "id": "e51",
+   "fromNode": "n050",
+   "fromSide": "bottom",
+   "toNode": "n051",
+   "toSide": "top"
+  },
+  {
+   "id": "e52",
+   "fromNode": "n051",
+   "fromSide": "bottom",
+   "toNode": "n052",
+   "toSide": "top"
+  },
+  {
+   "id": "e53",
+   "fromNode": "n052",
+   "fromSide": "bottom",
+   "toNode": "n053",
+   "toSide": "top"
+  },
+  {
+   "id": "e54",
+   "fromNode": "n053",
+   "fromSide": "bottom",
+   "toNode": "n054",
+   "toSide": "top"
+  },
+  {
+   "id": "e55",
+   "fromNode": "n054",
+   "fromSide": "bottom",
+   "toNode": "n055",
+   "toSide": "top"
+  },
+  {
+   "id": "e56",
+   "fromNode": "n055",
+   "fromSide": "bottom",
+   "toNode": "n056",
+   "toSide": "top"
+  },
+  {
+   "id": "e58",
+   "fromNode": "n057",
+   "fromSide": "bottom",
+   "toNode": "n058",
+   "toSide": "top"
+  },
+  {
+   "id": "e59",
+   "fromNode": "n058",
+   "fromSide": "bottom",
+   "toNode": "n059",
+   "toSide": "top"
+  },
+  {
+   "id": "e60",
+   "fromNode": "n059",
+   "fromSide": "bottom",
+   "toNode": "n060",
+   "toSide": "top"
+  },
+  {
+   "id": "e61",
+   "fromNode": "n060",
+   "fromSide": "bottom",
+   "toNode": "n061",
+   "toSide": "top"
+  },
+  {
+   "id": "e62",
+   "fromNode": "n061",
+   "fromSide": "bottom",
+   "toNode": "n062",
+   "toSide": "top"
+  },
+  {
+   "id": "e63",
+   "fromNode": "n062",
+   "fromSide": "bottom",
+   "toNode": "n063",
+   "toSide": "top"
+  },
+  {
+   "id": "e64",
+   "fromNode": "n063",
+   "fromSide": "bottom",
+   "toNode": "n064",
+   "toSide": "top"
+  },
+  {
+   "id": "e65",
+   "fromNode": "n064",
+   "fromSide": "bottom",
+   "toNode": "n065",
+   "toSide": "top"
+  },
+  {
+   "id": "e66",
+   "fromNode": "n065",
+   "fromSide": "bottom",
+   "toNode": "n066",
+   "toSide": "top"
+  },
+  {
+   "id": "e67",
+   "fromNode": "n066",
+   "fromSide": "bottom",
+   "toNode": "n067",
+   "toSide": "top"
+  },
+  {
+   "id": "e69",
+   "fromNode": "n068",
+   "fromSide": "bottom",
+   "toNode": "n069",
+   "toSide": "top"
+  },
+  {
+   "id": "e70",
+   "fromNode": "n069",
+   "fromSide": "bottom",
+   "toNode": "n070",
+   "toSide": "top"
+  },
+  {
+   "id": "e71",
+   "fromNode": "n070",
+   "fromSide": "bottom",
+   "toNode": "n071",
+   "toSide": "top"
+  },
+  {
+   "id": "e72",
+   "fromNode": "n071",
+   "fromSide": "bottom",
+   "toNode": "n072",
+   "toSide": "top"
+  },
+  {
+   "id": "e73",
+   "fromNode": "n072",
+   "fromSide": "bottom",
+   "toNode": "n073",
+   "toSide": "top"
+  },
+  {
+   "id": "e74",
+   "fromNode": "n073",
+   "fromSide": "bottom",
+   "toNode": "n074",
+   "toSide": "top"
+  },
+  {
+   "id": "e75",
+   "fromNode": "n074",
+   "fromSide": "bottom",
+   "toNode": "n075",
+   "toSide": "top"
+  },
+  {
+   "id": "e76",
+   "fromNode": "n075",
+   "fromSide": "bottom",
+   "toNode": "n076",
+   "toSide": "top"
+  },
+  {
+   "id": "c0",
+   "fromNode": "n000",
+   "fromSide": "right",
+   "toNode": "n002",
+   "toSide": "left"
+  },
+  {
+   "id": "c1",
+   "fromNode": "n012",
+   "fromSide": "right",
+   "toNode": "n013",
+   "toSide": "left",
+   "color": "4"
+  },
+  {
+   "id": "c2",
+   "fromNode": "n022",
+   "fromSide": "right",
+   "toNode": "n023",
+   "toSide": "left",
+   "color": "4"
+  },
+  {
+   "id": "c3",
+   "fromNode": "n032",
+   "fromSide": "right",
+   "toNode": "n033",
+   "toSide": "left",
+   "color": "4"
+  },
+  {
+   "id": "c4",
+   "fromNode": "n048",
+   "fromSide": "right",
+   "toNode": "n049",
+   "toSide": "left",
+   "color": "4"
+  },
+  {
+   "id": "c5",
+   "fromNode": "n056",
+   "fromSide": "right",
+   "toNode": "n057",
+   "toSide": "left",
+   "color": "4"
+  },
+  {
+   "id": "c6",
+   "fromNode": "n067",
+   "fromSide": "right",
+   "toNode": "n068",
+   "toSide": "left",
+   "color": "4"
+  }
+ ]
+}

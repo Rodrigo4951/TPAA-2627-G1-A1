@@ -1,0 +1,884 @@
+[
+{
+"n": 1,
+"autores": "Spinelli, A.; Krupa, G.; Kipouros, T.; Laskaridis, P.; Berseneff, B.",
+"ano": "2025",
+"titulo": "Battery pack technological considerations for hybrid-electric regional aircraft feasibility",
+"publicacao": "The Aeronautical Journal, 129(1335), 1142-1166",
+"ligacao": "doi.org/10.1017/aer.2024.140",
+"aplicacao": "Avião ou motor maior"
+},
+{
+"n": 2,
+"autores": "Habermann, A. L.; Kolb, M. G.; Maas, P.; Kellermann, H.; Rischmüller, C.; Peter, F.; Seitz, A.",
+"ano": "2023",
+"titulo": "Study of a Regional Turboprop Aircraft with Electrically Assisted Turboshaft",
+"publicacao": "Aerospace, 10(6), 529",
+"ligacao": "doi.org/10.3390/aerospace10060529",
+"aplicacao": "Avião ou motor maior"
+},
+{
+"n": 3,
+"autores": "Cai, Y.; Xie, J.; Cinar, G.; Mavris, D. N.",
+"ano": "2023",
+"titulo": "Advanced 2030 Turboprop Aircraft Modeling for the Electrified Powertrain Flight Demonstration Program",
+"publicacao": "AIAA/IEEE Electric Aircraft Technologies Symposium; NASA NTRS 20230003230",
+"ligacao": "ntrs.nasa.gov/citations/20230003230",
+"aplicacao": "Classe de 19 lugares"
+},
+{
+"n": 4,
+"autores": "Lammen, W.; Dewitte, P. J.; Scheers, E.",
+"ano": "2025",
+"titulo": "Retrofitted Hydrogen-Electric Propulsion Aircraft: Performance Simulation of Critical Operating Conditions",
+"publicacao": "Aerospace, 12(2), 95",
+"ligacao": "doi.org/10.3390/aerospace12020095",
+"aplicacao": "Avião ou motor maior"
+},
+{
+"n": 5,
+"autores": "Bermperis, D.; Vouros, S.; Kyprianidis, K.",
+"ano": "2025",
+"titulo": "Integrated design of hydrogen-fired turboprop and commuter aircraft",
+"publicacao": "Journal of the Global Power and Propulsion Society, 9, 117-130",
+"ligacao": "doi.org/10.33737/jgpps/205985",
+"aplicacao": "Classe de 19 lugares"
+},
+{
+"n": 6,
+"autores": "Sun, J.; Hoekstra, J. M.; Ellerbroek, J.",
+"ano": "2018",
+"titulo": "Aircraft Drag Polar Estimation Based on a Stochastic Hierarchical Model",
+"publicacao": "8th SESAR Innovation Days, artigo 75",
+"ligacao": "www.sesarju.eu/sites/default/files/documents/sid/2018/papers/SIDs_2018_paper_75.pdf",
+"aplicacao": "Avião ou motor maior"
+},
+{
+"n": 7,
+"autores": "Computational Design Laboratory",
+"ano": "s.d.",
+"titulo": "Aircraft Design: Parasitic (Zero-lift) drag",
+"publicacao": "Material de ensino em linha",
+"ligacao": "computationaldesignlab.github.io/aircraft-design/aerodynamics/drag_buildup.html",
+"aplicacao": "Geral (física ou método)"
+},
+{
+"n": 8,
+"autores": "Estados Unidos, FAA",
+"ano": "em vigor",
+"titulo": "14 CFR, secção 25.121, Climb: One-engine-inoperative",
+"publicacao": "Electronic Code of Federal Regulations",
+"ligacao": "www.law.cornell.edu/cfr/text/14/25.121",
+"aplicacao": "Geral (física ou método)"
+},
+{
+"n": 9,
+"autores": "EASA",
+"ano": "2022",
+"titulo": "Type-Certificate Data Sheet IM.E.008, PT6A-67 series engines, ed. 06",
+"publicacao": "European Union Aviation Safety Agency",
+"ligacao": "www.easa.europa.eu/en/downloads/7787/en",
+"aplicacao": "Classe de 19 lugares"
+},
+{
+"n": 10,
+"autores": "Hartzell Propeller",
+"ano": "s.d.",
+"titulo": "Beechcraft 1900D Airliner",
+"publicacao": "Catálogo de hélices",
+"ligacao": "hartzellprop.com/products/top-prop/beechcraft/beechcraft-1900d-airliner",
+"aplicacao": "Classe de 19 lugares"
+},
+{
+"n": 11,
+"autores": "FAA",
+"ano": "em vigor",
+"titulo": "Type Certificate Data Sheet A24CE, Beechcraft 1900",
+"publicacao": "Federal Aviation Administration",
+"ligacao": "drs.faa.gov",
+"aplicacao": "Classe de 19 lugares"
+},
+{
+"n": 12,
+"autores": "Eisenhut, D.; Moebs, N.; Windels, E.; Bergmann, D.; Geiß, I.; Reis, R.; Strohmayer, A.",
+"ano": "2021",
+"titulo": "Aircraft Requirements for Sustainable Regional Aviation",
+"publicacao": "Aerospace, 8(3), 61",
+"ligacao": "doi.org/10.3390/aerospace8030061",
+"aplicacao": "Avião ou motor maior"
+},
+{
+"n": 13,
+"autores": "Tzoumakis, G.; Fotopoulos, K.; Lampeas, G.",
+"ano": "2024",
+"titulo": "Multi-Physics Digital Model of an Aluminum 2219 Liquid Hydrogen Aircraft Tank",
+"publicacao": "Aerospace, 11(2), 161",
+"ligacao": "doi.org/10.3390/aerospace11020161",
+"aplicacao": "Avião ou motor maior"
+},
+{
+"n": 14,
+"autores": "Winnefeld, C.; Kadyk, T.; Bensmann, B.; Krewer, U.; Hanke-Rauschenbach, R.",
+"ano": "2018",
+"titulo": "Modelling and Designing Cryogenic Hydrogen Tanks for Future Aircraft Applications",
+"publicacao": "Energies, 11(1), 105",
+"ligacao": "doi.org/10.3390/en11010105",
+"aplicacao": "Geral (física ou método)"
+},
+{
+"n": 15,
+"autores": "Marksel, M.; Prapotnik Brdnik, A.",
+"ano": "2022",
+"titulo": "Maximum Take-Off Mass Estimation of a 19-Seat Fuel Cell Aircraft Consuming Liquid Hydrogen",
+"publicacao": "Sustainability, 14(14), 8392",
+"ligacao": "doi.org/10.3390/su14148392",
+"aplicacao": "Classe de 19 lugares"
+},
+{
+"n": 16,
+"autores": "Raymer, D. P.",
+"ano": "2018",
+"titulo": "Aircraft Design: A Conceptual Approach, 6.ª ed.",
+"publicacao": "AIAA",
+"ligacao": "doi.org/10.2514/4.104909",
+"aplicacao": "Geral (física ou método)"
+},
+{
+"n": 17,
+"autores": "Kurzawska-Pietrowicz, P.; Szrama, S.; Jasiński, R.; Siedlecki, M.",
+"ano": "2026",
+"titulo": "Evaluation of jet engine performance parameters fueled with sustainable aviation fuel",
+"publicacao": "Combustion Engines, 204(1), 35-42",
+"ligacao": "doi.org/10.19206/CE-208774",
+"aplicacao": "Geral (física ou método)"
+},
+{
+"n": 18,
+"autores": "ASTM International",
+"ano": "em vigor",
+"titulo": "D7566: Standard Specification for Aviation Turbine Fuel Containing Synthesized Hydrocarbons",
+"publicacao": "ASTM",
+"ligacao": "store.astm.org/standards/d7566",
+"aplicacao": "Geral (física ou método)"
+},
+{
+"n": 19,
+"autores": "Peter, F. N.; Engelmann, M.; Fikry, M.; et al.",
+"ano": "2026",
+"titulo": "Results of the H2Avia Project: Potential of Hydrogen for Global Aviation",
+"publicacao": "Aerospace, 13(6), 550",
+"ligacao": "doi.org/10.3390/aerospace13060550",
+"aplicacao": "Avião ou motor maior"
+},
+{
+"n": 20,
+"autores": "McKinsey & Company; Clean Sky 2 JU; FCH 2 JU",
+"ano": "2020",
+"titulo": "Hydrogen-powered aviation: a fact-based study of hydrogen technology, economics, and climate impact by 2050",
+"publicacao": "Publications Office of the European Union",
+"ligacao": "doi.org/10.2843/471510",
+"aplicacao": "Classe de 19 lugares"
+},
+{
+"n": 21,
+"autores": "Pastra, C. L.; Hall, C.; Cinar, G.; Gladin, J.; Mavris, D. N.",
+"ano": "2022",
+"titulo": "Specific Power and Efficiency Projections of Electric Machines and Circuit Protection Exploration for Aircraft Applications",
+"publicacao": "IEEE/AIAA ITEC+EATS 2022; NASA NTRS 20230004087",
+"ligacao": "ntrs.nasa.gov/citations/20230004087",
+"aplicacao": "Geral (física ou método)"
+},
+{
+"n": 22,
+"autores": "Wassink, P.; Atanasov, G.; Hesse, C.; Fröhler, B.",
+"ano": "2021",
+"titulo": "Conceptual Design of Silent Electric Commuter Aircraft",
+"publicacao": "DLR",
+"ligacao": "elib.dlr.de/147486",
+"aplicacao": "Classe de 19 lugares"
+},
+{
+"n": 23,
+"autores": "Finger, D. F.; de Vries, R.; Vos, R.; Braun, C.; Bil, C.",
+"ano": "2020",
+"titulo": "A Comparison of Hybrid-Electric Aircraft Sizing Methods",
+"publicacao": "AIAA Scitech 2020 Forum, AIAA 2020-1006",
+"ligacao": "doi.org/10.2514/6.2020-1006",
+"aplicacao": "Geral (física ou método)"
+},
+{
+"n": 24,
+"autores": "ATR",
+"ano": "s.d.",
+"titulo": "Sustainable Aviation Fuel",
+"publicacao": "Página do fabricante",
+"ligacao": "www.atr-aircraft.com/innovation/sustainable-aviation-fuel",
+"aplicacao": "Avião ou motor maior"
+},
+{
+"n": 25,
+"autores": "DLR",
+"ano": "2026",
+"titulo": "The journey from fuel tank to aircraft turbine",
+"publicacao": "Comunicado do DLR",
+"ligacao": "www.dlr.de/en/latest/news/2026/the-journey-from-fuel-tank-to-aircraft-turbine",
+"aplicacao": "Avião ou motor maior"
+},
+{
+"n": 26,
+"autores": "Clean Aviation",
+"ano": "2021",
+"titulo": "Strategic Research and Innovation Agenda",
+"publicacao": "Clean Aviation Joint Undertaking",
+"ligacao": "www.clean-aviation.eu/sites/default/files/2022-01/CAJU-GB-2021-12-16-SRIA_en.pdf",
+"aplicacao": "Avião ou motor maior"
+},
+{
+"n": 27,
+"autores": "Xinhua",
+"ano": "2026",
+"titulo": "Megawatt hydrogen turboprop engine completes maiden flight in central China",
+"publicacao": "Agência noticiosa",
+"ligacao": "english.news.cn/20260404/cf0858125013474890adec4de9c02e54/c.html",
+"aplicacao": "Potência semelhante"
+},
+{
+"n": 28,
+"autores": "RTX",
+"ano": "2026",
+"titulo": "RTX's Pratt & Whitney Canada advances hybrid-electric technology development",
+"publicacao": "Comunicado de 21/07/2026",
+"ligacao": "www.rtx.com/news/news-center/2026/07/21/rtxs-pratt-whitney-canada-advances-hybrid-electric-technology-development",
+"aplicacao": "Avião ou motor maior"
+},
+{
+"n": 29,
+"autores": "Lambert, F.",
+"ano": "2026",
+"titulo": "China's electric airliner era starts with a 19-seat plane and 400 km of range",
+"publicacao": "Electrek, 15/11/2026",
+"ligacao": "electrek.co/2026/11/15/china-comac-ce-25a-electric-plane-crewed-flight",
+"aplicacao": "Classe de 19 lugares"
+},
+{
+"n": 30,
+"autores": "Cinar, G.; Cai, Y.; Bendarkar, M. V.; Burrell, A. I.; Denney, R. K.; Mavris, D. N.",
+"ano": "2023",
+"titulo": "System Analysis and Design Space Exploration of Regional Aircraft with Electrified Powertrains",
+"publicacao": "Journal of Aircraft, 60(2), 382-409",
+"ligacao": "doi.org/10.2514/1.C036919",
+"aplicacao": "Classe de 19 lugares"
+},
+{
+"n": 31,
+"autores": "Burschyk, T.; Fröhler, B.; Alder, M.; Zill, T.",
+"ano": "2024",
+"titulo": "Global Sensitivity Analysis of Liquid Hydrogen Storage Design Parameters for Overall Aircraft Design",
+"publicacao": "DLR",
+"ligacao": "elib.dlr.de/207150",
+"aplicacao": "Avião ou motor maior"
+},
+{
+"n": 32,
+"autores": "Schröder, M.; Becker, F.; Gentner, C.",
+"ano": "2024",
+"titulo": "Optimal design of proton exchange membrane fuel cell systems for regional aircraft",
+"publicacao": "Energy Conversion and Management, 308, 118338",
+"ligacao": "doi.org/10.1016/j.enconman.2024.118338",
+"aplicacao": "Avião ou motor maior"
+},
+{
+"n": 33,
+"autores": "Nozinski, M.; Meyer, P.; Delony, F.; Friedrichs, J.; Göing, J.; Kabelac, S.",
+"ano": "2026",
+"titulo": "On the Design and Operation of the Thermal Management System of PEMFC-Powered Aircraft",
+"publicacao": "Aerospace, 13(3), 243",
+"ligacao": "doi.org/10.3390/aerospace13030243",
+"aplicacao": "Geral (física ou método)"
+},
+{
+"n": 34,
+"autores": "Mukhopadhaya, J.",
+"ano": "2023",
+"titulo": "Performance analysis of fuel cell retrofit aircraft",
+"publicacao": "International Council on Clean Transportation",
+"ligacao": "theicct.org/wp-content/uploads/2023/08/Aircraft-retrofit-white-paper-A4-v3.pdf",
+"aplicacao": "Avião ou motor maior"
+},
+{
+"n": 35,
+"autores": "Dornier 228",
+"ano": "s.d.",
+"titulo": "Dornier 228 Facts & Figures",
+"publicacao": "Brochura do fabricante",
+"ligacao": "dh0f9za0kua5m.cloudfront.net/uploads/2019/07/Fixed-wing-Dornier-228.pdf",
+"aplicacao": "Classe de 19 lugares"
+},
+{
+"n": 36,
+"autores": "LET Aircraft Industries",
+"ano": "s.d.",
+"titulo": "L 410 NG",
+"publicacao": "Brochura do fabricante",
+"ligacao": "www.let.cz/documents/L410NG.pdf",
+"aplicacao": "Classe de 19 lugares"
+},
+{
+"n": 37,
+"autores": "GlobalAir; Paramount Business Jets; Starr Luxury Jets",
+"ano": "s.d.",
+"titulo": "Medidas da cabina do Beechcraft 1900D e do Jetstream 31",
+"publicacao": "Sítios de venda e aluguer de aviões",
+"ligacao": "www.globalair.com",
+"aplicacao": "Classe de 19 lugares"
+},
+{
+"n": 38,
+"autores": "Aerospace Technology Institute, FlyZero",
+"ano": "2022",
+"titulo": "Airports, Airlines, Airspace: Operations and Hydrogen Infrastructure, FZO-CST-POS-0035",
+"publicacao": "ATI",
+"ligacao": "www.ati.org.uk/wp-content/uploads/2022/03/FZO-CST-POS-0035-Airports-Airlines-Airspace-Operations-and-Hydrogen-Infrastructure.pdf",
+"aplicacao": "Geral (física ou método)"
+},
+{
+"n": 39,
+"autores": "NIST",
+"ano": "em vigor",
+"titulo": "Chemistry WebBook: Thermophysical Properties of Fluid Systems",
+"publicacao": "National Institute of Standards and Technology",
+"ligacao": "webbook.nist.gov/chemistry/fluid",
+"aplicacao": "Geral (física ou método)"
+},
+{
+"n": 40,
+"autores": "Strack, W. C.",
+"ano": "1982",
+"titulo": "Propulsion Opportunities for Future Commuter Aircraft",
+"publicacao": "NASA TM-82915",
+"ligacao": "ntrs.nasa.gov/citations/19820018422",
+"aplicacao": "Potência semelhante"
+},
+{
+"n": 41,
+"autores": "Andriani, R.; Gamma, F.; Ghezzi, U.",
+"ano": "2011",
+"titulo": "Thermodynamic Analysis of a Turboprop Engine with Intercooling and Heat Recovery",
+"publicacao": "Transactions of the Japan Society for Aeronautical and Space Sciences, 54(183), 44-50",
+"ligacao": "doi.org/10.2322/tjsass.54.44",
+"aplicacao": "Geral (física ou método)"
+},
+{
+"n": 42,
+"autores": "Erickson, G. L.",
+"ano": "1996",
+"titulo": "The Development and Application of CMSX-10",
+"publicacao": "Superalloys 1996, TMS, 35-44",
+"ligacao": "www.tms.org/Superalloys/10.7449/1996/Superalloys_1996_35_44.pdf",
+"aplicacao": "Geral (física ou método)"
+},
+{
+"n": 43,
+"autores": "Whitney, W. J.",
+"ano": "1969",
+"titulo": "Analytical investigation of the effect of cooling air on two-stage turbine performance",
+"publicacao": "NASA TM X-1728, Lewis Research Center",
+"ligacao": "ntrs.nasa.gov/citations/19690008060",
+"aplicacao": "Geral (física ou método)"
+},
+{
+"n": 44,
+"autores": "Schneider, B.",
+"ano": "2025",
+"titulo": "Turbine cooling air estimation in thermodynamic simulations",
+"publicacao": "CEAS Aeronautical Journal, 16(1), 141-156",
+"ligacao": "doi.org/10.1007/s13272-024-00776-0",
+"aplicacao": "Geral (física ou método)"
+},
+{
+"n": 45,
+"autores": "Carvalho, F.; Wehrel, P.; Patzer, M.; Schöffler, R.; Grunwitz, C.; Frank, J.; Brakmann, R.; Herbst, F.",
+"ano": "2026",
+"titulo": "A Multi-Disciplinary Mission-Oriented Pre-Design Process for Turbine Blade Cooling Systems",
+"publicacao": "ASME Turbo Expo 2026, GT2026-175529",
+"ligacao": "elib.dlr.de/229344",
+"aplicacao": "Geral (física ou método)"
+},
+{
+"n": 46,
+"autores": "Boyle, R. J.",
+"ano": "2007",
+"titulo": "Effects of Thermal Barrier Coatings on Approaches to Turbine Blade Cooling",
+"publicacao": "NASA/TM-2007-214933",
+"ligacao": "ntrs.nasa.gov/citations/20080002104",
+"aplicacao": "Potência semelhante"
+},
+{
+"n": 47,
+"autores": "Haas, J. E.; Kofskey, M. G.",
+"ano": "1977",
+"titulo": "Cold-air performance of a 12.766-centimeter-tip-diameter axial-flow cooled turbine. 2: Effect of air ejection on turbine performance",
+"publicacao": "NASA TP-1018",
+"ligacao": "ntrs.nasa.gov/citations/19770023145",
+"aplicacao": "Potência semelhante"
+},
+{
+"n": 48,
+"autores": "Sourmail, T.",
+"ano": "s.d.",
+"titulo": "Coatings for turbine blades",
+"publicacao": "Universidade de Cambridge, Phase Transformations Group",
+"ligacao": "www.phase-trans.msm.cam.ac.uk/2003/Superalloys/coatings",
+"aplicacao": "Geral (física ou método)"
+},
+{
+"n": 49,
+"autores": "Instituto Europeu de Patentes",
+"ano": "1997",
+"titulo": "EP 0 750 956 A2, fundição de pás ocas",
+"publicacao": "Pedido de patente",
+"ligacao": "data.epo.org/publication-server/rest/v1.2/patents/EP0750956NWA2/document.pdf",
+"aplicacao": "Geral (física ou método)"
+},
+{
+"n": 50,
+"autores": "Bevilacqua, L. A.; Lightfoot, W. E.",
+"ano": "1983",
+"titulo": "Advanced Concepts in Small Helicopter Engine Air-Cooled Turbine Design",
+"publicacao": "9.º European Rotorcraft Forum, artigo 84",
+"ligacao": "dspace-erf.nlr.nl/server/api/core/bitstreams/420619e4-4db5-4dee-9dc9-ae447269a3f8/content",
+"aplicacao": "Potência semelhante"
+},
+{
+"n": 51,
+"autores": "Autores por identificar",
+"ano": "s.d.",
+"titulo": "Simulação LES da temperatura à saída de um combustor",
+"publicacao": "ResearchGate",
+"ligacao": "www.researchgate.net/publication/305632822",
+"aplicacao": "Geral (física ou método)"
+},
+{
+"n": 52,
+"autores": "Universidade de Beihang",
+"ano": "s.d.",
+"titulo": "The effects of flame coupling on exit temperature distribution in…",
+"publicacao": "Portal de investigação",
+"ligacao": "research.buaa.edu.cn/en/publications/the-effects-of-flame-coupling-on-exit-temperature-distribution-in",
+"aplicacao": "Geral (física ou método)"
+},
+{
+"n": 53,
+"autores": "Incropera, F. P.; DeWitt, D. P.; Bergman, T. L.; Lavine, A. S.",
+"ano": "2011",
+"titulo": "Fundamentals of Heat and Mass Transfer, 7.ª ed.",
+"publicacao": "Wiley",
+"ligacao": "",
+"aplicacao": "Geral (física ou método)"
+},
+{
+"n": 54,
+"autores": "Carvalho, F.; Wehrel, P.; Grunwitz, C.; Schöffler, R.; Brakmann, R. G.",
+"ano": "2024",
+"titulo": "Cooling Model Calibration in a Collaborative Turbine Preliminary Design Process Using the NASA Energy Efficient Engine, Part II: 1D Turbine Modeling",
+"publicacao": "International Journal of Gas Turbine, Propulsion and Power Systems, 15(3), 31-41",
+"ligacao": "doi.org/10.38036/jgpp.15.3_31",
+"aplicacao": "Avião ou motor maior"
+},
+{
+"n": 55,
+"autores": "Wang, K.; Sun, Z.; Liu, Y.; Lv, Y.",
+"ano": "2020",
+"titulo": "Investigation of Microstructure and Mechanical Performance of IN738LC Superalloy Thin Wall Produced by Pulsed Plasma Arc Additive Manufacturing",
+"publicacao": "Materials, 13(18), 3924",
+"ligacao": "doi.org/10.3390/ma13183924",
+"aplicacao": "Geral (física ou método)"
+},
+{
+"n": 56,
+"autores": "DiCarlo, J. A.; Yun, H.-M.; Morscher, G. N.; Bhatt, R. T.",
+"ano": "2004",
+"titulo": "SiC/SiC Composites for 1200 °C and Above",
+"publicacao": "NASA/TM-2004-213048",
+"ligacao": "ntrs.nasa.gov/citations/20040191405",
+"aplicacao": "Geral (física ou método)"
+},
+{
+"n": 57,
+"autores": "Nickel Institute",
+"ano": "s.d.",
+"titulo": "IN-738 Alloy: Preliminary Data, publicação 497",
+"publicacao": "Nickel Institute",
+"ligacao": "nickelinstitute.org/media/1709/in_738alloy_preliminarydata_497_.pdf",
+"aplicacao": "Geral (física ou método)"
+},
+{
+"n": 58,
+"autores": "Guštin, A. Z.; Žužek, B.; Podgornik, B.",
+"ano": "2022",
+"titulo": "Creep Life Prediction of 10CrMo9-10 Steel by Larson-Miller Model",
+"publicacao": "Materials, 15(13), 4431",
+"ligacao": "doi.org/10.3390/ma15134431",
+"aplicacao": "Fora da classe"
+},
+{
+"n": 59,
+"autores": "Hurst, J. B.",
+"ano": "2017",
+"titulo": "Advanced Ceramic Matrix Composites: Science and Technology of Materials, Design, Applications, Performance and Integration",
+"publicacao": "NASA, GRC-E-DAA-TN48888",
+"ligacao": "ntrs.nasa.gov/citations/20180004257",
+"aplicacao": "Geral (física ou método)"
+},
+{
+"n": 60,
+"autores": "Brooks, J. W.; Bridges, P. J.",
+"ano": "1988",
+"titulo": "Metallurgical Stability of Inconel Alloy 718",
+"publicacao": "Superalloys 1988, TMS, 33-42",
+"ligacao": "www.tms.org/Superalloys/10.7449/1988/Superalloys_1988_33_42.pdf",
+"aplicacao": "Geral (física ou método)"
+},
+{
+"n": 61,
+"autores": "Grieb, H.",
+"ano": "2004",
+"titulo": "Projektierung von Turboflugtriebwerken",
+"publicacao": "Birkhäuser",
+"ligacao": "doi.org/10.1007/978-3-0348-7938-5",
+"aplicacao": "Avião ou motor maior"
+},
+{
+"n": 62,
+"autores": "GE Aerospace",
+"ano": "2025",
+"titulo": "Catalyst Turboprop Engine Achieves FAA Certification",
+"publicacao": "Comunicado",
+"ligacao": "www.geaerospace.com/news/press-releases/catalyst-turboprop-engine-achieves-faa-certification",
+"aplicacao": "Potência semelhante"
+},
+{
+"n": 63,
+"autores": "GE Aerospace",
+"ano": "s.d.",
+"titulo": "Catalyst Advanced Turboprop Engine",
+"publicacao": "Página do fabricante",
+"ligacao": "www.geaerospace.com/commercial/aircraft-engines/catalyst",
+"aplicacao": "Potência semelhante"
+},
+{
+"n": 64,
+"autores": "FlightGlobal",
+"ano": "2002",
+"titulo": "Turbomeca set to launch Ardiden",
+"publicacao": "FlightGlobal",
+"ligacao": "www.flightglobal.com/mro/2002/07/turbomeca-set-to-launch-ardiden/",
+"aplicacao": "Potência semelhante"
+},
+{
+"n": 65,
+"autores": "Ripolles, F.",
+"ano": "s.d.",
+"titulo": "Helicopter Turboshaft Engine: The Specificities to Meet Airframer Requirements and Customer Needs",
+"publicacao": "European Rotorcraft Forum, artigo 601",
+"ligacao": "dspace-erf.nlr.nl/server/api/core/bitstreams/2f025127-0c9d-4279-9833-c34a0772147b/content",
+"aplicacao": "Potência semelhante"
+},
+{
+"n": 66,
+"autores": "Saravanamuttoo, H. I. H.; Rogers, G. F. C.; Cohen, H.; Straznicky, P. V.; Nix, A. C.",
+"ano": "2017",
+"titulo": "Gas Turbine Theory, 7.ª ed.",
+"publicacao": "Pearson",
+"ligacao": "",
+"aplicacao": "Geral (física ou método)"
+},
+{
+"n": 67,
+"autores": "El-Sayed, A. F.",
+"ano": "2017",
+"titulo": "Aircraft Propulsion and Gas Turbine Engines, 2.ª ed.",
+"publicacao": "CRC Press",
+"ligacao": "doi.org/10.1201/9781315156743",
+"aplicacao": "Geral (física ou método)"
+},
+{
+"n": 68,
+"autores": "Startsev, A.; Fokin, Yu.; Steshakov, Eu.",
+"ano": "2014",
+"titulo": "CFD Design and Analysis of a Compact Single-Spool Compressor for a Heavy Transport Helicopter's Powerplant",
+"publicacao": "29th ICAS Congress, artigo 2014-0928",
+"ligacao": "www.icas.org/icas_archive/ICAS2014/data/papers/2014_0928_paper.pdf",
+"aplicacao": "Avião ou motor maior"
+},
+{
+"n": 69,
+"autores": "Erk, M.",
+"ano": "2015",
+"titulo": "Development of a cycle design software for turboshaft engines",
+"publicacao": "Middle East Technical University",
+"ligacao": "open.metu.edu.tr/handle/11511/24928",
+"aplicacao": "Geral (física ou método)"
+},
+{
+"n": 70,
+"autores": "Chapman, J. W.; Vegh, J. M.; Nunez, G.; Snyder, C. A.",
+"ano": "2023",
+"titulo": "Modeling Turboshaft Engines for the Revolutionary Vertical Lift Technology Project, Expanded",
+"publicacao": "VFS 79th Annual Forum; NASA NTRS 20230003820",
+"ligacao": "ntrs.nasa.gov/citations/20230003820",
+"aplicacao": "Potência semelhante"
+},
+{
+"n": 71,
+"autores": "Wassgren, C.",
+"ano": "s.d.",
+"titulo": "Device isentropic efficiencies, ME 200, aula 31",
+"publicacao": "Purdue University, apontamentos",
+"ligacao": "engineering.purdue.edu/~wassgren/teaching/ME20000/NotesAndReading/Lec31_LectureNotes.pdf",
+"aplicacao": "Geral (física ou método)"
+},
+{
+"n": 72,
+"autores": "Aziaka, D. S.; Osigwe, E. O.; Lebele-Alawa, B. T.",
+"ano": "2014",
+"titulo": "Structural and Conceptual Design Analysis of an Axial Compressor for a 100 MW Industrial Gas Turbine (IND100)",
+"publicacao": "World Journal of Mechanics, 4(11), 332-347",
+"ligacao": "doi.org/10.4236/wjm.2014.411033",
+"aplicacao": "Fora da classe"
+},
+{
+"n": 73,
+"autores": "Zhao, X.; Grönstedt, T.; Kyprianidis, K.",
+"ano": "2013",
+"titulo": "Assessment of the performance potential for a two-pass cross flow intercooler for aero engine applications",
+"publicacao": "ISABE-2013-1215",
+"ligacao": "research.chalmers.se/publication/185510",
+"aplicacao": "Avião ou motor maior"
+},
+{
+"n": 74,
+"autores": "McBride, B. J.; Gordon, S.; Reno, M. A.",
+"ano": "1993",
+"titulo": "Coefficients for Calculating Thermodynamic and Transport Properties of Individual Species",
+"publicacao": "NASA TM-4513",
+"ligacao": "ntrs.nasa.gov/citations/19940013151",
+"aplicacao": "Geral (física ou método)"
+},
+{
+"n": 75,
+"autores": "ATR",
+"ano": "s.d.",
+"titulo": "ATR 72-600, ficha técnica",
+"publicacao": "Página do fabricante",
+"ligacao": "www.atr-aircraft.com/wp-content/uploads/2020/07/Factsheets_-_ATR_72-600.pdf",
+"aplicacao": "Avião ou motor maior"
+},
+{
+"n": 76,
+"autores": "Cameretti, M. C.; Del Pizzo, A.; Di Noia, L. P.; Ferrara, M.; Pascarella, C.",
+"ano": "2018",
+"titulo": "Modeling and Investigation of a Turboprop Hybrid Electric Propulsion System",
+"publicacao": "Aerospace, 5(4), 123",
+"ligacao": "doi.org/10.3390/aerospace5040123",
+"aplicacao": "Avião ou motor maior"
+},
+{
+"n": 77,
+"autores": "ATR",
+"ano": "s.d.",
+"titulo": "ATR 72-200, ficha técnica",
+"publicacao": "Página do fabricante",
+"ligacao": "www.atr-aircraft.com/wp-content/uploads/2020/07/72-200.pdf",
+"aplicacao": "Avião ou motor maior"
+},
+{
+"n": 78,
+"autores": "Karaiskos, V.; Fotis, K.; Vlahostergios, Z.; Misirlis, D.; Yakinthos, K.",
+"ano": "2026",
+"titulo": "Liquid hydrogen fuel system design for sustainable aviation applications",
+"publicacao": "Green Energy and Sustainability, 6(2), 0006",
+"ligacao": "doi.org/10.47248/ges2606020006",
+"aplicacao": "Avião ou motor maior"
+},
+{
+"n": 79,
+"autores": "Aerospace Technology Institute, FlyZero",
+"ano": "2022",
+"titulo": "Thermal Management Roadmap Report, FZO-PPN-COM-0019",
+"publicacao": "ATI",
+"ligacao": "www.ati.org.uk/wp-content/uploads/2022/03/FZO-PPN-COM-0019-Thermal-Management-Roadmap-Report.pdf",
+"aplicacao": "Geral (física ou método)"
+},
+{
+"n": 80,
+"autores": "Kim, B.; Mai, T. D.; Vo, D. T.; Lee, H. K.; Jeong, Y.; Chang, S.; Lee, H.; Ryu, J.",
+"ano": "2024",
+"titulo": "Hydrogen combustion in two-stage high-pressure gas turbine: thermal and flow simulations for performance comparison with fossil fuels",
+"publicacao": "International Journal of Engine Research, 25(3), 513-526",
+"ligacao": "doi.org/10.1177/14680874231196987",
+"aplicacao": "Geral (física ou método)"
+},
+{
+"n": 81,
+"autores": "de Paula, V.; Rosa, M.; Rozenfeld, H.",
+"ano": "2020",
+"titulo": "Review of Practices to Integrate Aircraft Mass Properties Management and Development Processes",
+"publicacao": "Journal of Aerospace Technology and Management, 12, e3720",
+"ligacao": "doi.org/10.5028/jatm.v12.1177",
+"aplicacao": "Geral (física ou método)"
+},
+{
+"n": 82,
+"autores": "Pham, D. D. V.; Bowles, J. V.; Recine, C.; Go, S.",
+"ano": "2023",
+"titulo": "Advanced Turboprop Transport Aircraft Modeling for the Electrified Powertrain Flight Demonstration Project",
+"publicacao": "AIAA/IEEE Electric Aircraft Technologies Symposium; NASA NTRS 20230006542",
+"ligacao": "ntrs.nasa.gov/citations/20230006542",
+"aplicacao": "Classe de 19 lugares"
+},
+{
+"n": 83,
+"autores": "EASA",
+"ano": "2025",
+"titulo": "Type-Certificate Data Sheet IM.E.010, CT7-series engines, ed. 10",
+"publicacao": "European Union Aviation Safety Agency",
+"ligacao": "www.easa.europa.eu/en/downloads/7783/en",
+"aplicacao": "Potência semelhante"
+},
+{
+"n": 84,
+"autores": "GE Aerospace",
+"ano": "s.d.",
+"titulo": "Catalyst engine certification testing about to begin",
+"publicacao": "Comunicado",
+"ligacao": "www.geaerospace.com/news/press-releases/regional-business-engines/catalysttm-engine-certification-testing-about-begin",
+"aplicacao": "Potência semelhante"
+},
+{
+"n": 85,
+"autores": "MTU Aero Engines",
+"ano": "s.d.",
+"titulo": "TP400-D6",
+"publicacao": "Página do fabricante",
+"ligacao": "www.mtu.de/engines/military-aircraft-engines/transport-aircraft/tp400-d6",
+"aplicacao": "Avião ou motor maior"
+},
+{
+"n": 86,
+"autores": "Gopalasingam, D.; Rakhshani, B.; Rodriguez, C.",
+"ano": "2025",
+"titulo": "Hydrogen Propulsion Technologies for Aviation: A Review of Fuel Cell and Direct Combustion Systems Towards Decarbonising Medium-Haul Aircraft",
+"publicacao": "Hydrogen, 6(4), 92",
+"ligacao": "www.mdpi.com/2673-4141/6/4/92",
+"aplicacao": "Geral (física ou método)"
+},
+{
+"n": 87,
+"autores": "ISCC System",
+"ano": "2023",
+"titulo": "ISCC CORSIA 205: Life Cycle Emissions, v. 2.0",
+"publicacao": "ISCC",
+"ligacao": "www.iscc-system.org/wp-content/uploads/2023/12/ISCC_CORSIA_205_Life_Cycle_Emissions_2.0.pdf",
+"aplicacao": "Geral (física ou método)"
+},
+{
+"n": 88,
+"autores": "Carvalho, F.; Osipova, L.; Zhou, Y.",
+"ano": "2023",
+"titulo": "Life-cycle greenhouse gas emissions of hydrogen as a marine fuel and cost of producing green hydrogen in Brazil",
+"publicacao": "ICCT, WP 2023-11",
+"ligacao": "theicct.org/wp-content/uploads/2023/03/maritime-brazil-hydrogen-costs-mar23.pdf",
+"aplicacao": "Geral (física ou método)"
+},
+{
+"n": 89,
+"autores": "Molinaro, F.; Fioriti, M.",
+"ano": "2026",
+"titulo": "Life Cycle Assessment of Innovative Propulsion Technologies for Regional Aviation Within the HERA Project",
+"publicacao": "Aerospace, 13(4), 383",
+"ligacao": "doi.org/10.3390/aerospace13040383",
+"aplicacao": "Avião ou motor maior"
+},
+{
+"n": 90,
+"autores": "Chen, K.; Seo, D.; Canteenwalla, P.",
+"ano": "2021",
+"titulo": "The Effect of High-Temperature Water Vapour on Degradation and Failure of Hot Section Components of Gas Turbine Engines",
+"publicacao": "Coatings, 11(9), 1061",
+"ligacao": "doi.org/10.3390/coatings11091061",
+"aplicacao": "Geral (física ou método)"
+},
+{
+"n": 91,
+"autores": "Burk, R. C.; Nehring, R. M.",
+"ano": "2023",
+"titulo": "An Empirical Comparison of Rank-Based Surrogate Weights in Additive Multiattribute Decision Analysis",
+"publicacao": "Decision Analysis, 20(1), 55-72",
+"ligacao": "doi.org/10.1287/deca.2022.0456",
+"aplicacao": "Geral (física ou método)"
+},
+{
+"n": 92,
+"autores": "Stillwell, W. G.; Seaver, D. A.; Edwards, W.",
+"ano": "1981",
+"titulo": "A comparison of weight approximation techniques in multiattribute utility decision making",
+"publicacao": "Organizational Behavior and Human Performance, 28(1), 62-77",
+"ligacao": "doi.org/10.1016/0030-5073(81)90015-5",
+"aplicacao": "Geral (física ou método)"
+},
+{
+"n": 93,
+"autores": "Barron, F. H.; Barrett, B. E.",
+"ano": "1996",
+"titulo": "Decision Quality Using Ranked Attribute Weights",
+"publicacao": "Management Science, 42(11), 1515-1523",
+"ligacao": "doi.org/10.1287/mnsc.42.11.1515",
+"aplicacao": "Geral (física ou método)"
+},
+{
+"n": 94,
+"autores": "Lahdelma, R.; Hokkanen, J.; Salminen, P.",
+"ano": "1998",
+"titulo": "SMAA - Stochastic multiobjective acceptability analysis",
+"publicacao": "European Journal of Operational Research, 106(1), 137-143",
+"ligacao": "doi.org/10.1016/S0377-2217(97)00163-X",
+"aplicacao": "Geral (física ou método)"
+},
+{
+"n": 95,
+"autores": "Paruolo, P.; Saisana, M.; Saltelli, A.",
+"ano": "2013",
+"titulo": "Ratings and Rankings: Voodoo or Science?",
+"publicacao": "Journal of the Royal Statistical Society, Series A, 176(3), 609-634",
+"ligacao": "doi.org/10.1111/j.1467-985X.2012.01059.x",
+"aplicacao": "Geral (física ou método)"
+},
+{
+"n": 96,
+"autores": "Edwards, W.; Barron, F. H.",
+"ano": "1994",
+"titulo": "SMARTS and SMARTER: Improved Simple Methods for Multiattribute Utility Measurement",
+"publicacao": "Organizational Behavior and Human Decision Processes, 60(3), 306-325",
+"ligacao": "doi.org/10.1006/obhd.1994.1087",
+"aplicacao": "Geral (física ou método)"
+},
+{
+"n": 97,
+"autores": "Hwang, C.-L.; Yoon, K.",
+"ano": "1981",
+"titulo": "Multiple Attribute Decision Making: Methods and Applications",
+"publicacao": "Springer",
+"ligacao": "doi.org/10.1007/978-3-642-48318-9",
+"aplicacao": "Geral (física ou método)"
+},
+{
+"n": 98,
+"autores": "Wang, Y.-M.; Luo, Y.",
+"ano": "2009",
+"titulo": "On rank reversal in decision analysis",
+"publicacao": "Mathematical and Computer Modelling, 49(5-6), 1221-1229",
+"ligacao": "doi.org/10.1016/j.mcm.2008.06.019",
+"aplicacao": "Geral (física ou método)"
+}
+]
