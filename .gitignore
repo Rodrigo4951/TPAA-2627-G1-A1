@@ -11,13 +11,7 @@
 *.toc
 *.synctex.gz
 
-# Temporários do Office e do MATLAB
+# Ficheiros temporários do Office e do MATLAB
 ~$*
 *.asv
 *.autosave
-
-# Livros e material dos docentes: têm direitos de autor e o repositório é público
-Livros/
-Slides/
-TPAA_Anexo_A1.pdf
-TPAA_Projeto_Integrador.pdf

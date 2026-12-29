@@ -1,4 +1,4 @@
-% Classe comum aos documentos do Projeto Integrador A1 (relatório, caderno, declaração de IA e revisão por pares)
+% Classe comum aos documentos do Projeto Integrador A1 (relatório, caderno e declaração de IA)
 % Compilar com: latexmk -pdf nome.tex  (pdfLaTeX e Biber)
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesClass{../comum/tpaa}[2026/12/29 Documentos TPAA, Universidade de Aveiro]
@@ -50,7 +50,7 @@
 \fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[C]{\small\thepage}}
 
 % Referências: o número é o da folha Referências do Excel (campo shorthand)
-\RequirePackage[backend=biber,style=numeric,sorting=nyt,giveninits=true,maxbibnames=6,minbibnames=3,urldate=iso,date=year]{biblatex}
+\RequirePackage[backend=biber,style=numeric,sorting=nyt,giveninits=true,maxbibnames=6,minbibnames=3,date=year]{biblatex}
 \addbibresource{../comum/referencias.bib}
 \renewcommand*{\bibfont}{\small}
 \setlength{\bibitemsep}{2pt}

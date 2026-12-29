@@ -31,7 +31,7 @@ O comando lê os dados, corre os cálculos da PC1 à PC7, apresenta os resultado
 
 Os limites de massa são definidos com a margem de projeto, 3 % do MTOM (Anexo A1, secção 8): 8800 − 264 = 8536 kg à descolagem. A folga é a distância a esse limite.
 
-Os mesmos cálculos estão, passo a passo, em `A1 Project Mission.xlsx`.
+Os mesmos cálculos estão, passo a passo, em `A1_Projeto.xlsx`.
 
 ### Relação entre o Excel e o MATLAB
 
@@ -48,10 +48,9 @@ Quando se altera um dado do projeto: alterar no Excel, alterar em `modelo/a1_dad
 
 | Ficheiro ou pasta | Conteúdo |
 |---|---|
-| `A1 Project Mission.xlsx` | Projeto completo: folhas 1 a 7 (PC1 a PC7), folhas de apoio, riscos (7.1), limitações (7.2), gráficos, rastreabilidade das equações e referências |
-| `A1_Project_Flux.canvas` e `.png` | Fluxograma dos cálculos e das decisões (o `.canvas` abre no Obsidian) |
-| `Documentos/` | Relatório, caderno de decisão, declaração de IA e revisão por pares, em LaTeX e PDF |
-| `Milestones/` | Plano de trabalho e apresentações entregues |
+| `A1_Projeto.xlsx` | Projeto completo: folhas 1 a 7 (PC1 a PC7), folhas de apoio, riscos (7.1), limitações (7.2), gráficos, rastreabilidade das equações e referências |
+| `A1_Fluxograma.canvas` e `.png` | Fluxograma dos cálculos e das decisões (o `.canvas` abre no Obsidian) |
+| `Documentos/` | Relatório, caderno de decisão e declaração de IA, em LaTeX e PDF |
 | `MATLAB/` | Os mesmos cálculos em código, com interface |
 | `MATLAB/modelo/` | Cálculo físico: uma função por passo |
 | `MATLAB/apoio/` | Apresentação: gráficos, quadros, textos e gamas dos parâmetros. Sem cálculo físico |
@@ -97,10 +96,6 @@ R.C.cr.c               % consumo em cruzeiro, g/kWh
 | PC5 | Fecho de massa, volume e energia das finalistas | `pc5_integracao` |
 | PC6 | Cenários, sensibilidade, valores críticos e fatorial | `pc6_intervalos`, `pc6_incerteza`, `pc6_datas`, `sensibilidade_normalizada` |
 | PC7 | Admissibilidade, matriz, pesos, cenário adverso, riscos e limitações | `pc7_decisao`, `pc7_folgas`, `pc7_metodos`, `pc7_pesos`, `pc7_multi`, `pc7_riscos` |
-
-O ciclo (`modelo/ciclo_turbohelice.m`) segue El-Sayed, secção 6.4.3.1. Os gases são tratados como ar, com um cp por zona (compressor, combustor e turbina) retirado da Tabela A-17 (`modelo/entalpia_ar.m`) às temperaturas do ciclo. O ar que arrefece a pá não recebe combustível (eq. 5.56).
-
-A decisão tem três passos: admissibilidade no caso central, matriz de decisão entre as admissíveis e confirmação no cenário adverso.
 
 ## 6. Verificação e validação
 

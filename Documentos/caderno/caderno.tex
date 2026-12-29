@@ -1,12 +1,12 @@
 % Caderno de decisão. Compilar nesta pasta com: latexmk -pdf caderno.tex
-% Os campos a amarelo (\preencher{...}) são para o grupo completar.
+
 \documentclass{../comum/tpaa}
 \documento{Caderno de decisão}
 \subtitulo{Propulsão de uma aeronave commuter de 19 passageiros}
 \dataentrega{\preencher{data de entrega}}
 
 % Ficha de decisão: os seis campos do guião, secção 14, e o registo
-\newenvironment{ficha}[2]{\subsection*{#1\quad #2}\addcontentsline{toc}{subsection}{#1\quad #2}%
+\newenvironment{ficha}[2]{\subsection*{#1\quad #2}\addcontentsline{toc}{subsection}{#1\texorpdfstring{\quad}{ } #2}%
   \begin{small}\setlength{\LTpre}{2pt}\setlength{\LTpost}{6pt}\begin{longtable}{@{}>{\leavevmode\bfseries\color{tpaaazul}}L{2.35cm}>{\setlength{\parskip}{3pt}}L{\dimexpr\linewidth-2.35cm-2\tabcolsep}@{}}\toprule\endfirsthead\toprule\endhead\bottomrule\endfoot}%
   {\end{longtable}\end{small}}
 \newcommand{\campo}[2]{#1&#2\\\addlinespace[3pt]}
@@ -21,7 +21,7 @@ Este caderno conta como se chegou à solução do projeto A1: o que se decidiu e
 
 Foram registadas as escolhas em que havia mais do que um caminho defensável e em que a opção altera um resultado ou a recomendação. O mesmo critério vale para os dados: quando as fontes publicam valores diferentes, indica-se o adotado, os outros e o efeito de os usar. Um valor mais adequado à aeronave do projeto substitui o anterior; quando não é adotado, a razão fica escrita na ficha.
 
-Cada ficha segue os seis campos do guião, secção 14, e indica onde está a prova: a folha e a secção do Excel e a figura, com os mesmos números na interface. A referência [n] é a da folha Referências; as usadas neste caderno estão no fim. Os valores são os da folha A1 Project Mission.xlsx, em 29/12/2026.
+Cada ficha segue os seis campos do guião, secção 14, e indica onde está a prova: a folha e a secção do Excel e a figura, com os mesmos números na interface. A referência [n] é a da folha Referências; as usadas neste caderno estão no fim. Os valores são os da folha \texttt{A1\_Projeto.xlsx}, em 29/12/2026.
 
 \textbf{Os limites de massa são definidos com uma margem de projeto} de 3~\% do MTOM (264~kg), como recomendam o Anexo A1, secção 8, e Raymer~\cite{p16}, p. 564. O limite é de 8536~kg para a aeronave completa à descolagem, ou de 2436~kg para propulsão e energia. A folga é a distância a esse limite. Só quando se indica \textbf{sem margem} a comparação é feita com o MTOM.
 
