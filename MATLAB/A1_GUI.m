@@ -106,7 +106,7 @@ te = quadro_html(gr);
 
 % Criados só na primeira vez que são precisos, para a janela abrir depressa
 tD = [];  pK = [];  axk = [];                           % quadros da decisão e da calibração
-pC = [];  tc = [];  axc = [];  cm = [];  fc = [];      % cenários
+pC = [];  tc = [];  axc = [];  cm = [];  fc = [];  lc = [];  lh = [];      % cenários
 pX = [];  gx = [];  x1 = [];  x2 = [];  x3 = [];  x4 = [];  x5 = [];  x6 = [];  x7 = [];  x8 = [];  x9 = [];  fx = [];  tx = [];  DX = {};  DA = {};  lx = [];  qx = [];  axx = [];  d2 = [];  nx = [];  sx = [];  ta = [];  bL = [];  hx = [];   % explorar
 gi = [];  hi = [];                                      % explicações
 
@@ -288,7 +288,7 @@ if nargout > 0, varargout{1} = fig; end
             q_ = uigridlayout(pC, [1 3], 'ColumnWidth', {'1x', 22, 72}, 'Padding', 0, 'ColumnSpacing', 5, 'BackgroundColor', 'w');  q_.Layout.Column = [1 2];
             tc = uilabel(q_, 'Text', '', 'FontWeight', 'bold', 'FontSize', 14);  botaoInfo(q_, @() atual());
             uibutton(q_, 'Text', 'Guardar', 'FontSize', 11, 'Tooltip', 'Guardar o gráfico do cenário (PNG ou PDF)', 'ButtonPushedFcn', @(~,~) guardarCenario());
-            q_ = uigridlayout(pC, [1 1], 'Padding', 0, 'BackgroundColor', 'w');  axc = uiaxes(q_);
+            lc = uigridlayout(pC, [2 1], 'RowHeight', {24, '1x'}, 'Padding', 0, 'RowSpacing', 2, 'BackgroundColor', 'w');  lh = uihtml(lc);  axc = uiaxes(lc);
             cm = quadro_html(pC);
             fc = uilabel(pC, 'Text', '', 'WordWrap', 'on', 'FontSize', 14, 'FontWeight', 'bold', 'VerticalAlignment', 'top');  fc.Layout.Column = [1 2];
         end
@@ -297,7 +297,8 @@ if nargout > 0, varargout{1} = fig; end
         mostrarHTML(cm, {quadro_bloco(["Dado" "Base" "Cenário"], q_.muda, 'larg', ["" "27%" "27%"], 'nc', 3, 'tit', "O que muda", 'cls', "p"), ...
                          quadro_bloco(["Resultado" "Base" "Cenário" "Limite"], q_.res, 'est', e_, 'larg', ["" "64px" "68px" "64px"], 'nc', 3, 'tit', "Resultado", 'cls', "p")}, ...
                     "", "O cenário não altera os parâmetros nem as verificações do topo, que se referem sempre ao caso em ensaio.");
-        a1_grafico_cenario(axc, C, k_);  axc.Toolbar.Visible = 'off';
+        t = a1_grafico_cenario(axc, C, k_);  axc.Toolbar.Visible = 'off';
+        lc.RowHeight{1} = (24 + 20*(fig.Position(3) < 1300))*(t ~= "");  if t ~= "", lh.HTMLSource = t; end      % legenda: duas linhas numa janela pequena
     end
     function mostrarCalibracao()                        % motores reais, erro antes e depois, e fator em função da potência
         if isempty(pK), pK = uigridlayout(pE, [1 1], 'Padding', 0, 'BackgroundColor', 'w');  pK.Layout.Row = 6;  pK.Layout.Column = [1 2];  axk = uiaxes(pK); end

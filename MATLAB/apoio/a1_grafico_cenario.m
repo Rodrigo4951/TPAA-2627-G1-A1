@@ -1,6 +1,8 @@
-function a1_grafico_cenario(ax, C, k)
+function leg = a1_grafico_cenario(ax, C, k)
 %A1_GRAFICO_CENARIO  Desenha o cenário k de C (a1_cenarios) nos eixos ax.
+%   leg = a1_grafico_cenario(...) devolve a legenda em HTML, para a interface; sem saída, a legenda fica desenhada na figura.
 %   lista: todos os cenários da etapa numa escala, com o escolhido em destaque. pares: caso base e cenário por arquitetura.
+if nargout > 0, leg = ""; end
 g = C(k).graf;  cor = a1_cores();  f = @(x) replace(compose("%." + g.casas + "f", x), [".", "-"], [",", "−"]);
 cla(ax, 'reset');  hold(ax, 'on');  box(ax, 'on');  ax.FontName = 'Arial';  ax.FontSize = 11;  ax.XColor = cor.tinta;  ax.YColor = cor.tinta;  ax.Color = 'w';
 ax.GridColor = [.45 .45 .45];  ax.GridAlpha = .35;  ax.GridLineStyle = ':';
@@ -34,16 +36,37 @@ else
         end
     end
     yline(ax, 0, 'Color', cor.tinta);  if g.eixo ~= "Pontuação", yline(ax, 0, '--', 'Color', cor.lim, 'LineWidth', 2); end
-    h = [patch(ax, NaN, NaN, [.82 .82 .82], 'EdgeColor', cor.bordo) patch(ax, NaN, NaN, [.3 .3 .3], 'EdgeColor', cor.bordo)];
-    legend(ax, h, "Tom " + ["claro: " "escuro: "] + g.series, 'Location', 'northoutside', 'Orientation', 'vertical', 'Box', 'off', 'FontSize', 10);
     xticks(ax, 1:m);  xticklabels(ax, g.nomes);  xlim(ax, [.4 m+.6]);  ylim(ax, yl);  ylabel(ax, g.eixo);
+    t = "Tom " + ["claro: " "escuro: "] + g.series;  cc = .65 + .35*c(1:m,:);
+    if nargout > 0, leg = legendaHTML(cc, c(1:m,:), t); else, legendaTons(ax, cc, c(1:m,:), t, cor); end
 end
 hold(ax, 'off');  virgula(ax);
+end
+
+function legendaTons(ax, claro, escuro, t, cor)
+% Figura guardada: legenda numa linha por cima do gráfico, com cada retângulo dividido nas cores das barras
+title(ax, {' ',' '}, 'FontSize', 10);  m = size(claro, 1);  w = .024;  e = .012;                              % larguras em fração do gráfico
+for q = 1:2, h(q) = text(ax, 0, 1.055, t(q), 'Units', 'normalized', 'FontSize', 11, 'VerticalAlignment', 'middle', 'Color', cor.tinta); end
+drawnow;  l = [h(1).Extent(3) h(2).Extent(3)];  s = .05;  x = max(0, (1 - sum(l) - 2*(m*w + e) - s)/2);  tons = {claro, escuro};
+X = @(v) ax.XLim(1) + v*diff(ax.XLim);  Y = ax.YLim(1) + [1.035 1.075]*diff(ax.YLim);
+for q = 1:2
+    for i = 1:m, patch(ax, X(x + w*(i - [1 0 0 1])), Y([1 1 2 2]), tons{q}(i,:), 'EdgeColor', 'none', 'Clipping', 'off'); end
+    patch(ax, X(x + m*w*[0 1 1 0]), Y([1 1 2 2]), 'w', 'FaceColor', 'none', 'EdgeColor', cor.bordo, 'Clipping', 'off');
+    h(q).Position(1) = x + m*w + e;  x = x + m*w + e + l(q) + s;
+end
+end
+
+function t = legendaHTML(claro, escuro, t)
+% Interface: a mesma legenda num componente próprio, que se ajusta ao tamanho da janela
+cx = @(c) join("<i style='background:rgb(" + join(string(round(255*c)), ",", 2) + ")'></i>", "");
+t = "<html><head><style>html,body{margin:0;background:#fff;overflow:hidden}body{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 20px;font:12px Arial,sans-serif;color:#1a1a1a;padding-top:4px}" + ...
+    "div{display:flex;align-items:center;white-space:nowrap}span{display:flex;border:1px solid #404040;margin-right:6px}i{display:block;width:15px;height:13px}</style></head><body>" + ...
+    "<div><span>" + cx(claro) + "</span>" + t(1) + "</div><div><span>" + cx(escuro) + "</span>" + t(2) + "</div></body></html>";
 end
 
 function virgula(ax)
 for q = 'XY'
     t = string(ax.([q 'TickLabel']));
-    if any(contains(t, '.')) && ~any(contains(t, lettersPattern)), ax.([q 'Tick']) = ax.([q 'Tick']);  ax.([q 'TickLabel']) = strrep(t, '.', ','); end
+    if any(contains(t, ["." "-"])) && ~any(contains(t, lettersPattern)), ax.([q 'Tick']) = ax.([q 'Tick']);  ax.([q 'TickLabel']) = strrep(strrep(t, '.', ','), '-', '−'); end
 end
 end

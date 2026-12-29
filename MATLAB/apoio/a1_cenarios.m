@@ -73,7 +73,7 @@ switch etapa
                 ["Motor: kg/kW face ao PT6A-67D" n(G.kgkW([1 k]),2); "Motor: consumo face ao PT6A-67D" n(G.consumo([1 k]),2); "Índice do tanque, central / adverso" n(G.ig(1,[1 k]),2)+" / "+n(G.ig(2,[1 k]),2); "Bateria (Wh/kg), central / adverso" n(G.bat(1,[1 k]),0)+" / "+n(G.bat(2,[1 k]),0); "Motor elétrico (kW/kg)" n(G.p_mot([1 k]),1)]});  c.muda = c.muda(c.muda(:,2) ~= c.muda(:,3),:);
             ce = [G.saf(1,:); G.lh2(1,:); G.hib(1,:)];  ad = [G.saf(2,:); G.lh2(2,:); G.hib(2,:)];
             c = datas(c, a3, ce(:,1), ce(:,k), ad(:,1), ad(:,k), G.vol([1 k]));
-            c.excel = "Folha 6, secção 17";  c.graf = pares(a3, ad(:,1), ad(:,k), "projeto, no adverso", lower(nm(i)) + ", no adverso");  C = [C c]; %#ok<AGROW>
+            c.excel = "Folha 6, secção 17";  c.graf = pares(a3, ad(:,1), ad(:,k), "projeto, adverso", lower(nm(i)) + ", adverso");  C = [C c]; %#ok<AGROW>
         end
         nm = ["Motor CT7-5A2" "Perdas de instalação"];  ti = ["Motor de referência CT7-5A2" "PT6A-67D com perdas de instalação"];
         pq = ["Substitui a massa e o consumo específicos do PT6A-67D pelos do CT7-5A2, com pás arrefecidas. Verifica se a decisão depende do motor de referência." "Mesmo motor, com o consumo publicado para a mesma aeronave, incluindo as perdas de instalação (Pham et al. [82])."];
@@ -81,7 +81,7 @@ switch etapa
             k = i + 1;  Q = U.real;  c = base({nm(i) ti(i) pq(i) ["Motor: kg/kW face ao PT6A-67D" n(Q.fatores([1 k],1)',2); "Motor: consumo face ao PT6A-67D" n(Q.fatores([1 k],2)',2)]});  c.muda = c.muda(c.muda(:,2) ~= c.muda(:,3),:);
             ce = [Q.saf(:,1) Q.lh2(:,1)]';  ad = [Q.saf(:,2) Q.lh2(:,2)]';
             c = datas(c, a3(1:2), ce(:,1), ce(:,k), ad(:,1), ad(:,k), Q.vol_lh2([1 k])');
-            c.excel = "Folha 6, secção 11";  c.graf = pares(a3(1:2), ad(:,1), ad(:,k), "PT6A-67D, adverso", nm(i) + ", adverso");  C = [C c]; %#ok<AGROW>
+            c.excel = "Folha 6, secção 11";  c.graf = pares(a3(1:2), ad(:,1), ad(:,k), "PT6A-67D, adverso", lower(extractBefore(nm(i),2)) + extractAfter(nm(i),1) + ", adverso");  C = [C c]; %#ok<AGROW>
         end
     case 7                                                      % PC7, secção 4: cenários de pesos
         W = R.W;  cr = ["Massa" "Energia" "TRL" "CO₂"];
