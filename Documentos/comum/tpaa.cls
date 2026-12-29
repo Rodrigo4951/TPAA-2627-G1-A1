@@ -53,6 +53,7 @@
 \RequirePackage[backend=biber,style=numeric,sorting=nyt,giveninits=true,maxbibnames=6,minbibnames=3,date=year]{biblatex}
 \addbibresource{../comum/referencias.bib}
 \renewcommand*{\bibfont}{\small}
+\defbibnote{consulta}{{\small Fontes consultadas pelo grupo entre outubro e dezembro de 2026. Ligações verificadas em 28 e 29/12/2026.\par}}
 \setlength{\bibitemsep}{2pt}
 \DeclareFieldFormat{titlecase}{#1}
 \renewbibmacro{in:}{}
@@ -105,8 +106,8 @@ Aveiro, \tpaadata
 \newcommand{\escrever}[1]{\iforientacoes\par{\small\preencher{\parbox{\dimexpr\linewidth-3pt}{\textbf{Texto do grupo.} #1}}\par}\fi}
 
 % Símbolos usados em todo o trabalho
-\newcommand{\LHd}{LH\textsubscript{2}}
-\newcommand{\Hd}{H\textsubscript{2}}
-\newcommand{\COd}{CO\textsubscript{2}}
+\newcommand{\LHd}{\texorpdfstring{LH\textsubscript{2}}{LH2}}
+\newcommand{\Hd}{\texorpdfstring{H\textsubscript{2}}{H2}}
+\newcommand{\COd}{\texorpdfstring{CO\textsubscript{2}}{CO2}}
 \newcommand{\mc}{m\textsuperscript{3}}
 \endinput

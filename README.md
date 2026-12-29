@@ -141,5 +141,3 @@ No ponto de projeto, a interface dá os valores do Excel. Fora dele, a alteraç�
 - **Textos:** os números do MATLAB são sempre calculados. Os textos das folhas em `dados/` são cópias de 29/12/2026 e não acompanham alterações posteriores do Excel.
 
 O registo completo, com efeito, limiar e forma de superar cada limitação, está na folha 7.2.
-
-A utilização de ferramentas de IA está descrita em `Documentos/declaracao_ia`.
