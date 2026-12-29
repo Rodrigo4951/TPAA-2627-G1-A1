@@ -37,7 +37,7 @@
 ],
 [
 "T||Número de Mach",
-"C|General|PC1!B6",
+"C|0.00|PC1!B6",
 "T||-",
 "T||Missão",
 "V||",
@@ -87,7 +87,7 @@
 ],
 [
 "T||C_D0",
-"C|General|PC1!B11",
+"C|0.000|PC1!B11",
 "T||-",
 "T||Missão",
 "V||",
@@ -97,7 +97,7 @@
 ],
 [
 "T||k",
-"C|General|PC1!B12",
+"C|0.000|PC1!B12",
 "T||-",
 "T||Missão",
 "V||",
@@ -187,7 +187,7 @@
 ],
 [
 "T||Eficiência propulsiva (η_p)",
-"C|General|PC1!B21",
+"C|0.00|PC1!B21",
 "T||-",
 "T||Screening",
 "V||",
@@ -197,7 +197,7 @@
 ],
 [
 "T||Fração do MTOM em cruzeiro",
-"C|General|PC1!B22",
+"C|0.00|PC1!B22",
 "T||-",
 "T||Hipótese",
 "T||m_cr = fração · MTOM",
@@ -227,7 +227,7 @@
 ],
 [
 "T||Táxi: fator de potência",
-"C|General|PC1!B25",
+"C|0.00|PC1!B25",
 "T||-",
 "T||Screening",
 "V||",
@@ -297,7 +297,7 @@
 ],
 [
 "T||Reserva: fator de potência",
-"C|General|PC1!B32",
+"C|0.00|PC1!B32",
 "T||-",
 "T||Screening",
 "V||",
@@ -357,7 +357,7 @@
 ],
 [
 "T||Velocidade verdadeira",
-"C|0.00|PC1!B38",
+"C|0.0|PC1!B38",
 "T||m/s",
 "T||Cálculo",
 "T||V = M · a",
@@ -497,7 +497,7 @@
 ],
 [
 "T||Táxi: energia no veio",
-"C|#,##0.0|PC1!B52",
+"C|#,##0|PC1!B52",
 "T||MJ",
 "T||Cálculo",
 "T||E = P · t",
@@ -507,7 +507,7 @@
 ],
 [
 "T||Descolagem: energia no veio",
-"C|#,##0.0|PC1!B53",
+"C|#,##0|PC1!B53",
 "T||MJ",
 "T||Cálculo",
 "T||E = P · t",
@@ -517,7 +517,7 @@
 ],
 [
 "T||Subida: energia no veio",
-"C|#,##0.0|PC1!B54",
+"C|#,##0|PC1!B54",
 "T||MJ",
 "T||Cálculo",
 "T||E = P · t",
@@ -527,7 +527,7 @@
 ],
 [
 "T||Cruzeiro: energia no veio",
-"C|#,##0.0|PC1!B55",
+"C|#,##0|PC1!B55",
 "T||MJ",
 "T||Cálculo",
 "T||E = P · t",
@@ -537,7 +537,7 @@
 ],
 [
 "T||Descida: energia no veio",
-"C|#,##0.0|PC1!B56",
+"C|#,##0|PC1!B56",
 "T||MJ",
 "T||Cálculo",
 "T||E = P · t",
@@ -547,7 +547,7 @@
 ],
 [
 "T||Reserva: energia no veio",
-"C|#,##0.0|PC1!B57",
+"C|#,##0|PC1!B57",
 "T||MJ",
 "T||Cálculo",
 "T||E = P · t",
@@ -567,7 +567,7 @@
 ],
 [
 "T||Energia total no veio (com reserva)",
-"C|#,##0.0|PC1!B59",
+"C|#,##0|PC1!B59",
 "T||MJ",
 "T||Cálculo",
 "T||E_veio = Σ P_i · t_i",
@@ -830,7 +830,7 @@
 ],
 [
 "T||E_eixo,tot (com reserva)",
-"C|#,##0.0|PC1!W20",
+"C|#,##0|PC1!W20",
 "E||PC1!X20§v(\"PC1!C59\")",
 "T||PC2, PC5"
 ],
@@ -866,19 +866,19 @@
 ],
 [
 "T||Mach (M)",
-"C|General|PC1!W26",
+"C|0.00|PC1!W26",
 "E||PC1!X26§v(\"PC1!C6\")",
 "T||PC3, PC4"
 ],
 [
 "T||V",
-"C|0.00|PC1!W27",
+"C|0.0|PC1!W27",
 "E||PC1!X27§v(\"PC1!C38\")",
 "T||PC4"
 ],
 [
 "T||η_p",
-"C|General|PC1!W28",
+"C|0.00|PC1!W28",
 "E||PC1!X28§v(\"PC1!C21\")",
 "T||PC4"
 ],
@@ -1085,7 +1085,7 @@
 "T||Cruzeiro a 4500 m",
 "C|0|PC1!B85",
 "C|General|PC1!C85",
-"C|0%|PC1!D85",
+"C|0.0%|PC1!D85",
 "T||P_cr / fração disponível",
 "T||Nível do mar equivalente"
 ],
@@ -1093,7 +1093,7 @@
 "T||Topo da subida (4500 m)",
 "C|0|PC1!B86",
 "C|General|PC1!C86",
-"C|0%|PC1!D86",
+"C|0.0%|PC1!D86",
 "T||P no topo / fração disponível",
 "T||Mantém a razão de subida até ao fim"
 ],
@@ -1101,7 +1101,7 @@
 "T||Topo da subida com a eficiência real da hélice (0,73)",
 "C|0|PC1!B87",
 "C|General|PC1!C87",
-"C|0%|PC1!D87",
+"C|0.0%|PC1!D87",
 "T||P no topo × 0,84 / 0,73",
 "E||PC1!F87§junta(\"Subida: Spinelli et al. [1], tabela 2. O combustível subiria cerca de \",fixo((v(\"PC1!B21\")./0.73-1).*v(\"PC2!E31\"),0),\" kg: simplificação mantida\")"
 ],
@@ -1109,7 +1109,7 @@
 "T||Um motor inoperativo, dia quente (35 °C), nível do mar, no MTOM",
 "C|0|PC1!B88",
 "C|General|PC1!C88",
-"C|0%|PC1!D88",
+"C|0.0%|PC1!D88",
 "T||2 × (D + 2,4 % do peso) · V2 / η",
 "T||Subir a 2,4 % com um motor: 25.121(b) [8]. Usa-se a CS-25 porque o MTOM excede os 8618 kg da CS-23 (que exige 2,0 %). O PT6A-67D mantém a potência até 48 °C (EASA IM.E.008 [9])"
 ],
@@ -1117,7 +1117,7 @@
 "T||Idem, com o peso previsto da SAF em vez do MTOM",
 "C|0|PC1!B89",
 "C|General|PC1!C89",
-"C|0%|PC1!D89",
+"C|0.0%|PC1!D89",
 "T||P anterior × (peso / MTOM)^1,5",
 "E||PC1!F89§junta(\"Peso à descolagem da SAF, já com a margem de 3 %: \",fixo(v(\"PC5!B30\"),0,true),\" kg (PC5). No cenário adverso, com \",fixo(v(\"PC6!D21\"),0,true),\" kg, a folga é de \",fixo(100.*(v(\"PC1!B58\")./1000./(v(\"PC1!B88\").*(v(\"PC6!D21\")./v(\"PC1!B9\")).^1.5)-1),0),\"%\")"
 ],
@@ -1477,7 +1477,7 @@
 ],
 [
 "T||Bateria: fração de energia utilizável",
-"C|General|PC2!B20",
+"C|0.00|PC2!B20",
 "T||-",
 "T||Screening",
 "T||Anexo A1, secção 6. Spinelli et al. [1] adotam 80 % para limitar a degradação da bateria",
@@ -1517,7 +1517,7 @@
 ],
 [
 "T||Híbrida: assistência elétrica (fração de P na descolagem)",
-"C|General|PC2!B25",
+"C|0.00|PC2!B25",
 "T||-",
 "T||Referência",
 "T||Finger et al. [23], p. 19",
@@ -1678,7 +1678,7 @@
 ],
 [
 "T||f_V (volume instalado / volume líquido)",
-"T||1",
+"T||1,00",
 "C|0.00|PC2!Q14",
 "V||",
 "V||",
@@ -2098,7 +2098,7 @@
 "T||Não",
 "T||Não",
 "V||",
-"E||PC2!G64§junta(\"Opção de projeto. SAF: maior maturidade (TRL 7 face a 4), \",fixo(v(\"PC2!B53\"),1),\" m³ face a \",fixo(v(\"PC2!C53\"),1),\" m³ e sem os cerca de \",fixo(v(\"PC5!C58\"),0),\" kg de tanque, alimentação e permutador. Confirmada na PC7\")"
+"E||PC2!G64§junta(\"Opção de projeto. SAF: maior maturidade (TRL 7 face a 4), \",fixo(v(\"PC2!B53\"),2),\" m³ face a \",fixo(v(\"PC2!C53\"),2),\" m³ e sem os cerca de \",fixo(v(\"PC5!C58\"),0),\" kg de tanque, alimentação e permutador. Confirmada na PC7\")"
 ]
 ]
 },
@@ -2115,7 +2115,7 @@
 ],
 [
 "T||LH₂ (segunda finalista): peso do CO₂ na decisão",
-"C|0%|PC2!B68",
+"C|0.0%|PC2!B68",
 "T||-",
 "T||Obtém a maior pontuação acima deste peso (PC7). Mesma missão, fecho de massa e volume na PC5, cenários na PC6; sem PC3 nem PC4 próprias (guião, secção 7)"
 ],
@@ -2223,7 +2223,7 @@
 [
 "T||Massa da aeronave (fator)",
 "C|General|PC2!B85",
-"C|General|PC2!C85",
+"C|0.00|PC2!C85",
 "C|#,##0|PC2!D85",
 "C|#,##0|PC2!E85",
 "C|#,##0|PC2!F85",
@@ -2299,8 +2299,8 @@
 ],
 [
 "T||Assistência elétrica",
-"C|General|PC2!B92",
-"C|General|PC2!C92",
+"C|0.00|PC2!B92",
+"C|0.00|PC2!C92",
 "C|#,##0|PC2!D92",
 "C|#,##0|PC2!E92",
 "C|#,##0|PC2!F92",
@@ -2692,8 +2692,8 @@
 "C|0|PC2!E144",
 "C|0.0|PC2!F144",
 "C|0|PC2!G144",
-"C|0.0|PC2!H144",
-"C|0.0|PC2!I144"
+"C|0.00|PC2!H144",
+"C|0.00|PC2!I144"
 ],
 [
 "C|0|PC2!A145",
@@ -2703,8 +2703,8 @@
 "C|0|PC2!E145",
 "C|0.0|PC2!F145",
 "C|0|PC2!G145",
-"C|0.0|PC2!H145",
-"C|0.0|PC2!I145"
+"C|0.00|PC2!H145",
+"C|0.00|PC2!I145"
 ],
 [
 "C|0|PC2!A146",
@@ -2714,8 +2714,8 @@
 "C|0|PC2!E146",
 "C|0.0|PC2!F146",
 "C|0|PC2!G146",
-"C|0.0|PC2!H146",
-"C|0.0|PC2!I146"
+"C|0.00|PC2!H146",
+"C|0.00|PC2!I146"
 ],
 [
 "C|0|PC2!A147",
@@ -2725,8 +2725,8 @@
 "C|0|PC2!E147",
 "C|0.0|PC2!F147",
 "C|0|PC2!G147",
-"C|0.0|PC2!H147",
-"C|0.0|PC2!I147"
+"C|0.00|PC2!H147",
+"C|0.00|PC2!I147"
 ],
 [
 "C|0|PC2!A148",
@@ -2736,8 +2736,8 @@
 "C|0|PC2!E148",
 "C|0.0|PC2!F148",
 "C|0|PC2!G148",
-"C|0.0|PC2!H148",
-"C|0.0|PC2!I148"
+"C|0.00|PC2!H148",
+"C|0.00|PC2!I148"
 ],
 [
 "C|0|PC2!A149",
@@ -2747,8 +2747,8 @@
 "C|0|PC2!E149",
 "C|0.0|PC2!F149",
 "C|0|PC2!G149",
-"C|0.0|PC2!H149",
-"C|0.0|PC2!I149"
+"C|0.00|PC2!H149",
+"C|0.00|PC2!I149"
 ],
 [
 "T||Leitura",
@@ -2787,8 +2787,8 @@
 "C|General|PC2!E155",
 "C|0.0|PC2!F155",
 "C|0.0|PC2!G155",
-"C|0.0|PC2!H155",
-"C|0.0|PC2!I155"
+"C|0.00|PC2!H155",
+"C|0.00|PC2!I155"
 ],
 [
 "T||Beechcraft 1900D",
@@ -2798,8 +2798,8 @@
 "C|General|PC2!E156",
 "C|0.0|PC2!F156",
 "C|0.0|PC2!G156",
-"C|0.0|PC2!H156",
-"C|0.0|PC2!I156"
+"C|0.00|PC2!H156",
+"C|0.00|PC2!I156"
 ],
 [
 "T||L 410 NG",
@@ -2809,8 +2809,8 @@
 "C|General|PC2!E157",
 "C|0.0|PC2!F157",
 "C|0.0|PC2!G157",
-"C|0.0|PC2!H157",
-"C|0.0|PC2!I157"
+"C|0.00|PC2!H157",
+"C|0.00|PC2!I157"
 ],
 [
 "T||Jetstream 31",
@@ -2820,8 +2820,8 @@
 "C|General|PC2!E158",
 "C|0.0|PC2!F158",
 "C|0.0|PC2!G158",
-"C|0.0|PC2!H158",
-"C|0.0|PC2!I158"
+"C|0.00|PC2!H158",
+"C|0.00|PC2!I158"
 ],
 [
 "T||Distância entre filas de bancos (m)",
@@ -2880,8 +2880,8 @@
 "C|0|PC2!D165",
 "C|0.00|PC2!E165",
 "C|0|PC2!F165",
-"C|0.0|PC2!G165",
-"C|0.0|PC2!H165"
+"C|0.00|PC2!G165",
+"C|0.00|PC2!H165"
 ],
 [
 "C|0|PC2!A166",
@@ -2890,8 +2890,8 @@
 "C|0|PC2!D166",
 "C|0.00|PC2!E166",
 "C|0|PC2!F166",
-"C|0.0|PC2!G166",
-"C|0.0|PC2!H166"
+"C|0.00|PC2!G166",
+"C|0.00|PC2!H166"
 ],
 [
 "C|0|PC2!A167",
@@ -2900,8 +2900,8 @@
 "C|0|PC2!D167",
 "C|0.00|PC2!E167",
 "C|0|PC2!F167",
-"C|0.0|PC2!G167",
-"C|0.0|PC2!H167"
+"C|0.00|PC2!G167",
+"C|0.00|PC2!H167"
 ],
 [
 "C|0|PC2!A168",
@@ -2910,8 +2910,8 @@
 "C|0|PC2!D168",
 "C|0.00|PC2!E168",
 "C|0|PC2!F168",
-"C|0.0|PC2!G168",
-"C|0.0|PC2!H168"
+"C|0.00|PC2!G168",
+"C|0.00|PC2!H168"
 ],
 [
 "C|0|PC2!A169",
@@ -2920,8 +2920,8 @@
 "C|0|PC2!D169",
 "C|0.00|PC2!E169",
 "C|0|PC2!F169",
-"C|0.0|PC2!G169",
-"C|0.0|PC2!H169"
+"C|0.00|PC2!G169",
+"C|0.00|PC2!H169"
 ],
 [
 "C|0|PC2!A170",
@@ -2930,8 +2930,8 @@
 "C|0|PC2!D170",
 "C|0.00|PC2!E170",
 "C|0|PC2!F170",
-"C|0.0|PC2!G170",
-"C|0.0|PC2!H170"
+"C|0.00|PC2!G170",
+"C|0.00|PC2!H170"
 ],
 [
 "T||Densidade da espuma (kg/m³)",
@@ -3292,8 +3292,8 @@
 ],
 [
 "T||φ_min (Anexo A1, secção 10)",
-"C|0.000|PC3!L7",
-"C|0.000|PC3!M7",
+"C|0.00|PC3!L7",
+"C|0.00|PC3!M7",
 "T||-",
 "T||-"
 ],
@@ -3810,16 +3810,16 @@
 ],
 [
 "T||Eficácia mínima (φ_min)",
-"C|0.000|PC3!B88",
-"C|0.000|PC3!C88",
-"C|0.000|PC3!D88",
+"C|0.00|PC3!B88",
+"C|0.00|PC3!C88",
+"C|0.00|PC3!D88",
 "T||(Tg − T_lim) / (Tg − Tc): aula S7, diapositivo 14, e Cunha [99], eq. 1. 0 = metal à temperatura do gás, 1 = metal à temperatura do ar"
 ],
 [
 "T||Eficácia obtida por B.ii",
-"C|0.000|PC3!B89",
-"C|0.000|PC3!C89",
-"C|0.000|PC3!D89",
+"C|0.00|PC3!B89",
+"C|0.00|PC3!C89",
+"C|0.00|PC3!D89",
 "T||Acima do mínimo nas três condições. Caso adverso: Tg = TIT + perfil × (TIT − Tc), com o perfil da secção 1. Folga reduzida, coerente com o metal a poucos kelvin do limite"
 ]
 ]
@@ -4521,64 +4521,64 @@
 ],
 [
 "C|0.0%|PC3!A194",
-"C|0.000|PC3!B194",
-"C|0.000|PC3!C194",
+"C|0.00|PC3!B194",
+"C|0.00|PC3!C194",
 "C|0|PC3!D194",
 "C|General|PC3!E194",
 "T||Reynolds nos furos próximo do mínimo da correlação (10 000)"
 ],
 [
 "C|0.0%|PC3!A195",
-"C|0.000|PC3!B195",
-"C|0.000|PC3!C195",
+"C|0.00|PC3!B195",
+"C|0.00|PC3!C195",
 "C|0|PC3!D195",
 "C|General|PC3!E195",
 "V||"
 ],
 [
 "C|0.0%|PC3!A196",
-"C|0.000|PC3!B196",
-"C|0.000|PC3!C196",
+"C|0.00|PC3!B196",
+"C|0.00|PC3!C196",
 "C|0|PC3!D196",
 "C|General|PC3!E196",
 "V||"
 ],
 [
 "C|0.0%|PC3!A197",
-"C|0.000|PC3!B197",
-"C|0.000|PC3!C197",
+"C|0.00|PC3!B197",
+"C|0.00|PC3!C197",
 "C|0|PC3!D197",
 "C|General|PC3!E197",
 "V||"
 ],
 [
 "C|0.0%|PC3!A198",
-"C|0.000|PC3!B198",
-"C|0.000|PC3!C198",
+"C|0.00|PC3!B198",
+"C|0.00|PC3!C198",
 "C|0|PC3!D198",
 "C|General|PC3!E198",
 "T||Projeto"
 ],
 [
 "C|0.0%|PC3!A199",
-"C|0.000|PC3!B199",
-"C|0.000|PC3!C199",
+"C|0.00|PC3!B199",
+"C|0.00|PC3!C199",
 "C|0|PC3!D199",
 "C|General|PC3!E199",
 "V||"
 ],
 [
 "C|0.0%|PC3!A200",
-"C|0.000|PC3!B200",
-"C|0.000|PC3!C200",
+"C|0.00|PC3!B200",
+"C|0.00|PC3!C200",
 "C|0|PC3!D200",
 "C|General|PC3!E200",
 "V||"
 ],
 [
 "T||Mínimo exigido",
-"C|0.000|PC3!B201",
-"C|0.000|PC3!C201",
+"C|0.00|PC3!B201",
+"C|0.00|PC3!C201",
 "C|0|PC3!D201",
 "T||-",
 "T||Secção 5. No caso adverso, o ar é suficiente quando a eficácia obtida iguala a exigida"
@@ -13015,7 +13015,7 @@
 "T||Temperatura ambiente",
 "V||",
 "C|0.0|PC4!Q7",
-"C|0.0|PC4!R7",
+"C|0.00|PC4!R7",
 "T||K",
 "T||Descolagem: parada, ISA ao nível do mar"
 ],
@@ -13050,8 +13050,8 @@
 "T||PC3",
 "T||Ar de arrefecimento, fração do gás (ζ)",
 "V||",
-"C|0.000|PC4!Q11",
-"C|0.000|PC4!R11",
+"C|0.0%|PC4!Q11",
+"C|0.0%|PC4!R11",
 "T||-",
 "T||Furos retos e TBC: decisão da PC3"
 ],
@@ -13069,7 +13069,7 @@
 "T||Temperatura total à entrada do compressor",
 "T||Tt2 = T0·(1 + (γ−1)/2·M²)",
 "C|0.0|PC4!Q13",
-"C|0.0|PC4!R13",
+"C|0.00|PC4!R13",
 "T||K",
 "T||Aula 9, diapositivo 4. El-Sayed [67], eq. 6.93"
 ],
@@ -13158,8 +13158,8 @@
 "T||3",
 "T||Ar de arrefecimento, fração do ar do compressor (ζar)",
 "T||ζar = ζ·(1+f)/(1+ζ·(1+f))",
-"C|0.00%|PC4!Q23",
-"C|0.00%|PC4!R23",
+"C|0.0%|PC4!Q23",
+"C|0.0%|PC4!R23",
 "T||-",
 "V||"
 ],
@@ -13370,7 +13370,7 @@
 ],
 [
 "C|@|PC4!N48",
-"C|0.0|PC4!O48",
+"C|0|PC4!O48",
 "C|0.000|PC4!P48",
 "C|0.0|PC4!Q48",
 "C|0.0|PC4!R48",
@@ -13379,7 +13379,7 @@
 ],
 [
 "C|@|PC4!N49",
-"C|0.0|PC4!O49",
+"C|0|PC4!O49",
 "C|0.000|PC4!P49",
 "C|0.0|PC4!Q49",
 "C|0.0|PC4!R49",
@@ -13388,7 +13388,7 @@
 ],
 [
 "C|@|PC4!N50",
-"C|0.0|PC4!O50",
+"C|0|PC4!O50",
 "C|0.000|PC4!P50",
 "C|0.0|PC4!Q50",
 "C|0.0|PC4!R50",
@@ -13397,7 +13397,7 @@
 ],
 [
 "C|@|PC4!N51",
-"C|0.0|PC4!O51",
+"C|0|PC4!O51",
 "C|0.000|PC4!P51",
 "C|0.0|PC4!Q51",
 "C|0.0|PC4!R51",
@@ -13406,7 +13406,7 @@
 ],
 [
 "C|@|PC4!N52",
-"C|0.0|PC4!O52",
+"C|0|PC4!O52",
 "C|0.000|PC4!P52",
 "C|0.0|PC4!Q52",
 "C|0.0|PC4!R52",
@@ -13415,7 +13415,7 @@
 ],
 [
 "C|@|PC4!N53",
-"C|0.0|PC4!O53",
+"C|0|PC4!O53",
 "C|0.000|PC4!P53",
 "C|0.0|PC4!Q53",
 "C|0.0|PC4!R53",
@@ -13886,7 +13886,7 @@
 [
 "T||Consumo na descolagem",
 "T||g/kWh",
-"T||A análise quente aproxima-se mais do CT7-5 real (274)",
+"T||A análise quente aproxima-se mais do CT7-5 real (274,3)",
 "C|0.0|PC4!Q121",
 "C|0.0|PC4!R121",
 "C|\\+0%;\\-0%|PC4!S121"
@@ -13928,7 +13928,7 @@
 "T||cp variável: coeficientes da NASA (McBride et al. [74]). A análise quente é conservadora: consumo superior",
 "C|0.0|PC4!Q127",
 "C|0.0|PC4!R127",
-"T||213,107677466966"
+"T||213,1"
 ],
 [
 "T||Consumo na descolagem, SAF",
@@ -13936,15 +13936,15 @@
 "T||Cantera 3.2 com GRI-Mech 3.0. Diferença de 0,3 %: dissociação dos gases (sem ela, 0,02 %)",
 "C|0.0|PC4!Q128",
 "C|0.0|PC4!R128",
-"T||232,878918274662"
+"T||232,9"
 ],
 [
 "T||Modelo com os dados do CT7-5, descolagem",
 "T||g/kWh",
-"T||O consumo do CT7-5 real é 274: a diferença do modelo passa de −12 % para −15 %",
+"T||O consumo do CT7-5 real é 274,3: a diferença do modelo passa de −12 % para −15 %",
 "C|0.0|PC4!Q129",
 "C|0.0|PC4!R129",
-"T||232,702346671151"
+"T||232,7"
 ],
 [
 "T||LH₂: energia consumida face à SAF, cruzeiro",
@@ -13952,7 +13952,7 @@
 "T||Mesma TIT, OPR e eficiências. O maior teor de vapor de água aumenta o trabalho por kg de gás. Valor adotado em B19, arredondado",
 "T||-",
 "C|0.000|PC4!R130",
-"T||0,96682"
+"T||0,967"
 ]
 ]
 },
@@ -13975,7 +13975,7 @@
 "T||Pás arrefecidas com furos retos. Todos os valores reais: Strack [40], tabela 2. São valores equivalentes (ESHP e ESFC): incluem a potência do jato",
 "C|0.0|PC4!Q134",
 "C|0.0|PC4!R134",
-"C|0%|PC4!S134"
+"C|0.0%|PC4!S134"
 ],
 [
 "T||Garrett TPE331-15",
@@ -13983,7 +13983,7 @@
 "T||Sem arrefecimento. Os dois motores mais potentes apresentam um erro semelhante",
 "C|0.0|PC4!Q135",
 "C|0.0|PC4!R135",
-"C|0%|PC4!S135"
+"C|0.0%|PC4!S135"
 ],
 [
 "T||Garrett TPE331-11",
@@ -13991,7 +13991,7 @@
 "T||Sem arrefecimento. Motor de menor dimensão e mais antigo, para o qual as eficiências do projeto são elevadas",
 "C|0.0|PC4!Q136",
 "C|0.0|PC4!R136",
-"C|0%|PC4!S136"
+"C|0.0%|PC4!S136"
 ],
 [
 "T||Leitura",
@@ -14034,7 +14034,7 @@
 "T||K",
 "T||ISA",
 "C|0.0|PC4!Q146",
-"C|0.0|PC4!R146"
+"C|0.00|PC4!R146"
 ],
 [
 "T||OPR",
@@ -14068,8 +14068,8 @@
 "T||Potência pedida / disponível",
 "T||-",
 "T||Em cruzeiro há excesso de potência: o motor opera em carga parcial. Efeito no quadro \"Carga parcial\"",
-"C|0%|PC4!Q151",
-"C|0%|PC4!R151"
+"C|0.0%|PC4!Q151",
+"C|0.0%|PC4!R151"
 ],
 [
 "T||Caudal de ar por motor",
@@ -14187,8 +14187,8 @@
 "T||Potência no veio / disponível",
 "T||-",
 "T||Q151. A 100 % é o topo da subida; em cruzeiro o piloto reduz. Motores publicados: 78 a 87 % (quadro seguinte)",
-"C|0%|PC4!Q170",
-"C|0%|PC4!R170"
+"C|0.0%|PC4!Q170",
+"C|0.0%|PC4!R170"
 ],
 [
 "T||TIT",
@@ -14265,35 +14265,35 @@
 "C|0|PC4!O182",
 "T||2750 shp na descolagem com um motor e 2132 shp em cruzeiro máximo [75]",
 "C|0|PC4!Q182",
-"C|0%|PC4!R182"
+"C|0.0%|PC4!R182"
 ],
 [
 "T||PW120A (ATR 42-300)",
 "C|0|PC4!O183",
 "T||Cameretti et al. [76], tabela 1. Mesma família do PW123",
 "C|0|PC4!Q183",
-"C|0%|PC4!R183"
+"C|0.0%|PC4!R183"
 ],
 [
 "T||PW124B (ATR 72-200)",
 "C|0|PC4!O184",
 "T||2400 shp e 2088 shp [77]",
 "C|0|PC4!Q184",
-"C|0%|PC4!R184"
+"C|0.0%|PC4!R184"
 ],
 [
 "T||Aeronave de 40 lugares, estudo",
 "C|0|PC4!O185",
 "T||Habermann et al. [2], REG-REF, por motor: 1,0 MW no topo da subida e 0,8 MW em cruzeiro, a 4570 m e M 0,40. É o caso mais próximo do projeto",
 "C|0|PC4!Q185",
-"C|0%|PC4!R185"
+"C|0.0%|PC4!R185"
 ],
 [
 "T||Motor do projeto, em cruzeiro",
 "C|0|PC4!O186",
 "T||Potência disponível a 4500 m com a mesma TIT. Os três PW são valores de catálogo: comparação aproximada",
 "C|0|PC4!Q186",
-"C|0%|PC4!R186"
+"C|0.0%|PC4!R186"
 ],
 [
 "T||Dentro da gama publicada?",
@@ -17195,8 +17195,8 @@
 ],
 [
 "T||Combustível (perfil + reserva)",
-"C|0.0|PC5!B22",
-"C|0.0|PC5!C22",
+"C|0|PC5!B22",
+"C|0|PC5!C22",
 "T||kg",
 "T||PC2, consumo real do PT6A-67D"
 ],
@@ -17258,8 +17258,8 @@
 ],
 [
 "T||Com o combustível do ciclo (PC4): combustível",
-"C|0.0|PC5!B31",
-"C|0.0|PC5!C31",
+"C|0|PC5!B31",
+"C|0|PC5!C31",
 "T||kg",
 "T||Comparação, com o motor a 100 %. LH₂: com o fator de energia (PC4, B19)"
 ],
@@ -17653,16 +17653,16 @@
 ],
 [
 "T||C_D0",
-"C|0.0000|PC6!B6",
-"C|0.0000|PC6!C6",
-"C|0.0000|PC6!D6",
+"C|0.000|PC6!B6",
+"C|0.000|PC6!C6",
+"C|0.000|PC6!D6",
 "E||PC6!E6§junta(\"Anexo A1, secção 12: ±10 %. Sem intervalo publicado para esta aeronave: utiliza-se o valor crítico, +\",fixo(100.*(v(\"PC6!D138\")./v(\"PC6!C6\")-1),0),\"% no adverso (secção 12)\")"
 ],
 [
 "T||k (polar)",
-"C|0.0000|PC6!B7",
-"C|0.0000|PC6!C7",
-"C|0.0000|PC6!D7",
+"C|0.000|PC6!B7",
+"C|0.000|PC6!C7",
+"C|0.000|PC6!D7",
 "T||Anexo A1, secção 12: ±10 %. Coerente com um fator de Oswald de 0,70 a 0,90 (Sun et al. [6]: ver PC1, linha 82)"
 ],
 [
@@ -17786,9 +17786,9 @@
 ],
 [
 "T||Massa de H₂ (kg)",
-"C|0.0|PC6!B26",
-"C|0.0|PC6!C26",
-"C|0.0|PC6!D26",
+"C|0|PC6!B26",
+"C|0|PC6!C26",
+"C|0|PC6!D26",
 "V||"
 ],
 [
@@ -17901,7 +17901,7 @@
 ],
 [
 "T||LH₂, cenário adverso: índice do tanque mínimo",
-"C|0.00|PC6!B44",
+"C|0.000|PC6!B44",
 "E||PC6!E44§se(v(\"PC6!B44\")>v(\"PC6!C9\"),junta(\"Acima do valor central (\",fixo(v(\"PC6!C9\"),2),\")\"),se(v(\"PC6!B44\")<v(\"PC6!D9\"),junta(\"Abaixo do valor adverso do Anexo (\",fixo(v(\"PC6!D9\"),2),\"): o LH₂ cumpre o limite de massa\"),\"Entre o valor adverso e o central\"))"
 ],
 [
@@ -17911,7 +17911,7 @@
 ],
 [
 "T||LH₂, cenário central: índice do tanque mínimo",
-"C|0.00|PC6!B46",
+"C|0.000|PC6!B46",
 "T||Abaixo do intervalo do Anexo"
 ],
 [
@@ -17927,7 +17927,7 @@
 [
 "T||Decisão",
 "T||Mantém-se: SAF",
-"E||PC6!E49§junta(\"A SAF cumpre nos três cenários\",se(v(\"PC6!B47\")<0.05,\", mas sem robustez: não cumpre com +\",\". No adverso, só não cumpre com +\"),fixo(100.*v(\"PC6!B47\"),0),\"% de consumo ou +\",fixo(100.*v(\"PC6!B48\"),0),\"% de kg/kW\",se(v(\"PC6!D12\")-1>v(\"PC6!B48\"),\" (valor excedido pelo motor do L 410 NG)\",\"\"),\". O LH₂ \",se(v(\"PC6!D33\")==\"Cumpre\",\"também cumpre: a seleção é feita por pontuação na PC7\",junta(\"não cumpre no adverso: folga \",fixo(v(\"PC6!D28\"),0),\" kg, volume \",fixo(v(\"PC6!D31\"),1),\" m³\")))"
+"E||PC6!E49§junta(\"A SAF cumpre nos três cenários\",se(v(\"PC6!B47\")<0.05,\", mas sem robustez: não cumpre com +\",\". No adverso, só não cumpre com +\"),fixo(100.*v(\"PC6!B47\"),0),\"% de consumo ou +\",fixo(100.*v(\"PC6!B48\"),0),\"% de kg/kW\",se(v(\"PC6!D12\")-1>v(\"PC6!B48\"),\" (valor excedido pelo motor do L 410 NG)\",\"\"),\". O LH₂ \",se(v(\"PC6!D33\")==\"Cumpre\",\"também cumpre: a seleção é feita por pontuação na PC7\",junta(\"não cumpre no adverso: folga \",fixo(v(\"PC6!D28\"),0),\" kg, volume \",fixo(v(\"PC6!D31\"),2),\" m³\")))"
 ]
 ]
 },
@@ -18088,12 +18088,12 @@
 ],
 [
 "T||Ordem de grandeza: consumo na descolagem (g/kWh)",
-"C|0|PC6!B76",
-"T||Ciclo; CT7-5: 274. Mesma ordem de grandeza"
+"C|0.0|PC6!B76",
+"T||Ciclo; CT7-5: 274,3. Mesma ordem de grandeza"
 ],
 [
 "T||Validação: diferença para o CT7-5",
-"C|\\+0%;\\-0%|PC6!B77",
+"C|\\+0.0%;\\-0.0%|PC6!B77",
 "E||PC6!E77§junta(\"O ciclo é otimista; por esse motivo, as massas utilizam o consumo real do PT6A-67D. Com os dados do CT7-5 a diferença é \",fixo(100.*v(\"PC4!S63\"),0),\"% (PC4, linhas 63 e 132)\")"
 ],
 [
@@ -18154,7 +18154,7 @@
 "C|0.00|PC6!B88",
 "C|0.00|PC6!C88",
 "C|0.00|PC6!D88",
-"E||PC6!E88§junta(\"Publicado: 50 a 200 mm, valor central 90, num turbo-hélice a LH₂ maior (Burschyk et al. [31], tabela 4). Adota-se 100 (PC2, secção 12). Com 250 mm (Tzoumakis [13]), no adverso: \",fixo((pi_().*((v(\"PC6!D26\")./v(\"PC2!B14\")./v(\"PC2!B98\")./(pi_().*(v(\"PC2!B99\")./4+1./6))).^(1./3)+2.*(v(\"PC2!B100\")+250+v(\"PC2!B102\"))./1000).^2./4.*v(\"PC2!B99\").*(v(\"PC6!D26\")./v(\"PC2!B14\")./v(\"PC2!B98\")./(pi_().*(v(\"PC2!B99\")./4+1./6))).^(1./3)+pi_().*((v(\"PC6!D26\")./v(\"PC2!B14\")./v(\"PC2!B98\")./(pi_().*(v(\"PC2!B99\")./4+1./6))).^(1./3)+2.*(v(\"PC2!B100\")+250+v(\"PC2!B102\"))./1000).^3./6),1),\" m³ (limite 9)\")"
+"E||PC6!E88§junta(\"Publicado: 50 a 200 mm, valor central 90, num turbo-hélice a LH₂ maior (Burschyk et al. [31], tabela 4). Adota-se 100 (PC2, secção 12). Com 250 mm (Tzoumakis [13]), no adverso: \",fixo((pi_().*((v(\"PC6!D26\")./v(\"PC2!B14\")./v(\"PC2!B98\")./(pi_().*(v(\"PC2!B99\")./4+1./6))).^(1./3)+2.*(v(\"PC2!B100\")+250+v(\"PC2!B102\"))./1000).^2./4.*v(\"PC2!B99\").*(v(\"PC6!D26\")./v(\"PC2!B14\")./v(\"PC2!B98\")./(pi_().*(v(\"PC2!B99\")./4+1./6))).^(1./3)+pi_().*((v(\"PC6!D26\")./v(\"PC2!B14\")./v(\"PC2!B98\")./(pi_().*(v(\"PC2!B99\")./4+1./6))).^(1./3)+2.*(v(\"PC2!B100\")+250+v(\"PC2!B102\"))./1000).^3./6),2),\" m³ (limite 9)\")"
 ]
 ]
 },
@@ -18392,28 +18392,28 @@
 "C|\\+0;\\-0;0|PC6!B125",
 "C|\\+0;\\-0;0|PC6!C125",
 "C|0|PC6!D125",
-"E||PC6!E125§junta(\"Volume no adverso: \",fixo((pi_().*(((v(\"PC6!D26\").*1./v(\"PC2!B14\")./v(\"PC2!B98\")./(pi_().*(v(\"PC2!B99\")./4+1./6))).^(1./3))+(2.*(v(\"PC2!B100\")+v(\"PC2!B101\")+v(\"PC2!B102\"))./1000)).^2./4.*v(\"PC2!B99\").*((v(\"PC6!D26\").*1./v(\"PC2!B14\")./v(\"PC2!B98\")./(pi_().*(v(\"PC2!B99\")./4+1./6))).^(1./3))+pi_().*(((v(\"PC6!D26\").*1./v(\"PC2!B14\")./v(\"PC2!B98\")./(pi_().*(v(\"PC2!B99\")./4+1./6))).^(1./3))+(2.*(v(\"PC2!B100\")+v(\"PC2!B101\")+v(\"PC2!B102\"))./1000)).^3./6),1),\" m³ (limite \",fixo(v(\"PC2!B7\"),0),\")\")"
+"E||PC6!E125§junta(\"Volume no adverso: \",fixo((pi_().*(((v(\"PC6!D26\").*1./v(\"PC2!B14\")./v(\"PC2!B98\")./(pi_().*(v(\"PC2!B99\")./4+1./6))).^(1./3))+(2.*(v(\"PC2!B100\")+v(\"PC2!B101\")+v(\"PC2!B102\"))./1000)).^2./4.*v(\"PC2!B99\").*((v(\"PC6!D26\").*1./v(\"PC2!B14\")./v(\"PC2!B98\")./(pi_().*(v(\"PC2!B99\")./4+1./6))).^(1./3))+pi_().*(((v(\"PC6!D26\").*1./v(\"PC2!B14\")./v(\"PC2!B98\")./(pi_().*(v(\"PC2!B99\")./4+1./6))).^(1./3))+(2.*(v(\"PC2!B100\")+v(\"PC2!B101\")+v(\"PC2!B102\"))./1000)).^3./6),2),\" m³ (limite \",fixo(v(\"PC2!B7\"),0),\")\")"
 ],
 [
 "E||PC6!A126§junta(\"LH₂. \",meio(v(\"PC6!A122\"),6,200))",
 "C|\\+0;\\-0;0|PC6!B126",
 "C|\\+0;\\-0;0|PC6!C126",
 "C|0|PC6!D126",
-"E||PC6!E126§junta(\"Volume no adverso: \",fixo((pi_().*(((v(\"PC6!D26\").*(v(\"PC6!D114\")./v(\"PC6!D112\"))./v(\"PC2!B14\")./v(\"PC2!B98\")./(pi_().*(v(\"PC2!B99\")./4+1./6))).^(1./3))+(2.*(v(\"PC2!B100\")+v(\"PC2!B101\")+v(\"PC2!B102\"))./1000)).^2./4.*v(\"PC2!B99\").*((v(\"PC6!D26\").*(v(\"PC6!D114\")./v(\"PC6!D112\"))./v(\"PC2!B14\")./v(\"PC2!B98\")./(pi_().*(v(\"PC2!B99\")./4+1./6))).^(1./3))+pi_().*(((v(\"PC6!D26\").*(v(\"PC6!D114\")./v(\"PC6!D112\"))./v(\"PC2!B14\")./v(\"PC2!B98\")./(pi_().*(v(\"PC2!B99\")./4+1./6))).^(1./3))+(2.*(v(\"PC2!B100\")+v(\"PC2!B101\")+v(\"PC2!B102\"))./1000)).^3./6),1),\" m³ (limite \",fixo(v(\"PC2!B7\"),0),\")\")"
+"E||PC6!E126§junta(\"Volume no adverso: \",fixo((pi_().*(((v(\"PC6!D26\").*(v(\"PC6!D114\")./v(\"PC6!D112\"))./v(\"PC2!B14\")./v(\"PC2!B98\")./(pi_().*(v(\"PC2!B99\")./4+1./6))).^(1./3))+(2.*(v(\"PC2!B100\")+v(\"PC2!B101\")+v(\"PC2!B102\"))./1000)).^2./4.*v(\"PC2!B99\").*((v(\"PC6!D26\").*(v(\"PC6!D114\")./v(\"PC6!D112\"))./v(\"PC2!B14\")./v(\"PC2!B98\")./(pi_().*(v(\"PC2!B99\")./4+1./6))).^(1./3))+pi_().*(((v(\"PC6!D26\").*(v(\"PC6!D114\")./v(\"PC6!D112\"))./v(\"PC2!B14\")./v(\"PC2!B98\")./(pi_().*(v(\"PC2!B99\")./4+1./6))).^(1./3))+(2.*(v(\"PC2!B100\")+v(\"PC2!B101\")+v(\"PC2!B102\"))./1000)).^3./6),2),\" m³ (limite \",fixo(v(\"PC2!B7\"),0),\")\")"
 ],
 [
 "E||PC6!A127§junta(\"LH₂. \",meio(v(\"PC6!A123\"),6,200))",
 "C|\\+0;\\-0;0|PC6!B127",
 "C|\\+0;\\-0;0|PC6!C127",
 "C|0|PC6!D127",
-"E||PC6!E127§junta(\"Volume no adverso: \",fixo((pi_().*(((v(\"PC6!D26\").*(v(\"PC6!D118\")./v(\"PC6!D112\"))./v(\"PC2!B14\")./v(\"PC2!B98\")./(pi_().*(v(\"PC2!B99\")./4+1./6))).^(1./3))+(2.*(v(\"PC2!B100\")+v(\"PC2!B101\")+v(\"PC2!B102\"))./1000)).^2./4.*v(\"PC2!B99\").*((v(\"PC6!D26\").*(v(\"PC6!D118\")./v(\"PC6!D112\"))./v(\"PC2!B14\")./v(\"PC2!B98\")./(pi_().*(v(\"PC2!B99\")./4+1./6))).^(1./3))+pi_().*(((v(\"PC6!D26\").*(v(\"PC6!D118\")./v(\"PC6!D112\"))./v(\"PC2!B14\")./v(\"PC2!B98\")./(pi_().*(v(\"PC2!B99\")./4+1./6))).^(1./3))+(2.*(v(\"PC2!B100\")+v(\"PC2!B101\")+v(\"PC2!B102\"))./1000)).^3./6),1),\" m³ (limite \",fixo(v(\"PC2!B7\"),0),\")\")"
+"E||PC6!E127§junta(\"Volume no adverso: \",fixo((pi_().*(((v(\"PC6!D26\").*(v(\"PC6!D118\")./v(\"PC6!D112\"))./v(\"PC2!B14\")./v(\"PC2!B98\")./(pi_().*(v(\"PC2!B99\")./4+1./6))).^(1./3))+(2.*(v(\"PC2!B100\")+v(\"PC2!B101\")+v(\"PC2!B102\"))./1000)).^2./4.*v(\"PC2!B99\").*((v(\"PC6!D26\").*(v(\"PC6!D118\")./v(\"PC6!D112\"))./v(\"PC2!B14\")./v(\"PC2!B98\")./(pi_().*(v(\"PC2!B99\")./4+1./6))).^(1./3))+pi_().*(((v(\"PC6!D26\").*(v(\"PC6!D118\")./v(\"PC6!D112\"))./v(\"PC2!B14\")./v(\"PC2!B98\")./(pi_().*(v(\"PC2!B99\")./4+1./6))).^(1./3))+(2.*(v(\"PC2!B100\")+v(\"PC2!B101\")+v(\"PC2!B102\"))./1000)).^3./6),2),\" m³ (limite \",fixo(v(\"PC2!B7\"),0),\")\")"
 ],
 [
 "E||PC6!A128§junta(\"LH₂. \",meio(v(\"PC6!A124\"),6,200))",
 "C|\\+0;\\-0;0|PC6!B128",
 "C|\\+0;\\-0;0|PC6!C128",
 "C|0|PC6!D128",
-"E||PC6!E128§junta(\"Volume no adverso: \",fixo((pi_().*(((v(\"PC6!D26\").*(1+v(\"PC6!D117\"))./v(\"PC2!B14\")./v(\"PC2!B98\")./(pi_().*(v(\"PC2!B99\")./4+1./6))).^(1./3))+(2.*(v(\"PC2!B100\")+v(\"PC2!B101\")+v(\"PC2!B102\"))./1000)).^2./4.*v(\"PC2!B99\").*((v(\"PC6!D26\").*(1+v(\"PC6!D117\"))./v(\"PC2!B14\")./v(\"PC2!B98\")./(pi_().*(v(\"PC2!B99\")./4+1./6))).^(1./3))+pi_().*(((v(\"PC6!D26\").*(1+v(\"PC6!D117\"))./v(\"PC2!B14\")./v(\"PC2!B98\")./(pi_().*(v(\"PC2!B99\")./4+1./6))).^(1./3))+(2.*(v(\"PC2!B100\")+v(\"PC2!B101\")+v(\"PC2!B102\"))./1000)).^3./6),1),\" m³ (limite \",fixo(v(\"PC2!B7\"),0),\")\")"
+"E||PC6!E128§junta(\"Volume no adverso: \",fixo((pi_().*(((v(\"PC6!D26\").*(1+v(\"PC6!D117\"))./v(\"PC2!B14\")./v(\"PC2!B98\")./(pi_().*(v(\"PC2!B99\")./4+1./6))).^(1./3))+(2.*(v(\"PC2!B100\")+v(\"PC2!B101\")+v(\"PC2!B102\"))./1000)).^2./4.*v(\"PC2!B99\").*((v(\"PC6!D26\").*(1+v(\"PC6!D117\"))./v(\"PC2!B14\")./v(\"PC2!B98\")./(pi_().*(v(\"PC2!B99\")./4+1./6))).^(1./3))+pi_().*(((v(\"PC6!D26\").*(1+v(\"PC6!D117\"))./v(\"PC2!B14\")./v(\"PC2!B98\")./(pi_().*(v(\"PC2!B99\")./4+1./6))).^(1./3))+(2.*(v(\"PC2!B100\")+v(\"PC2!B101\")+v(\"PC2!B102\"))./1000)).^3./6),2),\" m³ (limite \",fixo(v(\"PC2!B7\"),0),\")\")"
 ],
 [
 "T||Leitura",
@@ -18627,24 +18627,24 @@
 ],
 [
 "T||Consumo do ciclo em cruzeiro (g/kWh)",
-"C|0|PC6!B161",
+"C|0.0|PC6!B161",
 "T||280 a 325",
 "T||Otimista",
 "T||Motores atuais (secção 10). Por isso não entra na massa"
 ],
 [
 "T||Consumo adotado no balanço de massa, cruzeiro (g/kWh)",
-"C|0|PC6!B162",
+"C|0.0|PC6!B162",
 "T||280 a 368",
 "T||Real",
 "T||PT6A-67D em cruzeiro (Cai et al. [3]). Limites: CT7-5 e 1900D com perdas de instalação (secção 10). Gama típica de um turbo-hélice: 270 a 360 (aula de requisitos, diapositivo 36)"
 ],
 [
 "T||Massa seca da turbina (kg/kW)",
-"C|0.00|PC6!B163",
-"T||0,20 a 0,32",
+"C|0.000|PC6!B163",
+"T||0,205 a 0,317",
 "T||Real",
-"E||PC6!E163§junta(\"Motores da classe (secção 10). A regressão dos cinco motores indica \",fixo(v(\"Gráficos!V60\")./v(\"Gráficos!V52\"),2),\" kg/kW à potência do projeto: \",se(v(\"Gráficos!V61\")>=0,\"+\",\"−\"),fixo(100.*abs(v(\"Gráficos!V61\")),0),\" % (Fig. 6.1). No adverso, a SAF admite até +\",fixo(100.*v(\"PC6!B48\"),0),\" % (secção 3)\")"
+"E||PC6!E163§junta(\"Motores da classe (secção 10). A regressão dos cinco motores indica \",fixo(v(\"Gráficos!V60\")./v(\"Gráficos!V52\"),3),\" kg/kW à potência do projeto: \",se(v(\"Gráficos!V61\")>=0,\"+\",\"−\"),fixo(100.*abs(v(\"Gráficos!V61\")),0),\" % (Fig. 6.1). No adverso, a SAF admite até +\",fixo(100.*v(\"PC6!B48\"),0),\" % (secção 3)\")"
 ],
 [
 "T||Índice do tanque de LH₂",
@@ -18770,7 +18770,7 @@
 "V||",
 "C|0|PC6!C182",
 "C|0|PC6!D182",
-"E||PC6!E182§junta(\"Inferior ao adverso da secção 2, por incluir também o kg/kW e o consumo. Na SAF não cumprem \",v(\"PC6!C183\"),\" de 64: aeronave, arrasto, hélice, motor e consumo no valor adverso em simultâneo. Maior volume do LH₂: \",fixo(maximo(v(\"PC6_fatorial!L5:L132\")),1),\" m³ (limite 9)\")"
+"E||PC6!E182§junta(\"Inferior ao adverso da secção 2, por incluir também o kg/kW e o consumo. Na SAF não cumprem \",v(\"PC6!C183\"),\" de 64: aeronave, arrasto, hélice, motor e consumo no valor adverso em simultâneo. Maior volume do LH₂: \",fixo(maximo(v(\"PC6_fatorial!L5:L132\")),2),\" m³ (limite 9)\")"
 ],
 [
 "T||Combinações que não cumprem a massa ou o volume",
@@ -18860,35 +18860,35 @@
 ],
 [
 "T||Análise quente do ciclo, em vez da fria",
-"C|\\+0%;\\-0%|PC6!B198",
+"C|\\+0.0%;\\-0.0%|PC6!B198",
 "T||consumo do ciclo",
 "T||Sim",
 "T||Aproxima o modelo dos motores reais (PC4)"
 ],
 [
 "T||Eficiência do compressor dependente da altura das pás",
-"C|\\+0%;\\-0%|PC6!B199",
+"C|\\+0.0%;\\-0.0%|PC6!B199",
 "T||consumo do ciclo",
 "T||Na seleção da TIT e do OPR",
 "T||Utilizado na seleção do ponto (PC3, secção 6). Nos restantes cálculos mantém-se 0,87, valor publicado"
 ],
 [
 "T||Cruzeiro com o peso previsto, em vez de 90 % do MTOM",
-"C|\\+0;\\-0;0|PC6!B200",
+"C|\\+0.0;\\-0.0;0|PC6!B200",
 "T||kg de combustível",
 "T||Não",
 "T||Efeito reduzido. A simplificação é conservadora e evita iterar a massa"
 ],
 [
 "T||Eficiência da hélice por fase (0,73 em subida, 0,86 em cruzeiro)",
-"C|\\+0;\\-0;0|PC6!B201",
+"C|\\+0.0;\\-0.0;0|PC6!B201",
 "T||kg de combustível",
 "T||Não",
 "T||Os dois efeitos compensam-se. Mantém-se 0,84 (Spinelli et al. [1], tabela 2)"
 ],
 [
 "T||Arrefecer o andar completo, em vez de apenas a pá",
-"C|\\+0%;\\-0%|PC6!B202",
+"C|\\+0.0%;\\-0.0%|PC6!B202",
 "T||consumo do ciclo",
 "T||Não",
 "T||Não altera a massa. Baseia-se em motores de 1970 a 2000 (PC3, secção 8): identificado como limitação do ciclo"
@@ -18986,9 +18986,9 @@
 ],
 [
 "T||LH₂: volume no adverso (m³)",
-"C|0.0|PC6!B217",
-"C|0.0|PC6!C217",
-"C|0.0|PC6!D217",
+"C|0.00|PC6!B217",
+"C|0.00|PC6!C217",
+"C|0.00|PC6!D217",
 "T||Limite 9 m³"
 ],
 [
@@ -22841,7 +22841,7 @@
 ],
 [
 "T||Peso do CO₂ para pontuação igual de SAF e LH₂",
-"C|0%|PC7!B43",
+"C|0.0%|PC7!B43",
 "V||",
 "V||",
 "E||PC7!E43§junta(\"Base: \",fixo(100.*v(\"PC7!E35\"),0),\"%. Restantes pesos na proporção base\")",
@@ -22870,36 +22870,36 @@
 "T||Mínimo de ambos (base)",
 "C|0.0|PC7!B46",
 "C|0.0|PC7!C46",
-"C|0.00|PC7!D46",
-"C|0.00|PC7!E46",
-"C|0%|PC7!F46",
+"C|0.000|PC7!D46",
+"C|0.000|PC7!E46",
+"C|0.0%|PC7!F46",
 "T||Peso do CO₂ acima do qual o LH₂ tem maior pontuação. Peter et al. [19], tabela 1"
 ],
 [
 "T||Máximo de ambos",
 "C|0.0|PC7!B47",
 "C|0.0|PC7!C47",
-"C|0.00|PC7!D47",
-"C|0.00|PC7!E47",
-"C|0%|PC7!F47",
+"C|0.000|PC7!D47",
+"C|0.000|PC7!E47",
+"C|0.0%|PC7!F47",
 "V||"
 ],
 [
 "T||SAF no mínimo, LH₂ no máximo",
 "C|0.0|PC7!B48",
 "C|0.0|PC7!C48",
-"C|0.00|PC7!D48",
-"C|0.00|PC7!E48",
-"C|0%|PC7!F48",
+"C|0.000|PC7!D48",
+"C|0.000|PC7!E48",
+"C|0.0%|PC7!F48",
 "V||"
 ],
 [
 "T||SAF no máximo, LH₂ no mínimo",
 "C|0.0|PC7!B49",
 "C|0.0|PC7!C49",
-"C|0.00|PC7!D49",
-"C|0.00|PC7!E49",
-"C|0%|PC7!F49",
+"C|0.000|PC7!D49",
+"C|0.000|PC7!E49",
+"C|0.0%|PC7!F49",
 "V||"
 ]
 ]
@@ -23048,7 +23048,7 @@
 ],
 [
 "T||3. Limiar de pontuação: peso do CO₂ acima de",
-"C|0%|PC7!B73",
+"C|0.0%|PC7!B73",
 "E||PC7!E73§junta(\"O LH₂ teria maior pontuação (\",fixo(100.*v(\"PC7!F47\"),0),\"% com os valores máximos de CO₂e)\",se(v(\"PC6!D33\")==\"Cumpre\",\"\",\", mas continuaria inelegível por massa no cenário adverso\"))"
 ],
 [
@@ -23120,7 +23120,7 @@
 ],
 [
 "T||Peso da sustentabilidade (CO₂) acima de",
-"C|0%|PC7!B88",
+"C|0.0%|PC7!B88",
 "E||PC7!E88§junta(\"O LH₂ obtém a maior pontuação (\",fixo(100.*v(\"PC7!F49\"),0),\"% com o CO₂e máximo da SAF e mínimo do LH₂). Só é elegível se cumprir também o limite de massa no adverso (índice do tanque, linha 90)\")"
 ],
 [
@@ -23130,8 +23130,8 @@
 ],
 [
 "T||Índice do tanque de LH₂ de pelo menos (cenário adverso)",
-"C|0.00|PC7!B90",
-"E||PC7!E90§se(v(\"PC6!D33\")==\"Cumpre\",\"O LH₂ já cumpre: abaixo deste índice deixa de cumprir o limite de massa\",junta(\"Condição necessária: o LH₂ cumpre o limite de massa no adverso; volume \",fixo(v(\"PC6!D31\"),1),\" m³\"))"
+"C|0.000|PC7!B90",
+"E||PC7!E90§se(v(\"PC6!D33\")==\"Cumpre\",\"O LH₂ já cumpre: abaixo deste índice deixa de cumprir o limite de massa\",junta(\"Condição necessária: o LH₂ cumpre o limite de massa no adverso; volume \",fixo(v(\"PC6!D31\"),2),\" m³\"))"
 ],
 [
 "T||Energia específica do pack de pelo menos (Wh/kg)",
@@ -23256,21 +23256,21 @@
 [
 "T||Energia",
 "C|0%|PC7!B107",
-"C|0%|PC7!C107",
+"C|0.0%|PC7!C107",
 "E||PC7!D107§se(isnumeric(v(\"PC7!C107\")),junta(se((v(\"PC7!B30\")-v(\"PC7!C30\"))>0,\"acima de \",\"abaixo de \"),fixo(100.*v(\"PC7!C107\"),0),\"%\"),\"qualquer peso\")",
 "T||O LH₂ consome menos 3,3 %: só um peso muito elevado alteraria a ordenação"
 ],
 [
 "T||TRL",
 "C|0%|PC7!B108",
-"C|0%|PC7!C108",
+"C|0.0%|PC7!C108",
 "E||PC7!D108§se(isnumeric(v(\"PC7!C108\")),junta(se((v(\"PC7!B31\")-v(\"PC7!C31\"))>0,\"acima de \",\"abaixo de \"),fixo(100.*v(\"PC7!C108\"),0),\"%\"),\"qualquer peso\")",
 "T||Critério determinante: peso mínimo do TRL"
 ],
 [
 "T||CO₂",
 "C|0%|PC7!B109",
-"C|0%|PC7!C109",
+"C|0.0%|PC7!C109",
 "E||PC7!D109§se(isnumeric(v(\"PC7!C109\")),junta(se((v(\"PC7!B32\")-v(\"PC7!C32\"))>0,\"acima de \",\"abaixo de \"),fixo(100.*v(\"PC7!C109\"),0),\"%\"),\"qualquer peso\")",
 "T||O mais próximo da base: é a condição de reabertura"
 ]
@@ -23659,8 +23659,8 @@
 "T||Hélice não projetada; valores da classe",
 "T||R3.1: mais potência e mais combustível",
 "T||Eficiência propulsiva",
-"C|0.00|PC7_riscos!F15",
-"C|0.00|PC7_riscos!G15",
+"C|0.000|PC7_riscos!F15",
+"C|0.000|PC7_riscos!G15",
 "C|General|PC7_riscos!H15",
 "C|General|PC7_riscos!I15",
 "C|General|PC7_riscos!J15",
@@ -24268,6 +24268,62 @@
 ],
 "textos": [
 {
+"k": "PC7_riscos!K8",
+"x": "Operar com a mistura aprovada; vedantes compatíveis com 100 % de SAF"
+},
+{
+"k": "PC1!C48",
+"x": "W"
+},
+{
+"k": "PC1!C13",
+"x": "min"
+},
+{
+"k": "PC7_riscos!B9",
+"x": "Disponibilidade e custo do SAF"
+},
+{
+"k": "PC1!C33",
+"x": "kg"
+},
+{
+"k": "PC1!C30",
+"x": "min"
+},
+{
+"k": "PC1!C58",
+"x": "W"
+},
+{
+"k": "PC6!A123",
+"x": "SAF. PT6A-67D com perdas de instalação"
+},
+{
+"k": "PC7_riscos!D8",
+"x": "Objetivo de CO₂: operação limitada a misturas. Sem efeito na massa e no volume"
+},
+{
+"k": "PC7_riscos!D5",
+"x": "R3.1: a SAF deixa de cumprir o limite de massa no cenário adverso"
+},
+{
+"k": "PC7_riscos!L9",
+"x": "Capacidade de produção e preço previstos para 2040"
+},
+{
+"k": "PC7_riscos!C7",
+"x": "Perfil de temperatura não uniforme à saída da câmara de combustão. O modelo calcula uma temperatura média por pá"
+},
+{
+"k": "PC7_riscos!C9",
+"x": "Produção inferior a 1 % do consumo e custo duas a três vezes superior ao do combustível convencional (aula de 22/10, diapositivos 10 e 26)"
+},
+{
+"k": "PC1!C45",
+"x": "W"
+},
+{
 "k": "PC1!C51",
 "x": "W"
 },
@@ -24276,63 +24332,11 @@
 "x": "Massa específica do motor superior à adotada"
 },
 {
-"k": "PC7_riscos!C5",
-"x": "Motor da classe mais pesado do que o PT6A-67D. Entre os cinco motores certificados analisados, o GE H85 ultrapassa o limiar"
-},
-{
-"k": "PC1!C46",
-"x": "s"
-},
-{
-"k": "PC1!C43",
-"x": "N"
-},
-{
-"k": "PC1!C48",
-"x": "W"
-},
-{
-"k": "PC7_riscos!L5",
-"x": "Massa seca e massa instalada do motor, garantidas pelo fabricante"
-},
-{
 "k": "PC7_riscos!C6",
 "x": "Estimativa de massa em fase conceptual. O acréscimo médio publicado em quatro projetos é 19 %"
 },
 {
-"k": "PC6!A124",
-"x": "SAF. PT6A-67D com a projeção 2035+"
-},
-{
-"k": "PC7_riscos!B7",
-"x": "Temperatura local da pá superior à temperatura média calculada"
-},
-{
-"k": "PC7_riscos!B6",
-"x": "Crescimento da massa da aeronave durante o projeto"
-},
-{
-"k": "PC7_riscos!C8",
-"x": "A norma permite misturas até 50 % e exige um teor mínimo de aromáticos de 8 %. O HEFA não contém aromáticos, com efeito nos vedantes de nitrilo"
-},
-{
-"k": "PC7_riscos!D9",
-"x": "Objetivo de CO₂: utilização parcial de SAF. Sem efeito na massa e no volume"
-},
-{
-"k": "PC1!C38",
-"x": "m/s"
-},
-{
-"k": "PC7_riscos!B9",
-"x": "Disponibilidade e custo do SAF"
-},
-{
-"k": "PC7_riscos!B8",
-"x": "SAF a 100 % não aprovado em 2040"
-},
-{
-"k": "PC1!C28",
+"k": "PC1!C24",
 "x": "min"
 },
 {
@@ -24340,23 +24344,99 @@
 "x": "-"
 },
 {
+"k": "PC1!C28",
+"x": "min"
+},
+{
+"k": "PC1!C46",
+"x": "s"
+},
+{
+"k": "PC7_riscos!L7",
+"x": "Análise térmica 2D ou 3D da pá e ensaio da câmara de combustão"
+},
+{
+"k": "PC6!A124",
+"x": "SAF. PT6A-67D com a projeção 2035+"
+},
+{
+"k": "PC7_riscos!K6",
+"x": "Controlo de massa em todas as fases (acréscimo de cerca de 5 % por fase, com controlo forte); margem de projeto de 3 % do MTOM"
+},
+{
+"k": "PC7_riscos!L6",
+"x": "Balanço de massa por componente"
+},
+{
+"k": "PC7_riscos!C8",
+"x": "A norma permite misturas até 50 % e exige um teor mínimo de aromáticos de 8 %. O HEFA não contém aromáticos, com efeito nos vedantes de nitrilo"
+},
+{
 "k": "PC7_riscos!K9",
 "x": "Contratos de fornecimento de longo prazo; operação com mistura"
 },
 {
-"k": "PC1!C50",
-"x": "W"
+"k": "PC1!C34",
+"x": "kg"
+},
+{
+"k": "PC7_riscos!L8",
+"x": "Revisão da norma e ensaios de compatibilidade de vedantes"
+},
+{
+"k": "PC7_riscos!B7",
+"x": "Temperatura local da pá superior à temperatura média calculada"
+},
+{
+"k": "PC7_riscos!D9",
+"x": "Objetivo de CO₂: utilização parcial de SAF. Sem efeito na massa e no volume"
+},
+{
+"k": "PC1!C26",
+"x": "min"
+},
+{
+"k": "PC1!C15",
+"x": "K"
+},
+{
+"k": "PC1!C41",
+"x": "-"
 },
 {
 "k": "PC7_riscos!D7",
 "x": "R4.1: metal acima de 1200 K, com redução da vida da pá"
 },
 {
-"k": "PC7_riscos!C7",
-"x": "Perfil de temperatura não uniforme à saída da câmara de combustão. O modelo calcula uma temperatura média por pá"
+"k": "PC1!C44",
+"x": "W"
 },
 {
-"k": "PC1!C49",
+"k": "PC1!C59",
+"x": "MJ"
+},
+{
+"k": "PC1!C43",
+"x": "N"
+},
+{
+"k": "PC7_riscos!C5",
+"x": "Motor da classe mais pesado do que o PT6A-67D. Entre os cinco motores certificados analisados, o GE H85 ultrapassa o limiar"
+},
+{
+"k": "PC7_riscos!K7",
+"x": "Aumentar o ar de arrefecimento ou reduzir a TIT; liga com limite de 1323 K"
+},
+{
+"k": "PC1!C47",
+"x": "W"
+},
+{
+"k": "PC1!C42",
+"x": "-"
+},
+{
+"k": "PC1!C50",
 "x": "W"
 },
 {
@@ -24364,120 +24444,40 @@
 "x": "SAF. Base do projeto: PT6A-67D"
 },
 {
-"k": "PC7_riscos!C9",
-"x": "Produção inferior a 1 % do consumo e custo duas a três vezes superior ao do combustível convencional (aula de 22/10, diapositivos 10 e 26)"
+"k": "PC7_riscos!B8",
+"x": "SAF a 100 % não aprovado em 2040"
 },
 {
-"k": "PC7_riscos!K8",
-"x": "Operar com a mistura aprovada; vedantes compatíveis com 100 % de SAF"
+"k": "PC7_riscos!B6",
+"x": "Crescimento da massa da aeronave durante o projeto"
 },
 {
-"k": "PC7_riscos!L6",
-"x": "Balanço de massa por componente"
+"k": "PC7_riscos!L5",
+"x": "Massa seca e massa instalada do motor, garantidas pelo fabricante"
 },
 {
-"k": "PC1!C24",
-"x": "min"
-},
-{
-"k": "PC1!C26",
-"x": "min"
-},
-{
-"k": "PC1!C45",
-"x": "W"
-},
-{
-"k": "PC1!C21",
-"x": "-"
-},
-{
-"k": "PC7_riscos!K5",
-"x": "Selecionar um motor até ao limiar indicado; controlo de massa por fase"
-},
-{
-"k": "PC1!C33",
-"x": "kg"
-},
-{
-"k": "PC6!A123",
-"x": "SAF. PT6A-67D com perdas de instalação"
-},
-{
-"k": "PC7_riscos!D5",
-"x": "R3.1: a SAF deixa de cumprir o limite de massa no cenário adverso"
-},
-{
-"k": "PC1!C16",
-"x": "kPa"
-},
-{
-"k": "PC1!C30",
-"x": "min"
-},
-{
-"k": "PC1!C34",
-"x": "kg"
-},
-{
-"k": "PC7_riscos!L9",
-"x": "Capacidade de produção e preço previstos para 2040"
+"k": "PC1!C38",
+"x": "m/s"
 },
 {
 "k": "PC6!A122",
 "x": "SAF. CT7-5A2, versão atual"
 },
 {
-"k": "PC7_riscos!K6",
-"x": "Controlo de massa em todas as fases (acréscimo de cerca de 5 % por fase, com controlo forte); margem de projeto de 3 % do MTOM"
-},
-{
-"k": "PC1!C15",
-"x": "K"
-},
-{
-"k": "PC1!C58",
-"x": "W"
-},
-{
-"k": "PC1!C41",
+"k": "PC1!C21",
 "x": "-"
 },
 {
-"k": "PC1!C13",
-"x": "min"
+"k": "PC1!C16",
+"x": "kPa"
 },
 {
-"k": "PC1!C47",
+"k": "PC7_riscos!K5",
+"x": "Selecionar um motor até ao limiar indicado; controlo de massa por fase"
+},
+{
+"k": "PC1!C49",
 "x": "W"
-},
-{
-"k": "PC1!C44",
-"x": "W"
-},
-{
-"k": "PC7_riscos!D8",
-"x": "Objetivo de CO₂: operação limitada a misturas. Sem efeito na massa e no volume"
-},
-{
-"k": "PC7_riscos!L7",
-"x": "Análise térmica 2D ou 3D da pá e ensaio da câmara de combustão"
-},
-{
-"k": "PC7_riscos!K7",
-"x": "Aumentar o ar de arrefecimento ou reduzir a TIT; liga com limite de 1323 K"
-},
-{
-"k": "PC1!C59",
-"x": "MJ"
-},
-{
-"k": "PC1!C42",
-"x": "-"
-},
-{
-"k": "PC7_riscos!L8",
-"x": "Revisão da norma e ensaios de compatibilidade de vedantes"
 }
 ]
 }

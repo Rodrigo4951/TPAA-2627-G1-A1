@@ -12,7 +12,7 @@ m = [mg.pot, mg.massa, mg.massa, mg.massa, mg.vol, mg.T, 1];
 [~, o] = sort(W.pont(1,:), 'descend');  a = find(W.nomes == W.escolha);  if isempty(a), a = o(1); end      % a escolha respeita primeiro as restrições
 b = o(find(o ~= a, 1));  van = W.pont(1,a) - W.pont(1,b);
 V.topo.cab = ["Potência" "Massa SAF" "Folga SAF, adverso" "Folga LH₂, adverso" "Volume LH₂, adverso" "Metal da pá, adverso" "Consumo ciclo" "Arquitetura"];
-V.topo.txt = [n(M.P_inst/1000,0)+" kW"  n(R.I.total(1),0)+" kg"  n(U.folga(1,3),0)+" kg"  n(U.folga(2,3),0)+" kg"  n(U.volume(2,3),1)+" m³"  n(R.T.Tm_adv(3),0)+" K"  n(R.C.cr.c,1)+" g/kWh"  W.nomes(a)+"  "+n(W.pont(1,a),3)
+V.topo.txt = [n(M.P_inst/1000,0)+" kW"  n(R.I.total(1),0)+" kg"  n(U.folga(1,3),0)+" kg"  n(U.folga(2,3),0)+" kg"  n(U.volume(2,3),2)+" m³"  n(R.T.Tm_adv(3),0)+" K"  n(R.C.cr.c,1)+" g/kWh"  W.nomes(a)+"  "+n(W.pont(1,a),3)
               "≥ "+n(max(R.V.exigida),0)+" kW"  "≤ "+n(M.m_proj,0)+" kg"  "≥ 0 kg"  "≥ 0 kg"  "≤ "+n(d.m.V_lim,0)+" m³"  "≤ "+n(d.t.T_lim,0)+" K"  "sem limite"  W.nomes(b)+"  "+n(W.pont(1,b),3)];
 [e, t] = a1_estado([f van], [m mg.pts]);
 t(8) = "Reduzida";  if e(8) == 1, t(8) = "Ampla"; end
@@ -32,7 +32,7 @@ Z = {{"Potência instalada"         M.P_inst/1000     0 " kW"    "≥ " max(R.V.
       "Massa LH₂"                  A.total(2)        0 kg       "≤ " M.m_proj mg.massa
       "Massa híbrida"              A.total(3)        0 kg       "≤ " M.m_proj mg.massa
       "Massa elétrica"             A.total(4)        0 kg       "≤ " M.m_proj mg.massa
-      "Volume do LH₂"              A.volume(2)       1 " m³"    "≤ " d.m.V_lim mg.vol}
+      "Volume do LH₂"              A.volume(2)       2 " m³"    "≤ " d.m.V_lim mg.vol}
      {"Metal, valores centrais"    T.Tm(3)           0 " K"     "≤ " d.t.T_lim mg.T
       "Metal, caso adverso"        T.Tm_adv(3)       0 " K"     "≤ " d.t.T_lim mg.T
       "Eficácia φ, centrais"       T.phi(3)          2 ""       "≥ " T.phi_min(2) 0.05
@@ -41,16 +41,16 @@ Z = {{"Potência instalada"         M.P_inst/1000     0 " kW"    "≥ " max(R.V.
      {"Consumo em cruzeiro"        C.cr.c            1 " g/kWh" s{:}
       "Consumo na descolagem"      C.to.c            1 " g/kWh" s{:}
       "Cruzeiro, carga parcial"    R.L.c             1 " g/kWh" s{:}
-      "Face ao CT7-5 real"         100*C.d_real      0 " %"     s{:}
+      "Face ao CT7-5 real"         100*C.d_real      1 " %"     s{:}
       "Cruzeiro, ciclo calibrado"  R.Cal.projeto(3,2) 1 " g/kWh" s{:}}
      {"Massa SAF"                  I.total(1)        0 kg       "≤ " M.m_proj mg.massa
       "Massa LH₂"                  I.total(2)        0 kg       "≤ " M.m_proj mg.massa
-      "Volume SAF"                 I.volume(1)       1 " m³"    "≤ " d.m.V_lim mg.vol
-      "Volume LH₂"                 I.volume(2)       1 " m³"    "≤ " d.m.V_lim mg.vol}
+      "Volume SAF"                 I.volume(1)       2 " m³"    "≤ " d.m.V_lim mg.vol
+      "Volume LH₂"                 I.volume(2)       2 " m³"    "≤ " d.m.V_lim mg.vol}
      {"Folga SAF, adverso"         U.folga(1,3)      0 kg       "≥ " 0 mg.massa
       "Folga LH₂, adverso"         U.folga(2,3)      0 kg       "≥ " 0 mg.massa
       "Folga híbrida, adverso"     U.folga(3,3)      0 kg       "≥ " 0 mg.massa
-      "Volume LH₂, adverso"        U.volume(2,3)     1 " m³"    "≤ " d.m.V_lim mg.vol}
+      "Volume LH₂, adverso"        U.volume(2,3)     2 " m³"    "≤ " d.m.V_lim mg.vol}
      {"Pontuação SAF"              W.pont(1,1)       3 ""       s{:}
       "Pontuação LH₂"              W.pont(1,2)       3 ""       s{:}
       "Pontuação híbrida"          W.pont(1,3)       3 ""       s{:}}};
@@ -58,7 +58,7 @@ for k = 1:7
     q = Z{k};  V.etapa(k).txt = strings(0,3);  V.etapa(k).est = [];
     for i = 1:size(q,1)
         if q{i,5} == "", ei = 0;  lim = "–";
-        else, fo = q{i,2} - q{i,6};  if q{i,5} == "≤ ", fo = -fo; end, ei = a1_estado(fo, q{i,7});  lim = q{i,5} + n(q{i,6}, q{i,3}); end
+        else, fo = q{i,2} - q{i,6};  if q{i,5} == "≤ ", fo = -fo; end, ei = a1_estado(fo, q{i,7});  lim = q{i,5} + n(q{i,6}, q{i,3}*(q{i,6} ~= round(q{i,6}))); end      % limite inteiro: sem casas
         V.etapa(k).txt(i,:) = [q{i,1} n(q{i,2}, q{i,3})+q{i,4} lim];  V.etapa(k).est(i) = ei;
     end
 end
@@ -67,8 +67,8 @@ end
 h = [G.saf(2,2) G.lh2(2,2) G.hib(2,2) NaN];
 x = {"Massa, central (kg)"      "≤ "+n(M.m_proj,0)   W.massa               M.m_proj-W.massa            mg.massa 0
      "Folga no adverso (kg)"     "≥ 0"                [U.folga(:,3)' NaN]   [U.folga(:,3)' NaN]         mg.massa 0
-     "Volume, central (m³)"     "≤ "+n(d.m.V_lim,0)  W.volume              d.m.V_lim-W.volume          mg.vol   1
-     "Volume, adverso (m³)"             "≤ "+n(d.m.V_lim,0)  [U.volume(:,3)' NaN]  d.m.V_lim-[U.volume(:,3)' NaN] mg.vol 1
+     "Volume, central (m³)"     "≤ "+n(d.m.V_lim,0)  W.volume              d.m.V_lim-W.volume          mg.vol   2
+     "Volume, adverso (m³)"             "≤ "+n(d.m.V_lim,0)  [U.volume(:,3)' NaN]  d.m.V_lim-[U.volume(:,3)' NaN] mg.vol 2
      "Folga no adverso, tecnologia atual (kg)" "≥ 0"              h                     h                           mg.massa 0};
 V.req.cab = ["Requisito" "Limite" "SAF" "LH₂" "Híbrida" "Elétrica"];
 for i = 1:size(x,1)
@@ -94,11 +94,11 @@ V.cen.escolha = W.nomes(a);
 
 %% 4. Folgas até um requisito falhar ou a escolha mudar
 p = 100*W.pesos(1,:);  H = R.O;  c = U.crit;
-z = {"Peso do CO₂ (%)"                 p(4)             "≤ " 100*W.peso_troca    -1 mg.peso 0 "Maior pontuação do LH₂"
-     "Peso do TRL (%)"                 p(3)             "≥ " 100*H.viragem(3)    +1 mg.peso 0 "Maior pontuação do LH₂"
+z = {"Peso do CO₂ (%)"                 p(4)             "≤ " 100*W.peso_troca    -1 mg.peso 1 "Maior pontuação do LH₂"
+     "Peso do TRL (%)"                 p(3)             "≥ " 100*H.viragem(3)    +1 mg.peso 1 "Maior pontuação do LH₂"
      "TRL do LH₂"                      d.w.TRL_lh2      "≤ " W.TRL_min           -1 mg.trl  1 "Maior pontuação do LH₂"
-     "Eficiência da hélice, adverso"   d.u.np_adv       "≥ " c.np                +1 mg.np   2 "SAF não cumpre a massa"
-     "Aumento de consumo (%)"       0                "≤ " 100*c.consumo       -1 10      0 "SAF não cumpre a massa"
+     "Eficiência da hélice, adverso"   d.u.np_adv       "≥ " c.np                +1 mg.np   3 "SAF não cumpre a massa"
+     "Aumento de consumo (%)"       0                "≤ " 100*c.consumo       -1 10      1 "SAF não cumpre a massa"
      "Metal da pá, adverso (K)"        R.T.Tm_adv(3)    "≤ " d.t.T_lim           -1 mg.T    0 "Rever TIT ou ar"
      "Potência instalada (kW)"         M.P_inst/1000    "≥ " max(R.V.exigida)    +1 mg.pot*max(R.V.exigida) 0 "Rever razão de subida"};
 V.mar.cab = ["Grandeza" "Valor" "Limite" "Folga" "Estado" "Consequência"];

@@ -62,7 +62,7 @@ switch etapa
         for i = 1:2
             k = j(i);  c = base({nm(i) "Cenário " + lower(nm(i)) pq(i) ...
                 ["Variação da massa da aeronave (kg)" "0" sinal(K.d_aer(k),0); "C_D0" n(K.CD0([2 k]),3); "k da polar" n(K.k([2 k]),3); "Eficiência da hélice" n(K.np([2 k]),2); "Índice do tanque de LH₂" n(K.ig([2 k]),2); "Bateria (Wh/kg)" n(K.bat([2 k]),0)]});
-            c.res = ["Folga de massa, " + ["SAF";"LH₂";"híbrida"] + " (kg)" n(U.folga(:,2),0) n(U.folga(:,k),0) repmat("≥ 0",3,1); "Volume do LH₂ (m³)" n(U.volume(2,[2 k]),1) "≤ "+n(V,0)];
+            c.res = ["Folga de massa, " + ["SAF";"LH₂";"híbrida"] + " (kg)" n(U.folga(:,2),0) n(U.folga(:,k),0) repmat("≥ 0",3,1); "Volume do LH₂ (m³)" n(U.volume(2,[2 k]),2) "≤ "+n(V,0)];
             c = fechar(c, U.folga(:,k)', U.volume(2,k));  c.excel = "Folha 6, secção 2";
             c.graf = pares(a3, U.folga(:,2), U.folga(:,k), "central", lower(nm(i)));  C = [C c]; %#ok<AGROW>
         end
@@ -112,7 +112,7 @@ end
         for r = 1:m
             c.res = [c.res; "Folga central, "+junta(a(r))+" (kg)" n([c0(r) c1(r)],0) "≥ 0"; "Folga no adverso, "+junta(a(r))+" (kg)" n([a0(r) a1(r)],0) "≥ 0"];  c.est = [c.est a1_estado([c1(r) a1(r)], mg)];
         end
-        c.res(end+1,:) = ["Volume do LH₂, adverso (m³)" n(vol,1) "≤ "+n(d.m.V_lim,0)];  c.est(end+1) = a1_estado(d.m.V_lim - vol(2), 0.1*d.m.V_lim);
+        c.res(end+1,:) = ["Volume do LH₂, adverso (m³)" n(vol,2) "≤ "+n(d.m.V_lim,0)];  c.est(end+1) = a1_estado(d.m.V_lim - vol(2), 0.1*d.m.V_lim);
         ok = (a1 >= 0 & c1 >= 0)';  ok(2) = ok(2) && vol(2) <= d.m.V_lim;  c.frase = quem(a, ok, "cenário central e no adverso");
     end
 end

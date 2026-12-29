@@ -24,7 +24,7 @@
    "x": 2344,
    "y": 34,
    "width": 708,
-   "height": 4263,
+   "height": 4289,
    "label": ""
   },
   {
@@ -233,7 +233,7 @@
   {
    "id": "n018",
    "type": "text",
-   "text": "## 2.5 Isolamento e integração do tanque\n**Partida:** maior espessura aumenta a massa; menor espessura aumenta a perda de H₂ no solo. Minimiza-se a soma.\n\n| isolamento (mm) | 50 | **100** | 150 | 250 |\n|---|---|---|---|---|\n| espuma + H₂ perdido em 10 h (kg) | 131 | **106** | 118 | 169 |\n| volume no adverso (m³) | 5,9 | **6,8** | 7,8 | 10,0 |\n\nO tanque tem 1,65 m de diâmetro e excede a cabina de 2 das 4 aeronaves representativas. Ajustado, ocupa 4 a 6 filas de bancos: a limitação do LH₂ é **geométrica**.\n\n**Vem de:** 10 h entre abastecer e voar: FlyZero (2022), p. 45. Espuma: Tzoumakis et al. (2024). DLR usa 90 mm (Burschyk et al., 2024). Medidas: Dornier 228, Beechcraft 1900D, L 410 NG e Jetstream 31.",
+   "text": "## 2.5 Isolamento e integração do tanque\n**Partida:** maior espessura aumenta a massa; menor espessura aumenta a perda de H₂ no solo. Minimiza-se a soma.\n\n| isolamento (mm) | 50 | **100** | 150 | 250 |\n|---|---|---|---|---|\n| espuma + H₂ perdido em 10 h (kg) | 131 | **106** | 118 | 169 |\n| volume no adverso (m³) | 5,89 | **6,79** | 7,78 | 10,00 |\n\nO tanque tem 1,65 m de diâmetro e excede a cabina de 2 das 4 aeronaves representativas. Ajustado, ocupa 4 a 6 filas de bancos: a limitação do LH₂ é **geométrica**.\n\n**Vem de:** 10 h entre abastecer e voar: FlyZero (2022), p. 45. Espuma: Tzoumakis et al. (2024). DLR usa 90 mm (Burschyk et al., 2024). Medidas: Dornier 228, Beechcraft 1900D, L 410 NG e Jetstream 31.",
    "x": 1608,
    "y": 2328,
    "width": 640,
@@ -325,18 +325,18 @@
   {
    "id": "n028",
    "type": "text",
-   "text": "## 3.5 Verificação das soluções (descolagem)\n| metal (K), limite 1200 | A | B.i | **B.ii** |\n|---|---|---|---|\n| valores centrais | 1296 | 1150 | **1099** |\n| caso adverso | 1357 | 1243 | **1186** |\n| φ obtida | 0,23 | 0,44 | **0,52** |\n\n$$\\varphi_{min}=\\frac{TIT-T_{lim}}{TIT-T_c}=0{,}37$$\n\n**Critério:** cumprir no **caso adverso** (convecção com erro de 25 % no sentido desfavorável e gás mais quente a meia altura).\n\n**Vem de:** φ exigida no Anexo A1, secção 10. T_lim: Bermperis et al. (2025).",
+   "text": "## 3.5 Verificação das soluções (descolagem)\n| metal (K), limite 1200 | A | B.i | **B.ii** |\n|---|---|---|---|\n| valores centrais | 1296 | 1150 | **1099** |\n| caso adverso | 1357 | 1243 | **1186** |\n| φ obtida | 0,23 | 0,44 | **0,52** |\n\n$$\\varphi_{min}=\\frac{TIT-T_{lim}}{TIT-T_c}=0{,}37$$\n\n**Critério:** cumprir no **caso adverso** (convecção com erro de 25 % no sentido desfavorável e gás mais quente a meia altura).\n\n**Vem de:** φ exigida no Anexo A1, secção 10. T_lim (limite de projeto): Erickson (1996), p. 36; Bermperis et al. (2025) usam 1200 K no estator.",
    "x": 2378,
    "y": 2078,
    "width": 640,
-   "height": 427
+   "height": 453
   },
   {
    "id": "n029",
    "type": "text",
    "text": "## 3.6 Varrimento de TIT e OPR\n**Partida:** para cada par, primeiro o ar mínimo que mantém a pá a 1200 K no caso adverso; em seguida, o consumo.\n\n| c (g/kWh) | OPR 15 | **OPR 20** | OPR 25 | OPR 30 |\n|---|---|---|---|---|\n| 1350 K | 233,6 | 229,0 | 229,1 | 232,0 |\n| **1450 K** | 234,1 | **230,4** | 231,9 | 236,7 |\n| 1550 K | 235,8 | 233,9 | 237,8 | 246,1 |\n| 1650 K | 238,5 | 238,8 | 245,8 | 258,7 |\n\nO aumento da TIT exige mais ar, que não produz trabalho. O aumento do OPR aquece esse ar e reduz a altura das pás do compressor.\n\n**Justificação de 1450 K face a 1350 K:** consumo superior em 0,6 %, mas o motor é 11 % mais pequeno (caudal de ar) e a TIT está na gama dos motores da classe. Sem arrefecimento, o consumo seria equivalente (−0,3 %), com um motor 37 % maior. Os 1550 K do Anexo exigiriam 7,8 % de ar.",
    "x": 2378,
-   "y": 2557,
+   "y": 2583,
    "width": 640,
    "height": 543
   },
@@ -345,7 +345,7 @@
    "type": "text",
    "text": "## 3.7 Sensibilidade dos furos\n| variação | metal (K) |\n|---|---|\n| 8 / 12 furos | 1103 / 1095 |\n| 0,8 / 1,0 mm | 1090 / 1106 |\n| ar 3 % / 6 % | 1137 / 1070 |\n| dia de 35 °C, central / adverso | 1120 / 1200 |\n| 1550 K no adverso | 1256 (não cumpre) |\n| TBC perdido | 1150 |\n| adverso **e** TBC perdido | 1243 (não cumpre; liga: 1323) |",
    "x": 2378,
-   "y": 3152,
+   "y": 3178,
    "width": 640,
    "height": 401
   },
@@ -354,7 +354,7 @@
    "type": "text",
    "text": "## 3.8 Material e verificação do ar\n| | limite (K) | folga no adverso |\n|---|---|---|\n| Inconel 738 | 1253 | 67 K |\n| **CMSX-10** | 1323 | **137 K** |\n| cerâmico SiC/SiC | 1588 | sem pás rotativas em serviço |\n\nAdotam-se 4,4 % do ar; motores reais, no limite inferior: 2,1 a 3,6 %.\n\n**Vem de:** Wang et al. (2020); Carvalho et al. (2026); NASA/TM-2004-213048; Grieb (2004), em Schneider (2025).",
    "x": 2378,
-   "y": 3605,
+   "y": 3631,
    "width": 640,
    "height": 369
   },
@@ -363,7 +363,7 @@
    "type": "text",
    "text": "# Resultado do PC3\n- **Furos retos e TBC**, pá em **CMSX-10**.\n- **TIT 1450 K, OPR 20**, com 4,5 % de ar → entram no ciclo (PC4).\n- O ar de arrefecimento aumenta o consumo em 5,7 %.\n- Limitação: apenas a pá móvel, com temperatura média.",
    "x": 2378,
-   "y": 4026,
+   "y": 4052,
    "width": 640,
    "height": 237,
    "color": "4"
@@ -444,7 +444,7 @@
   {
    "id": "n041",
    "type": "text",
-   "text": "## 4.8 Desempenho\nControlo: resíduo nulo no balanço global de energia.\n\n$$c=\\frac{(1-\\zeta_{ar})f}{w_{eq}}=223{,}4\\ g/kWh$$\n\n$$\\eta_{th}=\\frac{w+F_jV_0}{(1-\\zeta_{ar})f\\,PCI}=37\\ \\% \\qquad \\dot m_{ar}=\\frac{P_{inst}}{w_{TO}}=7{,}5\\ kg/s$$\n\nAnálise fria (ar em todo o motor): 205 g/kWh. A análise quente resulta em mais 9 % e aproxima-se dos motores reais.\n\n**Vem de:** Aulas, p. 99 e 158.",
+   "text": "## 4.8 Desempenho\nControlo: resíduo nulo no balanço global de energia.\n\n$$c=\\frac{(1-\\zeta_{ar})f}{w_{eq}}=223{,}4\\ g/kWh$$\n\n$$\\eta_{th}=\\frac{w+F_jV_0}{(1-\\zeta_{ar})f\\,PCI}=37\\ \\% \\qquad \\dot m_{ar}=\\frac{P_{inst}}{w_{TO}}=7{,}5\\ kg/s$$\n\nAnálise fria (ar em todo o motor): 204,7 g/kWh. A análise quente resulta em mais 9 % e aproxima-se dos motores reais.\n\n**Vem de:** Aulas, p. 99 e 158.",
    "x": 3148,
    "y": 3159,
    "width": 640,
@@ -462,7 +462,7 @@
   {
    "id": "n043",
    "type": "text",
-   "text": "## 4.10 Ligação à missão e verificação\n| Verificação | modelo | referência | diferença |\n|---|---|---|---|\n| Breguet, cruzeiro (kg) | 271 | 267 | 1,7 % |\n| CT7-5 real, descolagem (g/kWh) | 247 | 274 | −10 % |\n| com os dados do CT7-5 | 242 | 274 | −12 % |\n| com os dados do TPE331-15 | 260 | 293 | −11 % |\n| com os dados do TPE331-11 | 263 | 323 | −19 % |\n\n$$m_{Br}=m_0\\left[1-\\exp\\left(-\\frac{R\\,g\\,c}{\\eta_p\\,L/D}\\right)\\right]$$\n\nO ciclo é otimista: com os dados dos motores reais o erro é de 11 a 19 %. Por esse motivo não é utilizado no balanço de massa.\n\n**Vem de:** Strack (1982), NASA TM-82915, tabela 2.",
+   "text": "## 4.10 Ligação à missão e verificação\n| Verificação | modelo | referência | diferença |\n|---|---|---|---|\n| Breguet, cruzeiro (kg) | 271 | 267 | 1,7 % |\n| CT7-5 real, descolagem (g/kWh) | 246,7 | 274,3 | −10 % |\n| com os dados do CT7-5 | 241,9 | 274,3 | −12 % |\n| com os dados do TPE331-15 | 259,7 | 293,2 | −11 % |\n| com os dados do TPE331-11 | 262,6 | 323,0 | −19 % |\n\n$$m_{Br}=m_0\\left[1-\\exp\\left(-\\frac{R\\,g\\,c}{\\eta_p\\,L/D}\\right)\\right]$$\n\nO ciclo é otimista: com os dados dos motores reais o erro é de 11 a 19 %. Por esse motivo não é utilizado no balanço de massa.\n\n**Vem de:** Strack (1982), NASA TM-82915, tabela 2.",
    "x": 3148,
    "y": 4005,
    "width": 640,
@@ -471,7 +471,7 @@
   {
    "id": "n044",
    "type": "text",
-   "text": "## 4.11 Tendências (um parâmetro de cada vez)\n| Aumento de | c (g/kWh) | justificação |\n|---|---|---|\n| η turbina 0,87→0,94 | 232→205 | maior trabalho extraído |\n| η compressor 0,82→0,92 | 245→209 | menor trabalho de compressão |\n| OPR 15→45, η_pc fixo | 231→230 | maior expansão; w diminui |\n| TIT 1350→1550 K, ar fixo | 234→216 | w aumenta; exige mais ar (3.6) |\n| Δp 2→6 % | 221→226 | menor pressão na turbina |\n| PCI 41→44 | 234→218 | mais energia por kg |\n\n**Vem de:** o mesmo ciclo repetido (folha PC4.1). Anexo A1, secção 9.",
+   "text": "## 4.11 Tendências (um parâmetro de cada vez)\n| Aumento de | c (g/kWh) | justificação |\n|---|---|---|\n| η turbina 0,87→0,94 | 231,7→205,4 | maior trabalho extraído |\n| η compressor 0,82→0,92 | 245,0→209,2 | menor trabalho de compressão |\n| OPR 15→45, η_pc fixo | 231,0→230,2 | maior expansão; w diminui |\n| TIT 1350→1550 K, ar fixo | 233,5→216,1 | w aumenta; exige mais ar (3.6) |\n| Δp 2→6 % | 221,0→225,9 | menor pressão na turbina |\n| PCI 41→44 | 234,0→218,4 | mais energia por kg |\n\n**Vem de:** o mesmo ciclo repetido (folha PC4.1). Anexo A1, secção 9.",
    "x": 3148,
    "y": 4555,
    "width": 640,
@@ -610,7 +610,7 @@
   {
    "id": "n059",
    "type": "text",
-   "text": "## 6.2 Três cenários conjuntos\n| parâmetro | favorável | adverso |\n|---|---|---|\n| aeronave | −5 % | +5 % |\n| C_D0 e k | −10 % | +10 % |\n| η_p | 0,90 | 0,78 |\n| η_g tanque | 0,45 | 0,25 |\n| bateria (Wh/kg) | 600 | 300 |\n\n| folga (kg) | fav. | central | adv. |\n|---|---|---|---|\n| **SAF** | 1212 | 729 | **204** |\n| LH₂ | 1310 | 673 | −232 (6,8 m³) |\n| híbrida | 1107 | 508 | −172 |\n\n$$folga=(2436-\\Delta m_{aeronave})-m_{tot}$$\n\n**Vem de:** intervalos do Anexo A1, secções 6, 7 e 12.",
+   "text": "## 6.2 Três cenários conjuntos\n| parâmetro | favorável | adverso |\n|---|---|---|\n| aeronave | −5 % | +5 % |\n| C_D0 e k | −10 % | +10 % |\n| η_p | 0,90 | 0,78 |\n| η_g tanque | 0,45 | 0,25 |\n| bateria (Wh/kg) | 600 | 300 |\n\n| folga (kg) | fav. | central | adv. |\n|---|---|---|---|\n| **SAF** | 1212 | 729 | **204** |\n| LH₂ | 1310 | 673 | −232 (6,79 m³) |\n| híbrida | 1107 | 508 | −172 |\n\n$$folga=(2436-\\Delta m_{aeronave})-m_{tot}$$\n\n**Vem de:** intervalos do Anexo A1, secções 6, 7 e 12.",
    "x": 4688,
    "y": 622,
    "width": 640,
@@ -637,7 +637,7 @@
   {
    "id": "n062",
    "type": "text",
-   "text": "## 6.5 Valores críticos (cenário adverso)\n**Partida:** o valor crítico é o que anula a folga.\n\n$$\\Delta c_{max}=\\frac{folga_{adv}}{m_{comb,adv}}=+22\\ \\% \\qquad \\Delta(kg/kW)_{max}=+19\\ \\%$$\n\n$$\\eta_{p,min}=0{,}71 \\qquad \\eta_{g,min}=0{,}30\\ (LH_2)$$\n\nCom o tanque atual mais favorável (0,20), a folga do LH₂ seria −555 kg: não cumpre.",
+   "text": "## 6.5 Valores críticos (cenário adverso)\n**Partida:** o valor crítico é o que anula a folga.\n\n$$\\Delta c_{max}=\\frac{folga_{adv}}{m_{comb,adv}}=+22\\ \\% \\qquad \\Delta(kg/kW)_{max}=+19\\ \\%$$\n\n$$\\eta_{p,min}=0{,}709 \\qquad \\eta_{g,min}=0{,}305\\ (LH_2)$$\n\nCom o tanque atual mais favorável (0,20), a folga do LH₂ seria −555 kg: não cumpre.",
    "x": 4688,
    "y": 2258,
    "width": 640,
@@ -765,7 +765,7 @@
   {
    "id": "n076",
    "type": "text",
-   "text": "# Recomendação\n## Turbo-hélice a SAF, dois motores\n2148 kW · OPR 20 · TIT 1450 K · furos retos e TBC · 1707 kg · 1,05 m³\n\n**Confiança:** média.\n\n**Fundamento:** única arquitetura que cumpre massa e volume nos cenários central e adverso; tem também a maior pontuação.\n\n**Condições de revisão:** LH₂, se índice do tanque ≥ 0,305 **e** (peso do CO₂ > 14 % ou TRL > 4,9) · SAF, se η_p < 0,71 · consumo +22 % (adverso) · bateria ≥ 1341 Wh/kg (elétrica).",
+   "text": "# Recomendação\n## Turbo-hélice a SAF, dois motores\n2148 kW · OPR 20 · TIT 1450 K · furos retos e TBC · 1707 kg · 1,05 m³\n\n**Confiança:** média.\n\n**Fundamento:** única arquitetura que cumpre massa e volume nos cenários central e adverso; tem também a maior pontuação.\n\n**Condições de revisão:** LH₂, se índice do tanque ≥ 0,305 **e** (peso do CO₂ > 14 % ou TRL > 4,9) · SAF, se η_p < 0,709 · consumo +22 % (adverso) · bateria ≥ 1341 Wh/kg (elétrica).",
    "x": 5458,
    "y": 3966,
    "width": 640,

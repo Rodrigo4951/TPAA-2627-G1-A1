@@ -29,7 +29,7 @@ W.pesos = [p
            [0.8*p(1) p(2:4)]/(0.8*p(1) + sum(p(2:4)))
            [1.2*p(1) p(2:4)]/(1.2*p(1) + sum(p(2:4)))
            pri(1, 0.6); pri(3, 0.6); pri(4, 0.6)
-           [p(1) 0 p(3) p(4)]/(1 - p(2))
+           pri(2, 0)
            0.9*p];
 W.cenarios = ["Base" "Massa × 0,8" "Massa × 1,2" "Prioridade à massa" "Prioridade à maturidade" ...
               "Prioridade à sustentabilidade" "Sem o critério da energia" "Com 10 % para a durabilidade"];
@@ -67,7 +67,9 @@ end
 
 function q = prioridade(p, j, x)
 % Dá o peso x ao critério j e encolhe os outros na mesma proporção
-q = (1-x)*p/(1-p(j));  q(j) = x;
+if p(j) > 1 - 1e-9, q = (1-x)*ones(size(p))/(numel(p)-1);      % os outros estão a zero: repartem por igual
+else, q = (1-x)*p/(1-p(j)); end
+q(j) = x;
 end
 
 function w = limiar_co2(p, nota, dif, nTRL)

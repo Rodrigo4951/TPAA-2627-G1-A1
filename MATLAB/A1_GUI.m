@@ -36,6 +36,7 @@ eA = 1;  sel = cellfun(@(x) x(1), figs);  nG = 1;       % etapa aberta, escolha 
 cen = ones(1,7);  Cn = cell(1,7);                       % cenário escolhido em cada etapa (1: caso base) e cenários já lidos
 letras = ['m' 'a' 't' 'c' 'l' 'u' 'w'];
 livre = P.maximo > P.minimo;  gama = a1_gamas();         % só se varia o que tem gama com fonte
+casas = arrayfun(@casasDe, (1:height(P))');  passos = arrayfun(@passosDe, (1:height(P))');      % casas decimais à vista e do cursor
 iP = find(livre, 1);  idx = [];                         % parâmetro escolhido e lista à vista
 iX = find(strcmp(P.campo, 'c.TIT'));  px = [];  linhas = [];  curva = struct('i', 0, 'x', [], 'Y', {{}}, 'nome', "", 'sel', 0);     % aba Explorar
 
@@ -63,7 +64,7 @@ dg = uidropdown(ge, 'Items', ["Parâmetros com maior efeito nesta figura" grupos
 tp = uitable(ge, 'ColumnName', {'Parâmetro','Valor','Unid.'}, 'RowName', {}, 'ColumnEditable', [false true false], 'ColumnWidth', {'1x', 58, 58}, ...
              'CellEditCallback', @(~,e) editar(e), 'CellSelectionCallback', @(~,e) escolherParametro(e));
 hp = uihtml(ge);
-cs = uislider(ge, 'MajorTicks', [], 'MinorTicks', [], 'ValueChangedFcn', @(s,~) mudar(P.campo{iP}, redondo(s.Value, iP)), 'Tooltip', 'Variar o valor na gama documentada');
+cs = uislider(ge, 'MajorTicks', [], 'MinorTicks', [], 'ValueChangedFcn', @(s,~) moverCursor(s.Value), 'Tooltip', 'Variar o valor na gama documentada');
 
 %% Verificações
 tk = quadro_html(g, @(e) irEtapa(e));  tk.Tooltip = 'Selecionar uma coluna para abrir a etapa correspondente';
@@ -84,7 +85,7 @@ pE = uigridlayout(g, [7 2], 'ColumnWidth', {'1x', 290}, 'RowHeight', {24, 36, 28
 pE.Layout.Row = 4;  pE.Layout.Column = 2;
 go = uigridlayout(pE, [1 2], 'ColumnWidth', {'1x', 22}, 'Padding', 0, 'ColumnSpacing', 4, 'BackgroundColor', 'w');  go.Layout.Column = [1 2];
 to = uilabel(go, 'Text', '', 'FontSize', 15, 'FontWeight', 'bold');
-botaoInfo(go, @() "etapa" + eA);
+botaoInfo(go, @() etapaAberta());
 % Cenários: um botão por cenário analisado no projeto. O primeiro é o caso base
 gs = uigridlayout(pE, [1 9], 'ColumnWidth', [{56} repmat({'1x'}, 1, 8)], 'Padding', 0, 'ColumnSpacing', 5, 'BackgroundColor', 'w');  gs.Layout.Row = 2;  gs.Layout.Column = [1 2];
 uilabel(gs, 'Text', 'Cenário', 'FontWeight', 'bold', 'FontSize', 13);
@@ -159,12 +160,28 @@ if nargout > 0, varargout{1} = fig; end
     end
     function x = ler(q, i), c = split(P.campo{i}, '.');  x = q.(c{1}).(c{2}); end
     function x = dentro(x, i), x = min(max(x, P.minimo(i)), P.maximo(i)); end
-    function x = redondo(x, i)                          % 200 passos entre o mínimo e o máximo
-        s = (P.maximo(i) - P.minimo(i))/200;  n = floor(log10(s));  x = round(x, -n);
+    function moverCursor(x)                             % função com nome: uma função anónima guardaria o parâmetro inicial
+        if x < P.minimo(iP) || x > P.maximo(iP), ficha();  return, end      % valor de outro parâmetro, entretanto trocado
+        mudar(P.campo{iP}, dentro(redondo(x, iP), iP));
+    end
+    function c = etapaAberta(), c = "etapa" + eA; end
+    function x = redondo(x, i), x = round(x, passos(i)); end      % posição do cursor
+    function t = numP(x, i)                             % valor de um parâmetro: as mesmas casas do caso base e da gama; mais só se o valor as tiver
+        if abs(x - round(x, casas(i))) < 1e-9, t = num(x, casas(i));
+        elseif abs(x - round(x, passos(i))) < 1e-9, t = num(x, passos(i)); else, t = num(x, []); end
+    end
+    function n = casasDe(i)                             % as que o valor e os extremos da gama têm; os pesos, sempre duas
+        v = [P.valor(i) P.minimo(i) P.maximo(i)];  n = 2*ismember(P.campo{i}, {'w.massa','w.energia','w.trl','w.co2'});
+        while n < 6 && any(abs(v - round(v, n)) > 1e-9*max(1, abs(v))), n = n + 1; end
+        if ~livre(i), n = min(n, 4); end
+    end
+    function n = passosDe(i)                            % casas do cursor: pelo menos 7 posições na gama, exceto nos inteiros
+        n = casas(i);  if ~livre(i) || any(strcmp(P.campo{i}, {'t.n_furos','w.TRL_saf','w.TRL_lh2','w.TRL_hib'})), return, end
+        while (P.maximo(i) - P.minimo(i))*10^n < 7 - 1e-6, n = n + 1; end
     end
     function marcar()
         x = arrayfun(@(i) ler(d,i), idx);  y = arrayfun(@(i) ler(base,i), idx);
-        tp.Data = [P.nome(idx), cellstr(arrayfun(@(z) num(z,[]), x)), strrep(P.unidade(idx), '-', '')];  removeStyle(tp);
+        tp.Data = [P.nome(idx), cellstr(arrayfun(@numP, x, idx)), strrep(P.unidade(idx), '-', '')];  removeStyle(tp);
         addStyle(tp, uistyle('HorizontalAlignment', 'left'), 'column', 2);
         m = find(x ~= y);  if ~isempty(m), addStyle(tp, uistyle('BackgroundColor', cor.mudou, 'FontWeight', 'bold'), 'row', m); end
         m = find(~livre(idx));  if ~isempty(m), addStyle(tp, uistyle('FontColor', [.5 .5 .5], 'FontAngle', 'italic'), 'row', m); end
@@ -190,9 +207,9 @@ if nargout > 0, varargout{1} = fig; end
         fixo = "";  if ~livre(i), fixo = "<p><b>Parâmetro fixo.</b> " + gama(P.campo{i}).origem + "</p>"; end
         L_ = a1_lacunas(P.campo{i});  usa = "";  c_ = split(P.campo{i}, '.');  if isfield(R, 'lig') && ismember(P.campo{i}, {'t.zeta','c.npc','a.c_cr','a.f_H2','a.ig'}) && abs(R.d.(c_{1}).(c_{2}) - ler(d,i)) > 1e-9
             usa = linha("Valor efetivo", num(R.d.(c_{1}).(c_{2}), 4) + u + ", por acoplamento com os parâmetros alterados"); end
-        de = "";  if livre(i), de = linha("Gama", num(P.minimo(i),[]) + " a " + num(P.maximo(i),[]) + u) + linha("Fonte da gama", gama(P.campo{i}).origem); end
+        de = "";  if livre(i), de = linha("Gama", numP(P.minimo(i),i) + " a " + numP(P.maximo(i),i) + u) + linha("Fonte da gama", gama(P.campo{i}).origem); end
         falta = "";  if height(L_) > 0 && livre(i), falta = linha("Sem relação documentada", "Efeito em: " + lower(join(string(L_.resultado), "; ")) + "."); end
-        t = pagina("<h4>" + P.nome{i} + "</h4>" + fixo + "<p>" + descr(P.campo{i}) + "</p><table>" + usa + linha("Caso base", num(ler(base,i),[]) + u) + ...
+        t = pagina("<h4>" + P.nome{i} + "</h4>" + fixo + "<p>" + descr(P.campo{i}) + "</p><table>" + usa + linha("Caso base", numP(ler(base,i),i) + u) + ...
             de + linha("Fonte do valor", f) + falta + onde + "</table>");
     end
     function escolherParametro(e)
@@ -208,7 +225,7 @@ if nargout > 0, varargout{1} = fig; end
         ok = false;  i = find(strcmp(P.campo, campo));
         if ~livre(i), marcar();  uialert(fig, gama(campo).origem, 'Parâmetro fixo', 'Icon', 'info'); return, end
         if x < P.minimo(i) - 1e-12 || x > P.maximo(i) + 1e-12
-            marcar();  uialert(fig, "Gama documentada: " + num(P.minimo(i),[]) + " a " + num(P.maximo(i),[]) + ". Fonte: " + gama(campo).origem + ".", 'Valor fora da gama', 'Icon', 'warning'); return
+            marcar();  uialert(fig, "Gama documentada: " + numP(P.minimo(i),i) + " a " + numP(P.maximo(i),i) + ". Fonte: " + gama(campo).origem + ".", 'Valor fora da gama', 'Icon', 'warning'); return
         end
         antes = d;  c = split(campo, '.');  d.(c{1}).(c{2}) = x;
         try
@@ -499,7 +516,7 @@ if nargout > 0, varargout{1} = fig; end
                     bloco("Análise", "Os parâmetros mais críticos são o TRL do LH₂, o peso do CO₂, a temperatura do metal da pá e a potência com um motor inoperativo.") + ...
                     bloco("Limitações", "Cada folga admite que os restantes parâmetros se mantêm constantes. O LH₂ só pode ser recomendado se também cumprir o limite de massa no cenário adverso.");
             case "cores", t = valoresFixos() + bloco("Código de cores", "Verde: cumpre. Vermelho: não cumpre. Amarelo: cumpre com folga inferior a:") + "<table>" + ...
-                    linha("Massa", "10 % da massa disponível (" + num(mg.massa,0) + " kg)") + linha("Volume", "10 % do limite (" + num(mg.vol,1) + " m³)") + linha("Potência", "5 % da exigida") + ...
+                    linha("Massa", "10 % da massa disponível (" + num(mg.massa,0) + " kg)") + linha("Volume", "10 % do limite (" + num(mg.vol,2) + " m³)") + linha("Potência", "5 % da exigida") + ...
                     linha("Metal da pá", "25 K") + linha("Pontuação", "0,05 pontos") + linha("Pesos", "5 pontos percentuais") + linha("TRL", "1 nível") + linha("Eficiência da hélice", "0,05") + "</table>" + ...
                     bloco("Cores nos gráficos", "Cada cor representa sempre a mesma grandeza, na interface e no Excel. O tom claro identifica a segunda condição, por exemplo o caso adverso.") + "<table>" + ...
                     cx(cor.saf, "SAF") + cx(cor.lh2, "LH₂") + cx(cor.hib, "Híbrida") + cx(cor.motor, "Motor do projeto: potência, energia, combustível e consumo") + cx(cor.real, "Motores reais, massa da turbina e critério da massa") + ...
@@ -569,7 +586,7 @@ if nargout > 0, varargout{1} = fig; end
         c_ = char(P.campo{iX});  x1.Value = find(letras == c_(1));  k_ = find(startsWith(string(P.campo), c_(1) + "."));  k_ = [k_(livre(k_)); k_(~livre(k_))];
         n_ = string(P.nome(k_));  n_(~livre(k_)) = n_(~livre(k_)) + "  (fixo)";  x2.Items = n_;  x2.ItemsData = k_;  x2.Value = iX;
         u_ = P.unidade{iX};  if u_ == "-", u_ = ''; end, x4.Text = u_;  px = pontos(iX);
-        x6.Text = num(P.minimo(iX), []);  x8.Text = num(P.maximo(iX), []);  if ~livre(iX), x6.Text = "";  x8.Text = ""; end
+        x3.ValueDisplayFormat = "%." + passos(iX) + "f";  x6.Text = numP(P.minimo(iX), iX);  x8.Text = numP(P.maximo(iX), iX);  if ~livre(iX), x6.Text = "";  x8.Text = ""; end
         x7.MajorTicks = [];  x7.Limits = limites(iX);  if livre(iX), x7.MajorTicks = px;  x7.MajorTickLabels = {}; end
         porValor(ler(d, iX));  x3.Enable = livre(iX);  x7.Visible = livre(iX);  x5.Enable = livre(iX);
         hx.HTMLSource = fichaHTML(iX);  if curva.i ~= iX, curva.i = 0;  d2.Value = 0; end
@@ -578,13 +595,13 @@ if nargout > 0, varargout{1} = fig; end
     function p = pontos(i)                              % 13 pontos na gama, com o valor do projeto incluído; inteiros quando é o caso
         p = linspace(P.minimo(i), P.maximo(i), 13);  if ~livre(i), return, end
         if any(strcmp(P.campo{i}, {'t.n_furos','w.TRL_saf','w.TRL_lh2','w.TRL_hib'})), p = ceil(P.minimo(i)):floor(P.maximo(i)); end
-        [~, k_] = min(abs(p - ler(base, i)));  p(k_) = ler(base, i);
+        p = unique(min(max(round(p, passos(i)), P.minimo(i)), P.maximo(i)));  [~, k_] = min(abs(p - ler(base, i)));  p(k_) = ler(base, i);
     end
     function x = pontoPerto(x), [~, k_] = min(abs(px - x));  x = px(k_); end
     function porValor(x), x3.Value = x;  x7.Value = noCursor(x, iX); end
     function correr()
         if x3.Value < P.minimo(iX) || x3.Value > P.maximo(iX)
-            uialert(fig, "Gama documentada: " + num(P.minimo(iX),[]) + " a " + num(P.maximo(iX),[]) + ".", 'Valor inválido', 'Icon', 'warning');  porValor(ler(d, iX));  return
+            uialert(fig, "Gama documentada: " + numP(P.minimo(iX),iX) + " a " + numP(P.maximo(iX),iX) + ".", 'Valor inválido', 'Icon', 'warning');  porValor(ler(d, iX));  return
         end
         fig.Pointer = 'watch';  x5.Text = 'A calcular…';  drawnow;  limpo = onCleanup(@() pronto());
         d2.Value = 0;  curva = struct('i', 0, 'x', [], 'Y', {{}}, 'nome', "", 'sel', curva.sel);
@@ -606,7 +623,7 @@ if nargout > 0, varargout{1} = fig; end
         if i2 > 0
             fig.Pointer = 'watch';  drawnow;  limpo = onCleanup(@() pronto());  c_ = split(P.campo{i2}, '.');  v_ = unique([P.minimo(i2) ler(d,i2) P.maximo(i2)]);  Y = cell(1, numel(v_));
             for k_ = 1:numel(v_), q = d;  q.(c_{1}).(c_{2}) = v_(k_);  Y{k_} = percorrer(q, curva.x); end
-            curva.Y = Y;  curva.nome = arrayfun(@(z) num(z,[]), v_) + " " + strrep(P.unidade{i2}, '-', '');
+            curva.Y = Y;  curva.nome = arrayfun(@(z) numP(z,i2), v_) + " " + strrep(P.unidade{i2}, '-', '');
         end
         desenharCurva();
     end
@@ -640,7 +657,7 @@ if nargout > 0, varargout{1} = fig; end
         for j_ = 1:3, m = est(est(:,2) == j_, 1);  e_(m, cl_(j_)) = cd(j_); end
         mostrarHTML(tx, {quadro_bloco(["Resultado" "Base" "Ensaio" "Diferença" "%"], D, 'est', e_, 'larg', ["" "68px" "68px" "104px" "56px"], 'grupo', cb, 'clique', true, 'cls', "p")});
         % O que está em ensaio
-        A = cell(0,3);  for j_ = 1:height(P), x = ler(d,j_);  y = ler(base,j_);  if x ~= y, A(end+1,:) = {P.nome{j_}, char(num(y,[])), char(num(x,[]))}; end, end %#ok<AGROW>
+        A = cell(0,3);  for j_ = 1:height(P), x = ler(d,j_);  y = ler(base,j_);  if x ~= y, A(end+1,:) = {P.nome{j_}, char(numP(y,j_)), char(numP(x,j_))}; end, end %#ok<AGROW>
         DA = A;  mostrarHTML(ta, {quadro_bloco(["Parâmetro" "Base" "Ensaio"], A, 'larg', ["" "64px" "64px"], 'cls', "p")});  bL.Enable = ~isempty(A);
         % Uma frase com o essencial
         if ~livre(iX), sx.Text = "Parâmetro fixo. " + gama(P.campo{iX}).origem;

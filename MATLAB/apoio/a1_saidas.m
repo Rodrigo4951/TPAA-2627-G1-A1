@@ -19,11 +19,11 @@ L = {
 1 'Hélice: eficiência máxima teórica'            ''       3  1 NaN  H.maxima(1)
 1 'Hélice: Mach na ponta da pá'                  ''       3 -1 1    H.mach(1)
 2 'Consumo adotado na missão'            'g/kWh'  1 -1 NaN  d.a.c_cr*k
-2 'Combustível SAF'                              'kg'     1 -1 NaN  A.comb(1)
-2 'Hidrogénio (LH₂)'                             'kg'     1 -1 NaN  A.comb(2)
-2 'Massa dos motores'                            'kg'     1 -1 NaN  A.turb(1)
-2 'Massa da instalação'                          'kg'     1 -1 NaN  A.inst(1)
-2 'Tanque de LH₂: massa'                         'kg'     1 -1 NaN  A.tanque(2)
+2 'Combustível SAF'                              'kg'     0 -1 NaN  A.comb(1)
+2 'Hidrogénio (LH₂)'                             'kg'     0 -1 NaN  A.comb(2)
+2 'Massa dos motores'                            'kg'     0 -1 NaN  A.turb(1)
+2 'Massa da instalação'                          'kg'     0 -1 NaN  A.inst(1)
+2 'Tanque de LH₂: massa'                         'kg'     0 -1 NaN  A.tanque(2)
 2 'Tanque de LH₂: índice gravimétrico'           ''       3  1 NaN  d.a.ig
 2 'Tanque de LH₂: volume'                        'm³'     2 -1 d.m.V_lim A.volume(2)
 2 'Tanque de LH₂: diâmetro'                      'm'      2 -1 NaN  A.tq.De
@@ -33,28 +33,28 @@ L = {
 2 'Tanque de LH₂: filas de bancos ocupadas'    'filas'  1 -1 NaN  max(F.filas)
 2 'Volume dos depósitos de SAF'                  'm³'     2 -1 d.m.V_lim A.volume(1)
 2 'Massa da híbrida'                             'kg'     0 -1 lim  A.total(3)
-2 'Bateria da híbrida'                           'kg'     1 -1 NaN  A.bat(3)
+2 'Bateria da híbrida'                           'kg'     0 -1 NaN  A.bat(3)
 2 'Volume da híbrida'                            'm³'     2 -1 d.m.V_lim A.volume(3)
 2 'Massa da elétrica'                            'kg'     0 -1 lim  A.total(4)
 2 'Bateria mínima para viabilizar a elétrica'         'Wh/kg'  0 -1 NaN  A.pack_min_e
 2 'LH₂ com pilha de combustível: massa'          'kg'     0 -1 lim  A.pilha.total(3)
 2 'LH₂ com a melhor pilha do Anexo: massa'       'kg'     0 -1 lim  A.pilha.total(4)
-3 'Ar mínimo de arrefecimento'                 '%'      2 -1 NaN  100*R.lig.z_min
-3 'Ar de arrefecimento adotado'                    '%'      2 -1 NaN  100*d.t.zeta
+3 'Ar mínimo de arrefecimento'                 '%'      1 -1 NaN  100*R.lig.z_min
+3 'Ar de arrefecimento adotado'                    '%'      1 -1 NaN  100*d.t.zeta
 3 'Temperatura do ar de arrefecimento'           'K'      0 -1 NaN  Q.Tc(2)
 3 'Metal da pá, valores centrais'                'K'      0 -1 d.t.T_lim Q.Tm(3)
 3 'Metal da pá, caso adverso'                    'K'      0 -1 d.t.T_lim Q.Tm_adv(3)
 3 'Metal da pá sem revestimento, caso adverso'   'K'      0 -1 d.t.T_lim Q.Tm_adv(2)
 3 'Superfície do revestimento (TBC)'             'K'      0 -1 d.t.T_tbc Q.Ts
 3 'Folga até ao limite do revestimento (TBC)'   'K'      0  1 0    d.t.T_tbc - Q.Ts
-3 'Eficácia de arrefecimento obtida'             ''       3  1 NaN  Q.phi(3)
-3 'Eficácia de arrefecimento mínima'             ''       3 -1 NaN  Q.phi_min(2)
+3 'Eficácia de arrefecimento obtida'             ''       2  1 NaN  Q.phi(3)
+3 'Eficácia de arrefecimento mínima'             ''       2 -1 NaN  Q.phi_min(2)
 3 'Altura da pá da turbina'                      'mm'     1  1 NaN  Q.to.altura
 3 'Metal entre furos'                            'mm'     2  1 NaN  Q.entre
 3 'Folga até ao limite da liga (CMSX-10)'       'K'      0  1 0    Q.mat.margem_adv(2)
 3 'Folga até ao limite do Inconel 738'          'K'      0  1 0    Q.mat.margem_adv(1)
 3 'Folga até ao limite do SiC/SiC'              'K'      0  1 0    Q.mat.margem_adv(3)
-3 'Ar do rotor: desvio face a motores reais'             '%'      0  0 NaN  100*R.Q.dif(1)
+3 'Ar do rotor: desvio face a motores reais'             '%'      1  0 NaN  100*R.Q.dif(1)
 4 'Consumo do ciclo em cruzeiro'                 'g/kWh'  1 -1 NaN  C.cr.c
 4 'Consumo do ciclo na descolagem'               'g/kWh'  1 -1 NaN  C.to.c
 4 'Consumo do ciclo à carga de cruzeiro'         'g/kWh'  1 -1 NaN  K.c
@@ -111,7 +111,7 @@ L = {
 7 'CO₂e por missão, LH₂'                         'kg'     0 -1 NaN  W.CO2(2)
 7 'Peso do CO₂ para pontuação igual'      '%'      1  0 NaN  100*W.peso_troca
 7 'Idem, com os valores máximos de CO₂e'       '%'      1  0 NaN  100*W.co2_int(2,end)
-7 'TRL do LH₂ para pontuação igual'              ''       2  0 NaN  W.TRL_min
+7 'TRL do LH₂ para pontuação igual'              ''       1  0 NaN  W.TRL_min
 7 'Casos em que a SAF é selecionada'  'de 512' 0  0 NaN  sum(J.ganha(1:4))
 7 'Domínio de pesos favorável à SAF' '%'      1  0 NaN  100*O.dominio(1)
 7 'Métodos de agregação favoráveis à SAF'         'de 5'   0  0 NaN  sum(N.melhor == "SAF")

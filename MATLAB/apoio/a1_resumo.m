@@ -9,7 +9,7 @@ L = {
 'Potência: menor folga verificada'          100*min(V.folga)   '%'      'PC1'  1   1
 'Combustível SAF'                           A.comb(1)          'kg'     'PC2'  0  -1
 'Massa da elétrica'                         A.total(4)         'kg'     'PC2'  0  -1
-'Eficácia mínima de arrefecimento'          Tt.phi_min(2)      '-'      'PC3'  3  -1
+'Eficácia mínima de arrefecimento'          Tt.phi_min(2)      '-'      'PC3'  2  -1
 'Ar de arrefecimento (furos retos e TBC)'   100*R.d.t.zeta     '%'      'PC3'  1  -1
 'Metal da pá, caso adverso'                 Tt.Tm_adv(3)       'K'      'PC3'  0  -1
 'Consumo do ciclo em cruzeiro'              C.cr.c             'g/kWh'  'PC4'  1  -1

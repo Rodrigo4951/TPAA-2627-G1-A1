@@ -56,7 +56,7 @@ switch n
         x = [S.fq(1,13) C.to.c S.fq(4,13) d.c.c_real];
         b = barh(ax, 1:4, x, 0.6, 'FaceColor', 'flat', 'EdgeColor', bo);  b.CData = [cor.motor_c; cor.motor; cor.motor_cc; cor.real];
         ax.YDir = 'reverse';  yticks(ax, 1:4);  yticklabels(ax, {'Análise fria','Análise quente (adotada)','Modelo com dados do CT7-5','CT7-5 real'});
-        text(ax, x+3, 1:4, string(round(x)), 'FontSize', 11, 'Color', tinta);  xlabel(ax, 'Consumo na descolagem (g/kWh)');  xlim(ax, [0 1.15*max(x)]);
+        text(ax, x+3, 1:4, strrep(compose("%.1f", x), '.', ','), 'FontSize', 11, 'Color', tinta);  xlabel(ax, 'Consumo na descolagem (g/kWh)');  xlim(ax, [0 1.15*max(x)]);
         L = "Consumo do ciclo " + f0(-100*C.d_real) + " % inferior ao do CT7-5 real.|Com os dados do CT7-5, a diferença é de " + f0(-100*S.d_ref) + " % e corresponde ao erro do modelo.";
     case 7
         g = U.reta;  xx = [450 1600];
@@ -103,7 +103,7 @@ switch n
         b = bar(ax, 1:3, x, 0.6, 'stacked', 'EdgeColor', bo);  cc = [cor.real; cor.motor; cor.trl; cor.co2];  tc = [tinta; 1 1 1; tinta; 1 1 1];
         for i = 1:4
             b(i).FaceColor = cc(i,:);
-            text(ax, 1:3, b(i).YEndPoints - x(:,i)'/2, strrep(compose("%.2f", x(:,i)'), '.', ','), 'HorizontalAlignment', 'center', 'FontSize', 10, 'Color', tc(i,:));
+            text(ax, 1:3, b(i).YEndPoints - x(:,i)'/2, strrep(compose("%.3f", x(:,i)'), '.', ','), 'HorizontalAlignment', 'center', 'FontSize', 10, 'Color', tc(i,:));
         end
         rotulo(1:3, W.pont(1,:), strrep(compose("%.3f", W.pont(1,:)), '.', ','));
         categorias(W.nomes);  ylabel(ax, 'Pontuação');  ylim(ax, [0 1.15]);
@@ -146,7 +146,7 @@ switch n
         ct = jsondecode(fileread(fullfile(fileparts(mfilename('fullpath')), '..', 'dados', 'cantera.json')));
         X = R.X;  y = [X.tabela(:,1:2); ct.consumo_cruzeiro ct.consumo_descolagem];
         b = bar(ax, 1:2, y', 0.8, 'EdgeColor', bo);  cc = [cor.motor_c; cor.motor; cor.cpv; cor.cantera];
-        for i = 1:4, b(i).FaceColor = cc(i,:);  rotulo(b(i).XEndPoints, y(i,:), strrep(compose("%.0f", y(i,:)), '.', ',')); end
+        for i = 1:4, b(i).FaceColor = cc(i,:);  rotulo(b(i).XEndPoints, y(i,:), strrep(compose("%.1f", y(i,:)), '.', ',')); end
         h = plot(ax, [1.6 2.4], d.c.c_real*[1 1], '--', 'Color', cor.real, 'LineWidth', 2.5);
         categorias(["Cruzeiro" "Descolagem"]);  ylabel(ax, 'Consumo do ciclo (g/kWh)');  ylim(ax, [0 1.3*d.c.c_real]);
         legend(ax, [b h], {'Análise fria','Análise quente (adotada)','cp variável','Cantera (caso base)','CT7-5 real'}, 'Location', 'northwest', 'Box', 'on', 'Color', 'w', 'EdgeColor', [.7 .7 .7]);
@@ -187,7 +187,7 @@ switch n
     case 23
         F = R.F;  k = numel(F.nomes);
         b = bar(ax, 1:k, F.volume, 0.75, 'EdgeColor', bo);  b(1).FaceColor = cor.lh2;  b(2).FaceColor = cor.lh2_c;
-        for i = 1:2, rotulo(b(i).XEndPoints, F.volume(:,i)', strrep(compose("%.1f", F.volume(:,i)'), '.', ',')); end
+        for i = 1:2, rotulo(b(i).XEndPoints, F.volume(:,i)', strrep(compose("%.2f", F.volume(:,i)'), '.', ',')); end
         h = yline(ax, d.m.V_lim, '--', 'Color', cor.lim, 'LineWidth', 2);
         categorias(F.nomes + " (" + strrep(compose("%.2f", F.D_max), '.', ',') + " m)");
         ylabel(ax, 'Volume do tanque ajustado (m³)');  ylim(ax, [0 1.3*max([F.volume(:); d.m.V_lim])]);  faixas(d.m.V_lim, -1, 0.1*d.m.V_lim);
