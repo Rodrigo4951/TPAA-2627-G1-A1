@@ -54,7 +54,7 @@ switch etapa
             c.graf = struct('tipo','lista', 'nomes',vertcat(L{:,1}), 'x',x(:,1), 'lim',re, 'nomeLim',"PT6A-67D real", 'eixo',"Consumo em cruzeiro (g/kWh)", 'casas',1);
             C = [C c]; %#ok<AGROW>
         end
-    case 6                                                      % PC6, secções 2, 11 e 17: folgas de massa
+    case 6                                                      % PC6, secções 2, 11, 17 e 21: folgas de massa
         U = R.U;  K = R.K;  G = R.G;  V = d.m.V_lim;  a3 = ["SAF" "LH₂" "Híbrida"];
         C = base({"Central" "Cenário central" "" strings(0,3)});
         nm = ["Favorável" "Adverso"];  j = [1 3];
@@ -73,7 +73,10 @@ switch etapa
                 ["Motor: kg/kW face ao PT6A-67D" n(G.kgkW([1 k]),2); "Motor: consumo face ao PT6A-67D" n(G.consumo([1 k]),2); "Índice do tanque, central / adverso" n(G.ig(1,[1 k]),2)+" / "+n(G.ig(2,[1 k]),2); "Bateria (Wh/kg), central / adverso" n(G.bat(1,[1 k]),0)+" / "+n(G.bat(2,[1 k]),0); "Motor elétrico (kW/kg)" n(G.p_mot([1 k]),1)]});  c.muda = c.muda(c.muda(:,2) ~= c.muda(:,3),:);
             ce = [G.saf(1,:); G.lh2(1,:); G.hib(1,:)];  ad = [G.saf(2,:); G.lh2(2,:); G.hib(2,:)];
             c = datas(c, a3, ce(:,1), ce(:,k), ad(:,1), ad(:,k), G.vol([1 k]));
-            c.excel = "Folha 6, secção 17";  c.graf = pares(a3, ad(:,1), ad(:,k), "projeto, adverso", lower(nm(i)) + ", adverso");  C = [C c]; %#ok<AGROW>
+            c.res = [c.res; "Pontuação, " + ["SAF";"LH₂";"híbrida"] n(G.pont(:,[1 k]),3) repmat("–",3,1); "Arquitetura recomendada" G.escolha([1 k]) "–"
+                     "TRL do LH₂ para pontuação igual à da SAF" n(G.TRL_min([1 k]),1) "–"];  c.est = [c.est zeros(1,5)];
+            c.frase = c.frase + " Arquitetura recomendada: " + G.escolha(k) + ".";
+            c.excel = "Folha 6, secções 17 e 21";  c.graf = pares(a3, ad(:,1), ad(:,k), "projeto, adverso", lower(nm(i)) + ", adverso");  C = [C c]; %#ok<AGROW>
         end
         nm = ["Motor CT7-5A2" "Perdas de instalação"];  ti = ["Motor de referência CT7-5A2" "PT6A-67D com perdas de instalação"];
         pq = ["Substitui a massa e o consumo específicos do PT6A-67D pelos do CT7-5A2, com pás arrefecidas. Verifica se a decisão depende do motor de referência." "Mesmo motor, com o consumo publicado para a mesma aeronave, incluindo as perdas de instalação (Pham et al. [82])."];

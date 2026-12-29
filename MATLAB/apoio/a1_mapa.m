@@ -184,6 +184,7 @@ poe('A188:A191',W.trl_x'); poe('B188:B191',W.trl_limiar'); poe('C188:C191',W.trl
 
 g = R.G;  poe('B206:D207',[g.kgkW; g.consumo]); poe('B208:D209',g.ig); poe('B210:D211',g.bat); poe('B212:D212',g.p_mot);
 poe('B213:D220',[g.saf; g.lh2; g.vol; g.hib; g.ele]); poe('B221:D221',g.cumprem);
+poe('B263:D271',[g.m_desc; g.E_in; g.pont]); poe('B272:D272',g.escolha); poe('B273:D273',g.TRL_min);
 
 F = 'PC6_fatorial';
 poe('A5:A132',(1:128)'); poe('B5:H132',f.X); poe('I5:M132',[f.kappa f.saf f.lh2 f.V f.V250]); poe('N5:O132',f.prev); poe('P3:W3',R.J.fixa); poe('P5:W132',R.J.dif);

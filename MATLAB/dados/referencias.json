@@ -997,5 +997,50 @@
 "publicacao": "SRS-TSD-002, rev. 1",
 "ligacao": "www.srs.aero/wordpress/wp-content/uploads/2009/03/srs-tsd-002-rev-1-pw120a-sfc-analysis.pdf",
 "aplicacao": "Avião ou motor maior"
+},
+{
+"n": 112,
+"autores": "IEA",
+"ano": "2026",
+"titulo": "ETP Clean Energy Technology Guide",
+"publicacao": "Agência Internacional da Energia, base de dados, versão de 24/07/2026",
+"ligacao": "www.iea.org/data-and-statistics/data-tools/etp-clean-energy-technology-guide",
+"aplicacao": "Avião ou motor maior"
+},
+{
+"n": 113,
+"autores": "Comissão Europeia",
+"ano": "2025",
+"titulo": "Demonstrator of an Electrified Modern Efficient Transport Regional Aircraft (DEMETRA)",
+"publicacao": "CORDIS, projeto 101256955, 2026 a 2030",
+"ligacao": "cordis.europa.eu/project/id/101256955",
+"aplicacao": "Avião ou motor maior"
+},
+{
+"n": 114,
+"autores": "Jorgensen, M.; Finazzo, T.",
+"ano": "2025",
+"titulo": "Electrified Powertrain Flight Demonstration (EPFD) Project Executive Summary",
+"publicacao": "NASA, NP-2025-08-105-LaRC",
+"ligacao": "ntrs.nasa.gov/citations/20250008745",
+"aplicacao": "Avião ou motor maior"
+},
+{
+"n": 115,
+"autores": "NASA",
+"ano": "s.d.",
+"titulo": "Technology Readiness Level Definitions",
+"publicacao": "National Aeronautics and Space Administration",
+"ligacao": "www.nasa.gov/wp-content/uploads/2017/12/458490main_trl_definitions.pdf",
+"aplicacao": "Geral (física ou método)"
+},
+{
+"n": 116,
+"autores": "Ampaire",
+"ano": "s.d.",
+"titulo": "Electric EEL",
+"publicacao": "Página do fabricante",
+"ligacao": "www.ampaire.com/vehicles/electric-eel-aircraft",
+"aplicacao": "Fora da classe"
 }
 ]

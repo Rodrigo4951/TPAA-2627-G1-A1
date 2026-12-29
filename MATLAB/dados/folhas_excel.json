@@ -2152,17 +2152,17 @@
 [
 "T||Turbo-hélice SAF",
 "T||9 / 7",
-"T||Motores em serviço; mistura até 50 % [18]. 100 % SAF: voos de ensaio da ATR em 2022 [24]"
+"T||Motores em serviço; mistura até 50 % [18]. 100 % SAF: voos de ensaio da ATR em 2022 [24]. Nenhuma fonte consultada atribui um TRL à utilização a 100 %: o 7 corresponde à definição da NASA, protótipo do sistema demonstrado em ambiente operacional [115]. O nível 8 exige o sistema final qualificado, e falta a norma para 100 %. A IEA indica TRL 9 para a produção por HEFA, que avalia o combustível e não a sua utilização a 100 % [112]"
 ],
 [
 "T||LH₂",
 "C|General|PC2!B76",
-"T||DLR, fev/2026: sistema de alimentação de LH₂ para turbina aeronáutica testado em laboratório, TRL 4 [25]. Clean Aviation: TRL 4 a 5 na fase 1 e 6 na fase 2 (SRIA [26]). Turbo-hélice a H₂ da classe de 1 MW: voo não tripulado de 16 min em abril de 2026 (AECC [27]); as fontes não indicam se o H₂ era líquido. Dornier 228 da ZeroAvia (19 lugares): voo de 10 min em janeiro de 2023, com pilha de combustível e H₂ gasoso num só lado [106]; não demonstra LH₂ nem turbina a H₂. A aula de 22/10, diapositivo 22, indica TRL 5 a 6 para aeronaves a H₂ em geral; mantém-se 4, do sistema de LH₂ ensaiado. Limiar na PC7, secção 8"
+"T||DLR, fev/2026: sistema de alimentação de LH₂ para turbina aeronáutica testado em laboratório, TRL 4 [25]. Clean Aviation: TRL 4 a 5 na fase 1 e 6 na fase 2 (SRIA [26]). Turbo-hélice a H₂ da classe de 1 MW: voo não tripulado de 16 min em abril de 2026 (AECC [27]); as fontes não indicam se o H₂ era líquido. Dornier 228 da ZeroAvia (19 lugares): voo de 10 min em janeiro de 2023, com pilha de combustível e H₂ gasoso num só lado [106]; não demonstra LH₂ nem turbina a H₂. A aula de 22/10, diapositivo 22, indica TRL 5 a 6 para aeronaves a H₂ em geral; a IEA indica 5 para a aeronave regional a H₂ e para o tanque de LH₂, e 6 para a combustão direta numa turbina [112]. Mantém-se 4, do sistema de LH₂ para turbina ensaiado [25]. Efeito do TRL 5: PC6, secção 18, e PC7, secção 8"
 ],
 [
 "T||Híbrida",
 "C|General|PC2!B77",
-"T||RTX: ensaio em terra iniciado em 21/07/2026, voo previsto em 2027 [28]"
+"T||RTX: ensaio em terra iniciado em 21/07/2026, voo previsto em 2027 [28]. A IEA indica TRL 5 para a híbrida regional [112]. O TRL 6 é ainda uma meta: até 2030 no projeto DEMETRA [113] e nos sistemas da classe de 1 MW da NASA [114]. A aula de 22/10, diapositivo 22, indica TRL 6 a 7, com o exemplo do Ampaire EEL, um Cessna 337 de 3 passageiros [116], fora da classe do projeto; mantém-se 5"
 ],
 [
 "T||Elétrica",
@@ -19024,7 +19024,7 @@
 "V||",
 "V||",
 "V||",
-"E||PC6!E222§junta(\"O projeto utiliza dados atuais para a tecnologia existente e hipóteses de 2040 para a restante, o que favorece as alternativas. A SAF tem \",se(e_(v(\"PC6!B214\")>maximo(v(\"PC6!B216\"),v(\"PC6!B219\")),v(\"PC6!C214\")>maximo(v(\"PC6!C216\"),v(\"PC6!C219\")),v(\"PC6!D214\")>maximo(v(\"PC6!D216\"),v(\"PC6!D219\"))),\"a maior folga no adverso em qualquer dos horizontes\",\"a maior folga apenas em alguns horizontes\"))"
+"E||PC6!E222§junta(\"O projeto utiliza dados atuais para a tecnologia existente e hipóteses de 2040 para a restante, o que favorece as alternativas. A SAF tem \",se(e_(v(\"PC6!B214\")>maximo(v(\"PC6!B216\"),v(\"PC6!B219\")),v(\"PC6!C214\")>maximo(v(\"PC6!C216\"),v(\"PC6!C219\")),v(\"PC6!D214\")>maximo(v(\"PC6!D216\"),v(\"PC6!D219\"))),\"a maior folga no adverso em qualquer dos horizontes\",\"a maior folga apenas em alguns horizontes\"),\". Pontuação por horizonte: secção 21\")"
 ]
 ]
 },
@@ -19263,6 +19263,104 @@
 "V||",
 "V||",
 "T||S* compara respostas relativas de dados com unidades diferentes: S* = −1 significa que +1 % no dado reduz o resultado em 1 %. É local e não mede a importância: esta depende também da amplitude do intervalo (secções 4, 5 e 8). A igualdade entre os dois passos confirma a derivada"
+]
+]
+},
+{
+"folha": "PC6",
+"titulo": "21. Pontuação por horizonte tecnológico, com os pesos e o TRL da PC7",
+"gama": "A262:E274",
+"linhas": [
+[
+"T||Grandeza",
+"T||Projeto",
+"T||Tecnologia atual",
+"T||Tecnologia de 2040",
+"T||Notas"
+],
+[
+"T||SAF: massa à descolagem com margem (kg)",
+"C|0|PC6!B263",
+"C|0|PC6!C263",
+"C|0|PC6!D263",
+"T||Massa da PC7, secção 2, corrigida pela diferença de folga no central (secção 17)"
+],
+[
+"T||LH₂: massa à descolagem com margem (kg)",
+"C|0|PC6!B264",
+"C|0|PC6!C264",
+"C|0|PC6!D264",
+"V||"
+],
+[
+"T||Híbrida: massa à descolagem com margem (kg)",
+"C|0|PC6!B265",
+"C|0|PC6!C265",
+"C|0|PC6!D265",
+"V||"
+],
+[
+"T||SAF: energia de entrada na missão (MJ)",
+"C|0|PC6!B266",
+"C|0|PC6!C266",
+"C|0|PC6!D266",
+"T||Proporcional ao consumo do motor"
+],
+[
+"T||LH₂: energia de entrada na missão (MJ)",
+"C|0|PC6!B267",
+"C|0|PC6!C267",
+"C|0|PC6!D267",
+"V||"
+],
+[
+"T||Híbrida: energia de entrada na missão (MJ)",
+"C|0|PC6!B268",
+"C|0|PC6!C268",
+"C|0|PC6!D268",
+"T||Só a parcela do combustível varia com o consumo do motor"
+],
+[
+"T||SAF: pontuação",
+"C|0.000|PC6!B269",
+"C|0.000|PC6!C269",
+"C|0.000|PC6!D269",
+"T||Método da PC7, secção 4. O TRL e o CO₂e são iguais nos três horizontes"
+],
+[
+"T||LH₂: pontuação",
+"C|0.000|PC6!B270",
+"C|0.000|PC6!C270",
+"C|0.000|PC6!D270",
+"V||"
+],
+[
+"T||Híbrida: pontuação",
+"C|0.000|PC6!B271",
+"C|0.000|PC6!C271",
+"C|0.000|PC6!D271",
+"V||"
+],
+[
+"T||Arquitetura recomendada",
+"C|General|PC6!B272",
+"C|General|PC6!C272",
+"C|General|PC6!D272",
+"T||Maior pontuação entre as que cumprem a massa e o volume, no central e no adverso"
+],
+[
+"T||TRL do LH₂ para pontuação igual à da SAF",
+"C|0.0|PC6!B273",
+"C|0.0|PC6!C273",
+"C|0.0|PC6!D273",
+"T||Atribuído pelo projeto: 4. A IEA [112] indica 5 para a aeronave regional a H₂ (PC2, secção 6)"
+],
+[
+"T||Leitura",
+"V||",
+"V||",
+"V||",
+"E||PC6!E274§junta(\"Com a tecnologia de 2040 cumprem: \",v(\"PC6!D221\"),\". Recomendação: \",v(\"PC6!D272\"),\". O LH₂ obtém a maior pontuação acima de TRL \",fixo(v(\"PC6!D273\"),1),\", mas só passa a ser recomendado nos horizontes em que cumpre a massa no cenário adverso\")"
 ]
 ]
 },
@@ -24268,160 +24366,60 @@
 ],
 "textos": [
 {
-"k": "PC7_riscos!K8",
-"x": "Operar com a mistura aprovada; vedantes compatíveis com 100 % de SAF"
+"k": "PC1!C24",
+"x": "min"
 },
 {
 "k": "PC1!C48",
 "x": "W"
 },
 {
-"k": "PC1!C13",
-"x": "min"
-},
-{
-"k": "PC7_riscos!B9",
-"x": "Disponibilidade e custo do SAF"
-},
-{
-"k": "PC1!C33",
-"x": "kg"
-},
-{
-"k": "PC1!C30",
-"x": "min"
-},
-{
-"k": "PC1!C58",
-"x": "W"
-},
-{
-"k": "PC6!A123",
-"x": "SAF. PT6A-67D com perdas de instalação"
-},
-{
-"k": "PC7_riscos!D8",
-"x": "Objetivo de CO₂: operação limitada a misturas. Sem efeito na massa e no volume"
-},
-{
-"k": "PC7_riscos!D5",
-"x": "R3.1: a SAF deixa de cumprir o limite de massa no cenário adverso"
-},
-{
-"k": "PC7_riscos!L9",
-"x": "Capacidade de produção e preço previstos para 2040"
-},
-{
 "k": "PC7_riscos!C7",
 "x": "Perfil de temperatura não uniforme à saída da câmara de combustão. O modelo calcula uma temperatura média por pá"
-},
-{
-"k": "PC7_riscos!C9",
-"x": "Produção inferior a 1 % do consumo e custo duas a três vezes superior ao do combustível convencional (aula de 22/10, diapositivos 10 e 26)"
-},
-{
-"k": "PC1!C45",
-"x": "W"
-},
-{
-"k": "PC1!C51",
-"x": "W"
-},
-{
-"k": "PC7_riscos!B5",
-"x": "Massa específica do motor superior à adotada"
-},
-{
-"k": "PC7_riscos!C6",
-"x": "Estimativa de massa em fase conceptual. O acréscimo médio publicado em quatro projetos é 19 %"
-},
-{
-"k": "PC1!C24",
-"x": "min"
-},
-{
-"k": "PC1!C6",
-"x": "-"
-},
-{
-"k": "PC1!C28",
-"x": "min"
-},
-{
-"k": "PC1!C46",
-"x": "s"
-},
-{
-"k": "PC7_riscos!L7",
-"x": "Análise térmica 2D ou 3D da pá e ensaio da câmara de combustão"
-},
-{
-"k": "PC6!A124",
-"x": "SAF. PT6A-67D com a projeção 2035+"
 },
 {
 "k": "PC7_riscos!K6",
 "x": "Controlo de massa em todas as fases (acréscimo de cerca de 5 % por fase, com controlo forte); margem de projeto de 3 % do MTOM"
 },
 {
-"k": "PC7_riscos!L6",
-"x": "Balanço de massa por componente"
-},
-{
-"k": "PC7_riscos!C8",
-"x": "A norma permite misturas até 50 % e exige um teor mínimo de aromáticos de 8 %. O HEFA não contém aromáticos, com efeito nos vedantes de nitrilo"
-},
-{
 "k": "PC7_riscos!K9",
 "x": "Contratos de fornecimento de longo prazo; operação com mistura"
 },
 {
-"k": "PC1!C34",
+"k": "PC1!C30",
+"x": "min"
+},
+{
+"k": "PC1!C33",
 "x": "kg"
+},
+{
+"k": "PC7_riscos!L5",
+"x": "Massa seca e massa instalada do motor, garantidas pelo fabricante"
+},
+{
+"k": "PC1!C21",
+"x": "-"
+},
+{
+"k": "PC6!A122",
+"x": "SAF. CT7-5A2, versão atual"
+},
+{
+"k": "PC7_riscos!B8",
+"x": "SAF a 100 % não aprovado em 2040"
+},
+{
+"k": "PC7_riscos!L9",
+"x": "Capacidade de produção e preço previstos para 2040"
+},
+{
+"k": "PC6!A123",
+"x": "SAF. PT6A-67D com perdas de instalação"
 },
 {
 "k": "PC7_riscos!L8",
 "x": "Revisão da norma e ensaios de compatibilidade de vedantes"
-},
-{
-"k": "PC7_riscos!B7",
-"x": "Temperatura local da pá superior à temperatura média calculada"
-},
-{
-"k": "PC7_riscos!D9",
-"x": "Objetivo de CO₂: utilização parcial de SAF. Sem efeito na massa e no volume"
-},
-{
-"k": "PC1!C26",
-"x": "min"
-},
-{
-"k": "PC1!C15",
-"x": "K"
-},
-{
-"k": "PC1!C41",
-"x": "-"
-},
-{
-"k": "PC7_riscos!D7",
-"x": "R4.1: metal acima de 1200 K, com redução da vida da pá"
-},
-{
-"k": "PC1!C44",
-"x": "W"
-},
-{
-"k": "PC1!C59",
-"x": "MJ"
-},
-{
-"k": "PC1!C43",
-"x": "N"
-},
-{
-"k": "PC7_riscos!C5",
-"x": "Motor da classe mais pesado do que o PT6A-67D. Entre os cinco motores certificados analisados, o GE H85 ultrapassa o limiar"
 },
 {
 "k": "PC7_riscos!K7",
@@ -24432,52 +24430,152 @@
 "x": "W"
 },
 {
-"k": "PC1!C42",
-"x": "-"
+"k": "PC1!C13",
+"x": "min"
 },
 {
-"k": "PC1!C50",
-"x": "W"
+"k": "PC1!C28",
+"x": "min"
 },
 {
-"k": "PC6!A121",
-"x": "SAF. Base do projeto: PT6A-67D"
+"k": "PC7_riscos!D5",
+"x": "R3.1: a SAF deixa de cumprir o limite de massa no cenário adverso"
 },
 {
-"k": "PC7_riscos!B8",
-"x": "SAF a 100 % não aprovado em 2040"
+"k": "PC1!C26",
+"x": "min"
+},
+{
+"k": "PC7_riscos!D9",
+"x": "Objetivo de CO₂: utilização parcial de SAF. Sem efeito na massa e no volume"
 },
 {
 "k": "PC7_riscos!B6",
 "x": "Crescimento da massa da aeronave durante o projeto"
 },
 {
-"k": "PC7_riscos!L5",
-"x": "Massa seca e massa instalada do motor, garantidas pelo fabricante"
-},
-{
-"k": "PC1!C38",
-"x": "m/s"
-},
-{
-"k": "PC6!A122",
-"x": "SAF. CT7-5A2, versão atual"
-},
-{
-"k": "PC1!C21",
+"k": "PC1!C6",
 "x": "-"
 },
 {
-"k": "PC1!C16",
-"x": "kPa"
+"k": "PC1!C15",
+"x": "K"
+},
+{
+"k": "PC7_riscos!L7",
+"x": "Análise térmica 2D ou 3D da pá e ensaio da câmara de combustão"
+},
+{
+"k": "PC1!C44",
+"x": "W"
+},
+{
+"k": "PC1!C49",
+"x": "W"
+},
+{
+"k": "PC1!C43",
+"x": "N"
+},
+{
+"k": "PC1!C59",
+"x": "MJ"
+},
+{
+"k": "PC1!C45",
+"x": "W"
+},
+{
+"k": "PC7_riscos!C8",
+"x": "A norma permite misturas até 50 % e exige um teor mínimo de aromáticos de 8 %. O HEFA não contém aromáticos, com efeito nos vedantes de nitrilo"
+},
+{
+"k": "PC7_riscos!B9",
+"x": "Disponibilidade e custo do SAF"
+},
+{
+"k": "PC6!A124",
+"x": "SAF. PT6A-67D com a projeção 2035+"
+},
+{
+"k": "PC7_riscos!C6",
+"x": "Estimativa de massa em fase conceptual. O acréscimo médio publicado em quatro projetos é 19 %"
+},
+{
+"k": "PC1!C51",
+"x": "W"
+},
+{
+"k": "PC7_riscos!L6",
+"x": "Balanço de massa por componente"
+},
+{
+"k": "PC7_riscos!D8",
+"x": "Objetivo de CO₂: operação limitada a misturas. Sem efeito na massa e no volume"
+},
+{
+"k": "PC1!C34",
+"x": "kg"
 },
 {
 "k": "PC7_riscos!K5",
 "x": "Selecionar um motor até ao limiar indicado; controlo de massa por fase"
 },
 {
-"k": "PC1!C49",
+"k": "PC7_riscos!C9",
+"x": "Produção inferior a 1 % do consumo e custo duas a três vezes superior ao do combustível convencional (aula de 22/10, diapositivos 10 e 26)"
+},
+{
+"k": "PC1!C50",
 "x": "W"
+},
+{
+"k": "PC7_riscos!B5",
+"x": "Massa específica do motor superior à adotada"
+},
+{
+"k": "PC1!C16",
+"x": "kPa"
+},
+{
+"k": "PC7_riscos!K8",
+"x": "Operar com a mistura aprovada; vedantes compatíveis com 100 % de SAF"
+},
+{
+"k": "PC7_riscos!D7",
+"x": "R4.1: metal acima de 1200 K, com redução da vida da pá"
+},
+{
+"k": "PC1!C38",
+"x": "m/s"
+},
+{
+"k": "PC1!C42",
+"x": "-"
+},
+{
+"k": "PC1!C46",
+"x": "s"
+},
+{
+"k": "PC1!C58",
+"x": "W"
+},
+{
+"k": "PC7_riscos!C5",
+"x": "Motor da classe mais pesado do que o PT6A-67D. Entre os cinco motores certificados analisados, o GE H85 ultrapassa o limiar"
+},
+{
+"k": "PC1!C41",
+"x": "-"
+},
+{
+"k": "PC6!A121",
+"x": "SAF. Base do projeto: PT6A-67D"
+},
+{
+"k": "PC7_riscos!B7",
+"x": "Temperatura local da pá superior à temperatura média calculada"
 }
 ]
 }
