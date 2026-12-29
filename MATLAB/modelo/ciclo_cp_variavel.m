@@ -1,5 +1,5 @@
 function s = ciclo_cp_variavel(e, comb, zeta)
-%CICLO_CP_VARIAVEL  O mesmo ciclo de ciclo_turbohelice, com cp variável com a temperatura.
+%CICLO_CP_VARIAVEL  O mesmo ciclo de ciclo_turbohelice, com a composição real dos gases e cp variável.
 %   e    entradas (as mesmas de entradas_ciclo)
 %   comb "SAF" ou "H2": muda a composição dos gases; e.PCI tem de ser o do combustível
 %   zeta função ζ(T3) que dá o ar de arrefecimento
@@ -7,10 +7,11 @@ function s = ciclo_cp_variavel(e, comb, zeta)
 ar = gas_ideal("SAF", 0);
 Tinv = @(fun, y, T) fzero(@(x) fun(x) - y, T);                  % temperatura que dá o valor y
 
-% 0 -> 2  admissão sem perdas
+% 0 -> 2  admissão, com a eficiência ηd aplicada à energia cinética recuperada
 s.V0 = e.M*sqrt(e.ga*e.R*e.T0);
 s.T2 = Tinv(ar.h, ar.h(e.T0) + s.V0^2/2, e.T0);
-s.p2 = e.p0*exp((ar.s(s.T2) - ar.s(e.T0))/ar.R);
+T2s  = Tinv(ar.h, ar.h(e.T0) + e.nd*s.V0^2/2, e.T0);
+s.p2 = e.p0*exp((ar.s(T2s) - ar.s(e.T0))/ar.R);
 
 % 2 -> 3  compressor politrópico: Δs° = R·ln(OPR)/η
 s.T3 = Tinv(ar.s, ar.s(s.T2) + ar.R*log(e.OPR)/e.npc, s.T2*e.OPR^0.32);
@@ -24,24 +25,27 @@ for i = 1:20
     if abs(novo - s.f) < 1e-12, break, end
     s.f = novo;
 end
-s.cp4 = gas.cp(e.TIT);  s.g4 = s.cp4/(s.cp4 - gas.R);           % para comparar com 1148 e 1,333
+s.cp4 = gas.cp(e.TIT);  s.g4 = s.cp4/(s.cp4 - gas.R);           % para comparar com a Tabela A-17
 
-s.zeta = zeta(s.T3);
-s.zar  = s.zeta*(1+s.f)/(1 + s.zeta*(1+s.f));
+fc = s.f;  s.zeta = zeta(s.T3);                                 % o ar que arrefece a pá não recebe combustível
+s.b = s.zeta*(1+fc)/(1 + s.zeta*(1+fc));  s.f = (1 - s.b)*fc;  s.gas = 1 + s.f - s.b;
 
 % 4 -> 9  turbina (politrópica) e tubeira até p0, com a mesma velocidade de escape ótima
-s.V9 = s.V0*e.nn/(e.np*e.ncx*e.nm*e.npt);
 s4   = gas.s(e.TIT);
+T9i  = Tinv(gas.s, s4 - gas.R*log(s.p4/e.p0), 0.55*e.TIT);      % expansão ideal até à pressão ambiente
+T9p  = Tinv(gas.s, s4 - e.npt*gas.R*log(s.p4/e.p0), 0.55*e.TIT);
+s.nt = (h4 - gas.h(T9p))/(h4 - gas.h(T9i));                     % eficiência isentrópica da turbina
+s.V9 = s.V0*e.nn/(e.np*e.ncx*e.nm*s.nt);
 s.T5 = fzero(@(T5) expansao(T5), [500 e.TIT-1]);
 s.cp_med = (h4 - gas.h(s.T5))/(e.TIT - s.T5);                   % cp médio na turbina
 s.g_med  = s.cp_med/(s.cp_med - gas.R);
 
-s.wt  = (1-s.zar)*(1+s.f)*(h4 - gas.h(s.T5))/1000;
+s.wt  = s.gas*(h4 - gas.h(s.T5))/1000;
 s.w   = (e.nm*s.wt - s.wc)*e.ncx;
-s.Fj  = (1 + (1-s.zar)*s.f)*s.V9 - s.V0;
+s.Fj  = s.gas*s.V9 - s.V0;
 s.weq = s.w + s.Fj*s.V0/e.np/1000;
-s.c   = (1-s.zar)*s.f/s.weq*3.6e6;                              % g/kWh
-s.eta = (s.w + s.Fj*s.V0/1000)/((1-s.zar)*s.f*e.PCI*1000);
+s.c   = s.f/s.weq*3.6e6;                              % g/kWh
+s.eta = s.w/(s.f*e.PCI*1000);
 
     function y = expansao(T5)
         % p5 pela turbina tem de ser igual a p5 pela tubeira: devolve a diferença em ln(p)

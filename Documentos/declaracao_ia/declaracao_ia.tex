@@ -1,0 +1,45 @@
+% Declaração de utilização de IA (guião, secção 13.3). Compilar com: latexmk -pdf declaracao_ia.tex
+% RASCUNHO: descreve a utilização conhecida. O grupo deve corrigir, completar e confirmar cada linha antes de entregar.
+\documentclass{../comum/tpaa}
+\documento{Declaração de utilização de IA}
+\subtitulo{Projeto Integrador A1: propulsão de uma aeronave commuter de 19 passageiros}
+\dataentrega{\preencher{data de entrega}}
+\begin{document}
+\capa
+\section{Regime e responsabilidade}
+O Projeto Integrador segue o regime de IA condicionada (guião, secção 13). A responsabilidade, a autoria, a validação e a decisão são dos autores. A IA não é usada como fonte técnica: cada valor remete para a fonte original.
+
+\preencher{\textbf{A confirmar pelo grupo:} todos os membros compreendem e conseguem reconstruir os modelos, o código e os cálculos apresentados.}
+
+\section{Ferramentas}
+Claude Code, da Anthropic, com o modelo Claude Opus 5.6 na fase final.\par\preencher{Indicar outros modelos, ferramentas e datas.}
+
+\section{Registo da utilização}
+\begin{small}
+\begin{longtable}{@{}L{2.4cm}L{3.5cm}L{4.6cm}L{\dimexpr\linewidth-10.5cm-6\tabcolsep}@{}}
+\toprule
+\textbf{Fase}&\textbf{Finalidade}&\textbf{Contributo material}&\textbf{Verificação}\\\midrule\endfirsthead
+\toprule
+\textbf{Fase}&\textbf{Finalidade}&\textbf{Contributo material}&\textbf{Verificação}\\\midrule\endhead
+\bottomrule\endfoot
+Pesquisa&Encontrar artigos, normas e dados de motores e aeronaves&Parte das fontes da folha Referências&Existência confirmada no Crossref, na NASA e nas ligações. \preencher{Quem leu cada fonte.}\\\addlinespace
+Folha de cálculo&Construir e rever fórmulas do Excel&Fórmulas, quadros e notas das folhas PC1 a PC7&Mesmos resultados no MATLAB (14\,657 células, sem diferenças). \preencher{Quem refez os cálculos à mão.}\\\addlinespace
+Programação&Escrever e depurar o MATLAB e a interface&Código do modelo, testes e interface gráfica&128 testes automáticos, Cantera e solução analítica do ciclo ideal. \preencher{Quem reviu o código.}\\\addlinespace
+Revisão crítica&Procurar erros, incoerências e excesso de conservadorismo&Propostas de correção ao modelo e aos limiares, por exemplo na potência em altitude e na massa do motor no cenário adverso&\preencher{Confirmar: quem analisou e aprovou cada proposta, e como.}\\\addlinespace
+Organização&Estruturar informação&Fluxograma, folha Rastreabilidade, registos de riscos e de limitações&Comparação com o Excel. \preencher{Nome.}\\\addlinespace
+Escrita&Preparar estruturas e rever a linguagem&Redação inicial do caderno de decisão e das notas do Excel; estrutura do relatório e modelo em LaTeX&\preencher{Texto revisto, corrigido e completado por: nomes e data.}\\
+\end{longtable}
+\end{small}
+
+\section{O que não foi delegado}
+\preencher{\textbf{A escrever pelo grupo:} por exemplo, a escolha da ordem dos critérios, a aprovação de cada decisão e o texto técnico do relatório. Indicar só o que for verdade.}
+
+\section{Atividade de auditoria de IA}
+\preencher{Referir a atividade em IA integrada do portefólio, semana 11 (guião, secção 13.4), se for aplicável.}
+
+\vspace{1cm}
+\begin{tabularx}{\textwidth}{@{}YYY@{}}
+\rule{4.4cm}{0.4pt}&\rule{4.4cm}{0.4pt}&\rule{4.4cm}{0.4pt}\\
+Gustavo Saturno&Rodrigo Malheiro&Tulio Gonçalves
+\end{tabularx}
+\end{document}

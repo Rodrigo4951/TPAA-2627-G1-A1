@@ -55,7 +55,7 @@ switch n
     case 6
         x = [S.fq(1,13) C.to.c S.fq(4,13) d.c.c_real];
         b = barh(ax, 1:4, x, 0.6, 'FaceColor', 'flat', 'EdgeColor', bo);  b.CData = [cor.motor_c; cor.motor; cor.motor_cc; cor.real];
-        ax.YDir = 'reverse';  yticks(ax, 1:4);  yticklabels(ax, {'Análise fria','Análise quente (adotada)','Modelo com dados do CT7-5','CT7-5 real'});
+        ax.YDir = 'reverse';  yticks(ax, 1:4);  yticklabels(ax, {'Ar frio','Tabela A-17 (adotada)','Modelo com dados do CT7-5','CT7-5 real'});
         text(ax, x+3, 1:4, strrep(compose("%.1f", x), '.', ','), 'FontSize', 11, 'Color', tinta);  xlabel(ax, 'Consumo na descolagem (g/kWh)');  xlim(ax, [0 1.15*max(x)]);
         L = "Consumo do ciclo " + f0(-100*C.d_real) + " % inferior ao do CT7-5 real.|Com os dados do CT7-5, a diferença é de " + f0(-100*S.d_ref) + " % e corresponde ao erro do modelo.";
     case 7
@@ -76,10 +76,10 @@ switch n
             b(i).FaceColor = arq(i,:);
             rotulo(b(i).XEndPoints, U.folga(i,:), string(round(U.folga(i,:))));
         end
-        categorias(["Favorável" "Central" "Adverso"]);  ylabel(ax, 'Folga de massa (kg)');  yline(ax, 0, 'Color', tinta);
+        categorias(["Favorável" "Central" "Adverso"]);  ylabel(ax, 'Folga de massa (kg)');  yline(ax, 0, 'Color', tinta);  ys = yline(ax, -R.P.margem, '--', 'Color', tinta, 'LineWidth', 1.5);
         ylim(ax, [min([0; 1.2*U.folga(:)]) 1.12*max(U.folga(:))]);  faixas(0, 1, 0.1*M.m_proj);
-        legend(ax, b, W.nomes, 'Location', 'northeast', 'Box', 'on', 'Color', 'w', 'EdgeColor', [.7 .7 .7]);
-        L = "Folga no adverso: SAF " + f0(U.folga(1,3)) + " kg, LH₂ " + f0(U.folga(2,3)) + " kg, híbrida " + f0(U.folga(3,3)) + " kg.|Um valor negativo indica incumprimento do limite de massa.";
+        legend(ax, [b ys], [W.nomes "Limite sem margem (MTOM)"], 'Location', 'northeast', 'Box', 'on', 'Color', 'w', 'EdgeColor', [.7 .7 .7]);
+        L = "Folga no adverso: SAF " + f0(U.folga(1,3)) + " kg, LH₂ " + f0(U.folga(2,3)) + " kg, híbrida " + f0(U.folga(3,3)) + " kg.|Massa à descolagem: " + f0(U.m_real(1,3)) + ", " + f0(U.m_real(2,3)) + " e " + f0(U.m_real(3,3)) + " kg. Limite, com a margem de projeto: " + f0(U.m_lim) + " kg.";
     case 9
         F = U.fat;
         h(2) = scatter(ax, F.prev(:,2), F.lh2, 34, cor.lh2, 'filled', 'MarkerEdgeColor', bo);
@@ -143,14 +143,13 @@ switch n
         nd = W.nomes(W.pareto_E == "Não dominada");
         L = "Soluções não dominadas: " + join(nd, ", ") + ".|Ambos os objetivos são de minimização.";
     case 19
-        ct = jsondecode(fileread(fullfile(fileparts(mfilename('fullpath')), '..', 'dados', 'cantera.json')));
-        X = R.X;  y = [X.tabela(:,1:2); ct.consumo_cruzeiro ct.consumo_descolagem];
-        b = bar(ax, 1:2, y', 0.8, 'EdgeColor', bo);  cc = [cor.motor_c; cor.motor; cor.cpv; cor.cantera];
-        for i = 1:4, b(i).FaceColor = cc(i,:);  rotulo(b(i).XEndPoints, y(i,:), strrep(compose("%.1f", y(i,:)), '.', ',')); end
+        X = R.X;  y = X.tabela(:,1:2);
+        b = bar(ax, 1:2, y', 0.8, 'EdgeColor', bo);  cc = [cor.motor_c; cor.motor; cor.cpv];
+        for i = 1:3, b(i).FaceColor = cc(i,:);  rotulo(b(i).XEndPoints, y(i,:), strrep(compose("%.1f", y(i,:)), '.', ',')); end
         h = plot(ax, [1.6 2.4], d.c.c_real*[1 1], '--', 'Color', cor.real, 'LineWidth', 2.5);
         categorias(["Cruzeiro" "Descolagem"]);  ylabel(ax, 'Consumo do ciclo (g/kWh)');  ylim(ax, [0 1.3*d.c.c_real]);
-        legend(ax, [b h], {'Análise fria','Análise quente (adotada)','cp variável','Cantera (caso base)','CT7-5 real'}, 'Location', 'northwest', 'Box', 'on', 'Color', 'w', 'EdgeColor', [.7 .7 .7]);
-        L = "Face ao cp variável, a análise quente apresenta mais " + vg(100*X.erro_quente(1),1) + " % em cruzeiro e " + vg(100*X.erro_quente(2),1) + " % na descolagem.|É uma opção conservadora. Com cp variável, o consumo é " + f0(-100*X.d_real) + " % inferior ao do CT7-5.";
+        legend(ax, [b h], {'Ar frio','Tabela A-17 (adotada)','Gases reais','CT7-5 real'}, 'Location', 'northwest', 'Box', 'on', 'Color', 'w', 'EdgeColor', [.7 .7 .7]);
+        L = "Face aos gases reais, o ciclo adotado consome menos " + vg(-100*X.erro_quente(1),1) + " % em cruzeiro e " + vg(-100*X.erro_quente(2),1) + " % na descolagem.|É ligeiramente otimista. Com gases reais e os dados do CT7-5, o consumo é " + f0(-100*X.d_real) + " % inferior ao do CT7-5.";
     case 20
         d2 = d;  d2.a.f_H2 = 1;  R2 = a1_modelo(d2);
         y = [R2.U.folga(2,:); U.folga(2,:)];
@@ -180,8 +179,9 @@ switch n
             end
         end
         categorias(G.nomes);  ylabel(ax, 'Folga de massa no adverso (kg)');  yline(ax, 0, 'Color', tinta);
-        ylim(ax, [1.2*min([y(:); 0]) 1.2*max(y(:))]);  faixas(0, 1, 0.1*M.m_proj);
-        legend(ax, b, W.nomes, 'Location', 'southeast', 'Box', 'on', 'Color', 'w', 'EdgeColor', [.7 .7 .7]);
+        ylim(ax, [1.2*min([y(:); 0]) 1.6*max(y(:))]);  faixas(0, 1, 0.1*M.m_proj);
+        ys = yline(ax, -R.P.margem, '--', 'Color', tinta, 'LineWidth', 1.5);
+        legend(ax, [b ys], [W.nomes "Limite sem margem (MTOM)"], 'Location', 'southeast', 'Box', 'on', 'Color', 'w', 'EdgeColor', [.7 .7 .7]);
         c = G.cumprem;  c(c == "") = "nenhuma";
         L = "Cumprem com a tecnologia atual: " + c(2) + ".|Com os dados do projeto: " + c(1) + ". Com a tecnologia de 2040: " + c(3) + ".";
     case 23
@@ -240,7 +240,7 @@ switch n
         end
         yticks(ax, 1:4);  yticklabels(ax, fliplr(cellstr(nm)));  ylim(ax, [.4 5.1]);  xlim(ax, [0 100]);  xlabel(ax, 'Peso do critério (%), com os outros na mesma proporção');
         legend(ax, h, {'SAF com maior pontuação','Peso adotado (rank-sum)'}, 'Location', 'northoutside', 'Orientation', 'horizontal', 'Box', 'on', 'Color', 'w', 'EdgeColor', [.7 .7 .7]);
-        L = "Limiares: peso do TRL inferior a " + f0(100*H.viragem(3)) + " % ou peso do CO₂ superior a " + f0(100*H.viragem(4)) + " %.|A SAF tem a maior pontuação em " + f0(100*H.dominio(1)) + " % do domínio de pesos e em " + f0(100*H.dominio(2)) + " % com a ordem de importância do grupo.";
+        L = "Limiares: peso do TRL inferior a " + f0(100*H.viragem(3)) + " % ou peso do CO₂ superior a " + f0(100*H.viragem(4)) + " %.|A SAF tem a maior pontuação em " + sum(H.melhor == "SAF") + " dos 5 conjuntos de pesos (folha 7, secção 9).";
     case 28
         H = R.O;  h = bar(ax, 100*[H.usados' H.influencia'], .8, 'EdgeColor', bo);  h(1).FaceColor = cor.claro;  h(2).FaceColor = cor.escuro;
         for j = 1:2, text(ax, h(j).XEndPoints, h(j).YEndPoints + 1.5, compose('%.0f %%', h(j).YData), 'HorizontalAlignment', 'center', 'FontSize', 11, 'Color', tinta); end
@@ -251,11 +251,11 @@ switch n
         I5 = R.I;  b = bar(ax, 1:2, I5.parcelas', 0.45, 'stacked', 'EdgeColor', bo);
         cc = [cor.real; cor.inst; cor.motor; cor.tanque; cor.alim; cor.perm];
         for i = 1:6, b(i).FaceColor = cc(i,:); end
-        yl = yline(ax, M.m_proj, '--', 'Color', cor.lim, 'LineWidth', 2);
-        categorias(["SAF" "LH₂"]);  xlim(ax, [0.4 3.9]);  ylabel(ax, 'Massa (kg)');  ylim(ax, [0 1.2*max([M.m_proj I5.total])]);  faixas(M.m_proj, -1, 0.1*M.m_proj);
+        yl = yline(ax, M.m_proj, '--', 'Color', cor.lim, 'LineWidth', 2);  ys = yline(ax, M.m_disp, '--', 'Color', tinta, 'LineWidth', 1.5);
+        categorias(["SAF" "LH₂"]);  xlim(ax, [0.4 3.9]);  ylabel(ax, 'Massa (kg)');  ylim(ax, [0 1.2*max([M.m_disp I5.total])]);  faixas(M.m_proj, -1, 0.1*M.m_proj);
         rotulo(1:2, I5.total, string(round(I5.total)));
-        legend(ax, [fliplr(b) yl], {'Permutador','Alimentação','Tanque de LH₂','Combustível','Hélices, nacelas e instalação','Turbinas','Limite'}, 'Location', 'east', 'Box', 'on', 'Color', 'w', 'EdgeColor', [.7 .7 .7]);
-        L = "SAF " + f0(I5.total(1)) + " kg, LH₂ " + f0(I5.total(2)) + " kg, para um limite de " + f0(M.m_proj) + " kg.|O LH₂ requer menos " + f0(I5.parcelas(3,1)-I5.parcelas(3,2)) + " kg de combustível, mas acrescenta " + f0(I5.extra(2)) + " kg de tanque, alimentação e permutador.";
+        legend(ax, [fliplr(b) yl ys], {'Permutador','Alimentação','Tanque de LH₂','Combustível','Hélices, nacelas e instalação','Turbinas','Limite com margem','Limite sem margem (MTOM)'}, 'Location', 'east', 'Box', 'on', 'Color', 'w', 'EdgeColor', [.7 .7 .7]);
+        L = "SAF " + f0(I5.total(1)) + " kg, LH₂ " + f0(I5.total(2)) + " kg. Limite: " + f0(M.m_proj) + " kg com margem, " + f0(M.m_disp) + " kg sem margem.|O LH₂ requer menos " + f0(I5.parcelas(3,1)-I5.parcelas(3,2)) + " kg de combustível, mas acrescenta " + f0(I5.extra(2)) + " kg de tanque, alimentação e permutador.";
     case 30
         rb = jsondecode(fileread(fullfile(fileparts(mfilename('fullpath')), '..', 'dados', 'robustez.json')));  y = rb.a_mais_pct;  k = numel(y);
         barh(ax, 1:k, y, 0.7, 'FaceColor', cor.motor, 'EdgeColor', bo);  ax.YDir = 'reverse';  yticks(ax, 1:k);  yticklabels(ax, rb.hipotese);  ylim(ax, [0.3 k+0.7]);

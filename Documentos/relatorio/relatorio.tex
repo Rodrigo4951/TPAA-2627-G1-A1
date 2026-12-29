@@ -1,0 +1,40 @@
+% Relatório do Projeto Integrador A1. Compilar nesta pasta com: latexmk -pdf relatorio.tex
+% Corpo principal: até 15 páginas, incluindo o memorando de uma página (guião, secção 17).
+\documentclass{../comum/tpaa}
+\documento{Relatório}
+\subtitulo{Seleção e dimensionamento conceptual da propulsão de uma aeronave commuter de 19 passageiros para 2040}
+\dataentrega{\preencher{data de entrega}}
+\graphicspath{{figuras/}}
+
+% As caixas de orientação e os campos "Texto do grupo" aparecem enquanto esta linha estiver ativa.
+% Na versão final, trocar por \orientacoesfalse: desaparecem todos de uma vez.
+\orientacoestrue
+
+\begin{document}
+\capa
+\pagenumbering{roman}
+\setcounter{tocdepth}{1}
+\tableofcontents
+\orientacao{\textbf{Controlo do limite.} O corpo principal termina na página \pageref{fimcorpo} de 15. Só conta com as orientações desligadas (\texttt{\textbackslash orientacoesfalse}) e com o texto escrito.}
+\clearpage
+\pagenumbering{arabic}
+
+\input{seccoes/00_memorando}
+\input{seccoes/01_missao}
+\input{seccoes/02_selecao}
+\input{seccoes/03_modelos}
+\input{seccoes/04_termica}
+\input{seccoes/05_resultados}
+\input{seccoes/06_credibilidade}
+\input{seccoes/07_sensibilidade}
+\input{seccoes/08_decisao}
+\input{seccoes/09_risco}
+\input{seccoes/10_conclusoes}
+\label{fimcorpo}
+
+\clearpage
+\printbibliography[title={Referências}]
+\clearpage
+\appendix
+\input{seccoes/A_anexos}
+\end{document}

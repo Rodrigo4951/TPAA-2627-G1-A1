@@ -10,7 +10,7 @@ adv = struct('hg',t.erro_h, 'hc',t.erro_h, 'perfil',t.perfil);
 
 %% 2. Geometria e escoamento: a mesma pá nas duas condições
 T.T2 = [C.cr.T2 C.to.T2];   T.Tc = [C.cr.T3 C.to.T3];           % K, [cruzeiro descolagem]
-mg_to = C.m_ar/2*(1 - C.to.zar)*(1 + C.to.f);                   % kg/s por motor
+mg_to = C.m_ar/2*C.to.gas;                         % kg/s por motor
 mg_cr = mg_to*C.cr.p2/C.to.p2*sqrt(C.to.T2/C.cr.T2);            % caudal corrigido constante
 T.mg = [mg_cr mg_to];   T.p4 = [C.cr.p4 C.to.p4];
 T.to = pa_furos(c.TIT, T.Tc(2), T.mg(2), T.p4(2), t.zeta, t, nom);

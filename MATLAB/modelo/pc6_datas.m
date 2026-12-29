@@ -1,4 +1,4 @@
-function G = pc6_datas(d, M, K, A, I)
+function G = pc6_datas(d, M, K, A, I, V)
 %PC6_DATAS  A mesma data para todas as arquiteturas: tudo hoje ou tudo em 2040 (folha PC6, secções 17 e 21).
 %   O projeto usa dados atuais para o que já existe e hipóteses de 2040 para o que ainda não existe.
 %   Colunas: projeto · tudo hoje · tudo 2040
@@ -17,18 +17,19 @@ G.p_mot   = [a.p_mot u.mot_hoje   u.mot_2040];                  % kW/kg
 %% Folga de massa: linhas central e adverso
 eq = A.turb + A.inst;
 for i = 1:2
-    j = i + 1;  ka = K.kappa(j);  lim = K.m_lim(j);             % coluna 2 central, 3 adverso
-    G.saf(i,:) = lim - (eq(1)*G.kgkW + A.comb(1)*G.consumo)*ka;
-    H2 = A.comb(2)*ka*G.consumo;
-    G.lh2(i,:) = lim - (eq(2)*G.kgkW + I.perm*G.consumo)*ka - H2.*(1./G.ig(i,:) + al);
-    G.hib(i,:) = lim - (A.comb(3)*G.consumo + eq(3)*G.kgkW + A.P_elet(3)./G.p_mot + A.elet(3) ...
-                        + massa_bateria(A.E_bat(3), A.P_bat(3), G.bat(i,:), a.C_bat))*ka;
+    j = i + 1;  ka = K.kappa(j);  lim = K.m_lim(j);  co = G.consumo*K.f_c(j);     % coluna 2 central, 3 adverso
+    G.saf(i,:) = lim - eq(1)*G.kgkW - A.comb(1)*co*ka;           % só o combustível escala com a potência
+    H2 = A.comb(2)*ka*co;
+    G.lh2(i,:) = lim - (eq(2)*G.kgkW + I.perm*co) - H2.*(1./G.ig(i,:) + al);
+    G.hib(i,:) = lim - (A.comb(3)*co*ka + eq(3)*G.kgkW + A.P_elet(3)./G.p_mot + A.elet(3) ...
+                        + massa_bateria(A.E_bat(3), A.P_bat(3), G.bat(i,:), a.C_bat));
 end
-tq = tanque_lh2(A.comb(2)*K.kappa(3)*G.consumo, a);  G.vol = tq.V_ext;
+tq = tanque_lh2(A.comb(2)*K.kappa(3)*K.f_c(3)*G.consumo, a);  G.vol = tq.V_ext;
 G.ele = M.m_proj - (massa_bateria(A.E_bat(4), A.P_bat(4), G.bat(1,:), a.C_bat) + A.P_elet(4)./G.p_mot + A.elet(4));
 
 %% Quem cumpre no cenário adverso
-ok = [G.saf(2,:) >= 0; G.lh2(2,:) >= 0 & G.vol <= d.m.V_lim; G.hib(2,:) >= 0];
+okP = V.exigida(1)*K.kappa(3) <= A.P_term(1:3)';                 % potência em cruzeiro no adverso
+ok = [G.saf(2,:) >= 0 & okP(1); G.lh2(2,:) >= 0 & G.vol <= d.m.V_lim & okP(2); G.hib(2,:) >= 0 & okP(3)];
 nome = ["SAF" "LH₂" "híbrida"];
 for k = 1:3, G.cumprem(k) = join(nome(ok(:,k)'), ", "); end
 G.cumprem(ismissing(G.cumprem)) = "";

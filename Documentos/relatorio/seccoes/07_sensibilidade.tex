@@ -1,0 +1,40 @@
+\section{Sensibilidade e incerteza}\label{sec:sensibilidade}
+\orientacao{\textbf{Critério do guião: sensibilidade e incerteza (10~\%).} Penaliza-se a \emph{sensibilidade confundida com incerteza}: manter as duas subsecções separadas. \textbf{Sensibilidade:} se a entrada mudar, quanto muda o resultado. \textbf{Incerteza:} que valores são plausíveis e como se propagam (aula S11, diapositivo 3). \textbf{Espaço:} 2 páginas. \textbf{Evidência:} PC6; caderno, D-10 e D-11.}
+\subsection{Sensibilidade: que parâmetros controlam o resultado}
+\begin{equation}
+S^*=\frac{x_0}{y_0}\,\frac{\Delta y}{\Delta x}
+\end{equation}
+\begin{figure}[htb]\centering
+\begin{minipage}[t]{0.49\textwidth}\centering\includegraphics[width=\linewidth]{sensibilidade_SAF}\caption{Sensibilidade da folga da SAF, um parâmetro de cada vez.}\label{fig:sensSAF}\end{minipage}\hfill
+\begin{minipage}[t]{0.49\textwidth}\centering\includegraphics[width=\linewidth]{sensibilidade_LH2}\caption{Sensibilidade da folga do \LHd{}, um parâmetro de cada vez.}\label{fig:sensLH2}\end{minipage}
+\end{figure}
+\escrever{Indicar os parâmetros dominantes: na SAF, a massa específica do motor e a massa da aeronave; no \LHd{}, o índice do tanque. Dar um ou dois valores de $S^*$ e o seu significado: por exemplo, 0,54 para a massa específica do motor.}
+\subsection{Incerteza: intervalos e cenários}
+\begin{table}[htb]\centering\small
+\caption{Intervalos dos dados incertos.}\label{tab:intervalos}
+\begin{tabular}{@{}lcccl@{}}
+\toprule
+\textbf{Dado}&\textbf{Favorável}&\textbf{Central}&\textbf{Adverso}&\textbf{Base}\\\midrule
+Massa da aeronave (kg)&3990&4200&4410&Anexo A1, $\pm$5~\%\\
+$C_{D0}$&0,027&0,030&0,033&Anexo A1, $\pm$10~\%\\
+$k$&0,042&0,050&0,061&\cite{p16}; \cite{p72}\\
+Eficiência da hélice&0,90&0,84&0,78&Anexo A1\\
+Consumo, face ao central&0,86&1,00&1,13&\cite{p2}; \cite{p82}\\
+Índice do tanque de \LHd{}&0,45&0,35&0,25&Anexo A1\\\bottomrule
+\end{tabular}\end{table}
+\begin{table}[htb]\centering\small
+\caption{Folga até ao limite, em kg, e massa à descolagem entre parênteses. Limite: 8536 kg.}\label{tab:cenarios}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+&\textbf{Favorável}&\textbf{Central}&\textbf{Adverso}\\\midrule
+SAF&1163 (7373)&729 (7807)&232 (8304)\\
+\LHd{}&1245 (7291)&673 (7863)&$-$265 (8801)\\
+Híbrida&1034 (7502)&508 (8028)&$-$79 (8615)\\\bottomrule
+\end{tabular}\end{table}
+\begin{figure}[htb]\centering
+\includegraphics[width=0.8\textwidth]{folga_cenarios}
+\caption{Folga de massa em cada cenário.}\label{fig:cenarios}
+\end{figure}
+\escrever{Só a SAF cumpre no cenário adverso. As 64 combinações dos extremos confirmam-no: falha uma, que junta todos os dados desfavoráveis e o motor mais pesado da classe. Os efeitos somam-se (interações de 0,2~\%).}
+\subsection{Valores críticos}
+\escrever{Os valores que anulam a folga da SAF no cenário adverso: +25~\% de massa específica do motor, +38~\% de consumo, eficiência da hélice de 0,641. Para o \LHd{}: índice do tanque de 0,304.}

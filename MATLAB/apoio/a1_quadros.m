@@ -13,11 +13,11 @@ L = {
 3 "Alternativas de revestimento"             "Temperatura do metal com cada revestimento."  "A liga e a geometria da pá não se alteram."
 3 "Eficácia em função do ar"                 "Eficácia de arrefecimento e temperatura do metal para cada fração de ar."  "A eficácia aumenta com o ar, cada vez menos."
 4 "Hipóteses alternativas do ciclo"          "Efeito no consumo em cruzeiro das hipóteses não adotadas."  "As perdas não são somadas ao ciclo, porque a calibração com motores reais já as inclui."
-4 "Tendências do ciclo"                      "Consumo e combustível quando um parâmetro do ciclo se altera."  "A última coluna indica a variação do consumo, do trabalho específico e do combustível, por esta ordem."
+4 "Sensibilidade do ciclo"                   "Consumo e combustível quando um parâmetro do ciclo se altera."  "A última coluna indica a variação do consumo, do trabalho específico e do combustível, por esta ordem."
 5 "Comparação com o Beechcraft 1900D"        "Folga total de massa do projeto e de uma aeronave real de 19 lugares, na mesma missão."  "A folga total inclui a margem de projeto."
-6 "Valores críticos"                         "Valor de cada dado a partir do qual um requisito deixa de ser cumprido."  "Cada valor crítico admite os restantes dados constantes."
+6 "Sensibilidade: valores críticos"            "Valor de cada dado a partir do qual um requisito deixa de ser cumprido."  "Cada valor crítico admite os restantes dados constantes."
 6 "Sensibilidade normalizada"                "Variação do resultado, em percentagem, por cada 1 % de variação do dado (S*)."  "Permite comparar dados com unidades diferentes. Sinal negativo: o resultado diminui quando o dado aumenta."
-7 "Limiares e ordens dos pesos"              "Peso de cada critério a partir do qual muda a maior pontuação, efeito do intervalo do CO₂e e de outras ordens de importância."  "A pontuação só ordena as alternativas que cumprem as restrições."
+7 "Sensibilidade aos pesos"         "Peso de cada critério a partir do qual muda a maior pontuação, e efeito do intervalo do CO₂e."  "A pontuação ordena as soluções admissíveis no caso central. O cenário adverso é aplicado depois."
 1 "Hélice e topo da subida"                  "Eficiência da hélice adotada face à máxima teórica, e razão de subida possível a 4500 m."  "A eficiência adotada tem de ser inferior à do disco atuador, que só considera a energia da corrente de ar."
 2 "Combustível por segmento"                 "Potência, duração, consumo específico e combustível em cada segmento da missão."  "O consumo em cruzeiro é o do PT6A-67D. Nos outros segmentos aplica-se a proporção entre fases do PW123."
 2 "Tanque de LH₂: dimensões e resistência"   "Geometria do tanque, espessura da parede face à mínima e evaporação."  "A parede de alumínio suporta a pressão; a espuma só limita a entrada de calor."
@@ -30,17 +30,22 @@ L = {
 5 "Cumprimento dos requisitos"               "Situação das finalistas em cada requisito da PC1."  "Os requisitos obrigatórios são aplicados antes da pontuação."
 6 "Intervalos dos dados incertos"            "Valor favorável, central e adverso de cada dado incerto."  "Os três valores formam os cenários. A base de cada intervalo está na linha selecionada."
 6 "Ordem de grandeza face a valores reais"   "Valores adotados comparados com motores e aeronaves existentes."  "Real: dentro dos valores atuais. Hipótese 2040: ainda não demonstrado."
-6 "Interações e refinamentos"                "Efeito de variar os dados em conjunto, e efeito de cada refinamento do modelo."  "Interações reduzidas validam a análise de um parâmetro de cada vez."
+6 "Interações entre parâmetros e refinamentos"             "Efeito de variar os dados em conjunto, e efeito de cada refinamento do modelo."  "Interações reduzidas validam a análise de um parâmetro de cada vez."
 7 "Recomendação e condições de revisão"      "Solução recomendada, com os valores que a definem, e limiares que obrigariam a rever a decisão."  "Cada limiar admite os restantes dados constantes."
 7 "Sustentabilidade, maturidade e operação"  "Comparação qualitativa das arquiteturas e evidência da maturidade de cada tecnologia."  "Só o TRL e a intensidade carbónica entram na pontuação."
-7 "Métodos de atribuição de pesos"           "Pesos obtidos da mesma ordem de importância por métodos diferentes, e fração dos pesos favorável à SAF."  "O rank-sum é o método adotado. Os restantes avaliam a dependência do método."
-3 "Robustez da TIT e do OPR"               "Ponto de menor consumo com uma hipótese alterada de cada vez, e consumo com o motor à carga exigida em cruzeiro."  "Quanto menor a diferença para o mínimo, mais robusta é a seleção da TIT e do OPR."};
+7 "Massa à descolagem e folga"                "Folga de massa face ao limite com margem e face ao MTOM, em cada cenário."  "O limite do projeto é definido com a margem. A folga sem margem é a distância ao MTOM e serve só de comparação."
+7 "Métodos de atribuição de pesos"           "Pesos obtidos por métodos diferentes, e forma de cálculo de cada um."  "O rank-sum é o método adotado. Os restantes avaliam a dependência do método."
+3 "Robustez da TIT e do OPR"               "Ponto de menor consumo com uma hipótese alterada de cada vez, e consumo com o motor à carga exigida em cruzeiro."  "Quanto menor a diferença para o mínimo, mais robusta é a seleção da TIT e do OPR."
+6 "Escolhas entre valores publicados"      "Dados em que as fontes diferem: valor adotado, outros valores, razão da escolha e efeito de usar o outro valor."  "A seleção de uma linha apresenta a razão completa."
+6 "Aplicabilidade à classe de 19 lugares"  "Origem dos dados, e razão para usar os que vêm de aeronaves ou motores maiores."  "Os dados que definem a massa da SAF são todos da classe."
+};
 if nargin == 0, Q = cell2table(L, 'VariableNames', {'etapa','nome','mostra','ler'});  return, end
 
 Q.det = {};  Q.estudo = "";  F = a1_folhas();
 switch k
     case 1, q = folha("PC1", "Verificação da potência");  m = q.txt(:,3) == "Cumpre" | q.txt(:,3) == "Não cumpre";  q.txt = q.txt(m & q.txt(:,2) ~= "" & q.txt(:,4) ~= "",:);
         por(q, 1:4, ["" "120px" "120px" "120px"]);  [~, i] = min(numero(q.txt(:,4)));  Q.frase = conta(q.txt, 1, 3) + " Menor folga: " + strrep(q.txt(i,4), "%", " %") + " (" + minuscula(q.txt(i,1)) + ").";
+        q = folha("PC1", "Descolagem com um motor");  q.txt(end,:) = [];  por(q, 1:5, ["" "120px" "110px" "130px" "130px"], 1, "Descolagem com um motor inoperativo: dados que o Anexo não define");
     case 2, q = folha("PC2", "7. ");  q.cab([2 3 6 7]) = ["Valor inferior" "Valor superior" "Folga, valor inferior (kg)" "Folga, valor superior (kg)"];
         por(q, [1 2 3 6 7 8], ["" "105px" "105px" "130px" "130px" "110px"]);  f = numero(q.txt(:,6:7));  [x, i] = min(f(:));  [a, ~] = ind2sub(size(f), i);
         g = q.txt(find(q.txt(1:a,2) == "", 1, 'last'), 1);  Q.frase = "Menor folga: " + n0(x) + " kg (" + g + ", " + minuscula(erase(q.txt(a,1), " (fator)")) + ").";
@@ -66,8 +71,7 @@ switch k
         Q.frase = "Maior efeito na massa: " + minuscula(a.txt(i,1)) + " (" + strrep(a.txt(i,2), "-", "−") + "). No consumo: " + q.txt(j,1) + " (" + strrep(q.txt(j,2), "-", "−") + ").";
     case 14, q = folha("PC7", "Peso limiar");  por(q, 1:4, ["" "150px" "150px" "220px"], 1, "Peso limiar de cada critério, com os restantes na mesma proporção");
         q = folha("PC7", "Intervalo do CO");  q.cab(4:6) = ["Nota da SAF" "Nota do LH₂" "Peso limiar do CO₂"];  por(q, 1:6, ["" "100px" "100px" "110px" "110px" "150px"], 1, "Efeito do intervalo do CO₂e");
-        q = folha("PC7", "Efeito de outras");  q.txt = q.txt(q.txt(:,9) ~= "",:);  por(q, 1:9, ["" "68px" "68px" "68px" "68px" "68px" "68px" "68px" "120px"], 1, "Outras ordens de importância dos critérios");
-        Q.frase = "O LH₂ obtém a maior pontuação com um peso do CO₂ superior a " + strrep(compose("%.0f", 100*R.W.peso_troca), ".", ",") + " %. Não é elegível se não cumprir as restrições no cenário adverso.";
+        Q.frase = "O LH₂ obtém a maior pontuação com um peso do CO₂ superior a " + strrep(compose("%.0f", 100*R.W.peso_troca), ".", ",") + " %. Não pode ser recomendado se não cumprir no cenário adverso.";
         if R.W.elegivel(2), Q.frase = extractBefore(Q.frase, " Não é"); end
     case 15, q = folha("PC1", "Hélice: ");  q.txt = q.txt(3:8,:);  por(q, 1:4, ["" "140px" "140px" "90px"], 1, "Hélice");
         q = folha("PC1", "Topo da subida");  por(q, 1:4, ["" "160px" "130px" "110px"], 1, "Topo da subida, com a potência instalada");
@@ -91,7 +95,7 @@ switch k
     case 21, q = folha("PC4", "Ponto de projeto do motor");  por(q, [1 4 5 2], ["" "130px" "130px" "100px"], 1, "Ciclo nos dois pontos de cálculo");
         q = folha("PC4", "O que dimensiona");  por(q, [1 2 4 5], ["" "42%" "110px" "90px"], [1 2], "Condição que dimensiona cada parte");
         Q.frase = "Consumo: " + num(R.C.cr.c, 1) + " g/kWh em cruzeiro e " + num(R.C.to.c, 1) + " na descolagem.";
-    case 22, q = folha("PC4", "Verificação independente");  por(q, [1 2 4 5 6], ["" "36%" "100px" "110px" "110px"], [1 2]);
+    case 22, q = folha("PC4", "Verificação");  por(q, [1 2 4 5 6], ["" "36%" "100px" "110px" "110px"], [1 2]);
         Q.frase = "O ciclo ideal coincide com a solução exata. Breguet difere " + num(100*abs(R.C.d_breguet), 1) + " % no combustível de cruzeiro.";
     case 23, q = folha("PC5", "4. ");  por(q, 1:4, ["" "130px" "130px" "90px"], 1, "Volume, energia e eficiência");
         q = folha("PC5", "2. ");  q.txt(q.txt(:,2) == "", 2) = "-";  por(q, 1:4, ["" "130px" "130px" "90px"], 1, "Aquecimento do H₂ na descolagem");
@@ -110,13 +114,18 @@ switch k
     case 29, q = folha("PC7", "3. ");  por(q, 1:4, ["" "25%" "25%" "25%"], 1, "Comparação das arquiteturas");
         q = folha("PC7", "6. Mat");  por(q, 1:4, ["" "26%" "22%" "28%"], 1, "Evidência da maturidade");
         Q.frase = "TRL: SAF " + R.d.w.TRL_saf + ", LH₂ " + R.d.w.TRL_lh2 + " e híbrida " + R.d.w.TRL_hib + ".";
-    case 30, q = folha("PC7", "9. ");  q.txt = q.txt(q.txt(:,9) ~= "",:);  por(q, 1:9, ["" "68px" "68px" "68px" "68px" "68px" "68px" "68px" "120px"], 1, "Pesos por método");
-        n = sum(q.txt(:,9) == "SAF");  Q.frase = "A SAF tem a maior pontuação em " + n + " de " + size(q.txt, 1) + " métodos, e é a única que cumpre as restrições no cenário adverso.";
+    case 30, q = folha("PC7", "12. ");  por(q, [1 6 7 2 3 4], ["" "125px" "125px" "125px" "125px" "110px"], 1, "Massa à descolagem e folga (kg)");
+        q = folha("PC7", "Outros limites");  por(q, 1:4, ["" "170px" "170px" "150px"], 1, "Outros limites");  P_ = R.P;  n1 = @(x) strrep(num(x, 0), "-", "−");
+        Q.frase = "No adverso, a SAF tem " + n1(P_.com(2)) + " kg de folga: " + n0(R.U.m_real(1,3)) + " kg à descolagem, para um limite de " + n0(R.U.m_lim) + " kg. O LH₂ tem " + n1(P_.com(5)) + " kg: " + n0(R.U.m_real(2,3)) + " kg à descolagem.";
+    case 31, q = folha("PC7", "9. ");  q.txt = q.txt(q.txt(:,9) ~= "",:);  por(q, 1:9, ["" "68px" "68px" "68px" "68px" "68px" "68px" "68px" "120px"], 1, "Pesos por método");
+        n = sum(q.txt(:,9) == "SAF");  Q.frase = "A SAF tem a maior pontuação em " + n + " de " + size(q.txt, 1) + " métodos, e é a única que cumpre também no cenário adverso.";
         if sum(R.W.elegivel) ~= 1 || ~R.W.elegivel(1), Q.frase = extractBefore(Q.frase, ", e é") + "."; end
-        q = folha("PC7", "Domínio da SAF");  q.txt(end,:) = [];  por(q, 1:2, ["" "220px"], 1, "Fração dos pesos favorável à SAF");
-    case 31, Q.estudo = "robustez_escolha";  q = folha("PC3", "14. Robustez");  q.txt(end,:) = [];  por(q, 1:7, ["" "95px" "85px" "115px" "125px" "105px" "125px"], 1, "Uma hipótese alterada de cada vez");  x = numero(erase(q.txt(:,6), "%"));
+        q = folha("PC7", "Como se obtém");  por(q, [1 3], ["" "62%"], [1 2], "Como se obtém cada conjunto de pesos");
+    case 32, Q.estudo = "robustez_escolha";  q = folha("PC3", "14. Robustez");  q.txt(end,:) = [];  por(q, 1:7, ["" "95px" "85px" "115px" "125px" "105px" "125px"], 1, "Uma hipótese alterada de cada vez");  x = numero(erase(q.txt(:,6), "%"));
         Q.frase = "O ponto do projeto consome no máximo mais " + num(max(x), 1) + " % do que o melhor ponto de cada caso.";
         q = folha("PC3", "14. Carga");  q.txt(end,:) = [];  q.cab(1) = "TIT (K)";  por(q, 1:6, ["" "14%" "14%" "14%" "14%" "14%"], 1, "Consumo em cruzeiro com o motor à carga exigida (g/kWh)");
+    case 33, q = folha("PC6", "22. ");  por(q, [1 2 3 4], ["" "20%" "26%" "20%"], 1, "Escolhas entre valores publicados");  Q.frase = "Dados com valores publicados diferentes: " + size(q.txt,1) + ". O de maior efeito é a massa específica do motor: com os valores mais altos, a SAF deixa de cumprir no cenário adverso.";
+    case 34, q = folha("PC6", "23. ");  por(q, [1 2 3 4], ["" "28%" "20%" "20%"], 1, "Origem dos dados e classe da fonte");  Q.frase = "Potência, massa e consumo do motor: dados de uma aeronave de 19 lugares e do seu motor.";
 end
 Q.nome = L{k,2};  Q.mostra = L{k,3};  Q.ler = L{k,4};
 

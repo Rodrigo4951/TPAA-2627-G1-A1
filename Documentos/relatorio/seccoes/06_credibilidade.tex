@@ -1,0 +1,19 @@
+\section{Credibilidade do modelo}\label{sec:credibilidade}
+\orientacao{\textbf{Critério do guião: verificação e validação (10~\%).} Testes independentes, ordens de grandeza e dados externos. Separar \emph{verificação} (as equações estão bem resolvidas?) de \emph{validação} (o resultado concorda com a realidade?). \textbf{Espaço:} 1,5 páginas. \textbf{Evidência:} PC4 e PC6, secção 6.}
+\begin{table}[htb]\centering\small
+\caption{Verificação e validação.}\label{tab:validacao}
+\begin{tabularx}{\textwidth}{@{}lYl@{}}
+\toprule
+\textbf{Tipo}&\textbf{Teste}&\textbf{Diferença}\\\midrule
+Verificação&Ciclo ideal, com solução analítica&0\\
+Verificação&Combustível em cruzeiro pela equação de Breguet&1,6~\%\\
+Verificação&Ciclo com gases reais, calculado no Cantera&até 0,4~\%\\
+Verificação&Excel e MATLAB, calculados em separado&0 em 14\,657 células\\
+Validação&Consumo do CT7-5 na descolagem \cite{p40}&$-$17,3~\%\\
+Validação&Ciclo calibrado, em quatro motores de teste&até 3,7~\% em três; $-$7,7~\% no quarto\\\bottomrule
+\end{tabularx}\end{table}
+\begin{figure}[htb]\centering
+\includegraphics[width=0.52\textwidth]{validacao_consumo}
+\caption{Consumo do modelo e do motor real.}\label{fig:validacao}
+\end{figure}
+\escrever{Explicar porque o ciclo é otimista (sem sangrias, fugas nem acessórios) e a consequência: serve para comparar opções e não entra no balanço de massa. Indicar os limites da comparação.}

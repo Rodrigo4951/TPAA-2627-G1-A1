@@ -44,7 +44,8 @@ estado(gas, e.T0, e.p0, ar0);  h0 = double(gas.h);
 gas.SP = py.tuple({gas.s, e.p0});
 gas.HP = py.tuple({h0 + V0^2/2, e.p0});  T2 = double(gas.T);
 estado(gas, e.T0, e.p0, ar0);  s0 = double(gas.s);
-p2 = fzero(@(p) entropia(gas, T2, p*1e5) - s0, e.p0/1e5*[0.9 1.5])*1e5;
+gas.HP = py.tuple({h0 + e.nd*V0^2/2, e.p0});  T2s = double(gas.T);              % só ηd da energia cinética dá pressão
+p2 = fzero(@(p) entropia(gas, T2s, p*1e5) - s0, e.p0/1e5*[0.9 1.5])*1e5;
 estado(gas, T2, p2, ar0);  h2 = double(gas.h);
 [s.T3, h3] = passos(gas, e.OPR*p2, 1/e.npc);
 estado(gas, 298.15, 101325, ar0);  h298a = double(gas.h);
@@ -63,17 +64,19 @@ for i = 1:12
 end
 s.f = f;  s.cp4 = double(gas.cp);  s.g4 = s.cp4/double(gas.cv);
 queimado = gas.state;                                           % T, densidade e composição a TIT
-z = zeta(s.T3);  zar = z*(1+f)/(1+z*(1+f));
+z = zeta(s.T3);  zar = z*(1+f)/(1+z*(1+f));  f = (1-zar)*f;  g = 1 + f - zar;    % o ar de arrefecimento não recebe combustível
 
 % Turbina em passos pequenos até p5; tubeira isentrópica até p0
-V9 = V0*e.nn/(e.np*e.ncx*e.nm*e.npt);
+gas.SP = py.tuple({gas.s, e.p0});  h9 = double(gas.h);          % eficiência isentrópica da turbina, até à pressão ambiente
+gas.state = queimado;  [~, h9p] = passos(gas, e.p0, e.npt);  nt = (h4 - h9p)/(h4 - h9);
+V9 = V0*e.nn/(e.np*e.ncx*e.nm*nt);
 if V9 == 0, p5 = e.p0; else, p5 = fzero(@(p) tubeira(p*1e5), e.p0/1e5*[1.0001 1.6])*1e5; end
 gas.state = queimado;  [s.T5, h5] = passos(gas, p5, e.npt);
 s.cp_med = (h4-h5)/(e.TIT-s.T5);  s.g_med = s.cp_med/(s.cp_med - 8314.462618/double(gas.mean_molecular_weight));
 
-wt = (1-zar)*(1+f)*(h4-h5)/1000;  s.w = (e.nm*wt - (h3-h2)/1000)*e.ncx;
-Fj = (1+(1-zar)*f)*V9 - V0;
-s.c = (1-zar)*f/(s.w + Fj*V0/e.np/1000)*3.6e6;
+wt = g*(h4-h5)/1000;  s.w = (e.nm*wt - (h3-h2)/1000)*e.ncx;
+Fj = g*V9 - V0;
+s.c = f/(s.w + Fj*V0/e.np/1000)*3.6e6;
 
     function y = tubeira(p)
         gas.state = queimado;  [~, h] = passos(gas, p, e.npt);

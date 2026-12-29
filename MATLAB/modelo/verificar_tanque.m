@@ -47,6 +47,6 @@ Z.cabe    = sum(min([l.avioes{:,2}; l.avioes{:,3}]) >= Z.De, 2);  % em quantos a
 end
 
 function S = fator_forma(D, L, e)
-% Condução através de uma casca de espessura e num cilindro com duas meias esferas (m)
-x = D + 2*e;  S = 2*pi*L./log(x./(x + L).*(D + L)./D);
+% Condução através do isolamento (m): cilindro mais esfera (Incropera [53], tabela 3.3)
+r1 = D/2;  r2 = r1 + e;  S = 2*pi*L./log(r2./r1) + 4*pi./(1./r1 - 1./r2);
 end

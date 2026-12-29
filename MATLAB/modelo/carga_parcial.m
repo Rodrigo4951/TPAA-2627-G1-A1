@@ -2,12 +2,13 @@ function L = carga_parcial(e, carga)
 %CARGA_PARCIAL  O mesmo motor quando não se pede a potência toda (folha PC4, quadro "Carga parcial").
 %   e      entradas do ciclo a 100 % (entradas_ciclo)
 %   carga  potência pedida / potência disponível nessa condição de voo
-%   Turbinas estranguladas (Saravanamuttoo): (Tt3 − Tt2)/TIT constante e caudal proporcional a OPR/√TIT.
+%   Turbinas estranguladas (Saravanamuttoo): (T03 − T02)/TIT constante e caudal proporcional a OPR/√TIT.
 %   Eficiências das máquinas constantes: ligeiramente otimista.
 s0 = ciclo_turbohelice(e);  T = e.TIT;  L.it = zeros(6, 4);
 k  = (s0.T3 - s0.T2)/e.TIT;
 for i = 1:6
-    q = e;  q.TIT = T;  q.OPR = ((s0.T2 + k*T)/s0.T2)^(e.ga*e.npc/(e.ga-1));
+    q = e;  q.TIT = T;  T3 = s0.T2 + k*T;                       % OPR que dá este T03, com o cp entre T02 e T03
+    q.OPR = (T3/s0.T2)^(e.npc*(entalpia_ar(T3) - entalpia_ar(s0.T2))/(T3 - s0.T2)/e.R);
     s = ciclo_turbohelice(q);  r = q.OPR/sqrt(T)*s.w/(e.OPR/sqrt(e.TIT)*s0.w);
     L.it(i,:) = [T q.OPR s.c r];  L.s(i) = s;
     T = T*(carga/r)^(1/3.5);                                    % a potência varia com TIT^3,5, aproximadamente

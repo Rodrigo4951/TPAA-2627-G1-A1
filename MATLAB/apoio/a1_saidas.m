@@ -66,22 +66,29 @@ L = {
 4 'Altura da última pá do compressor'            'mm'     2  1 NaN  C.h_pa
 4 'Temperatura à saída do compressor'            'K'      0  0 NaN  C.to.T3
 4 'Temperatura à saída da turbina'               'K'      0  0 NaN  C.to.T5
-4 'Consumo com cp variável, cruzeiro'            'g/kWh'  1 -1 NaN  X.cr.c
+4 'Consumo com gases reais, cruzeiro'            'g/kWh'  1 -1 NaN  X.cr.c
 4 'LH₂: energia consumida face à SAF'                ''       4 -1 NaN  d.a.f_H2
 4 'Diferença face ao CT7-5 real'                 '%'      1  0 NaN  100*C.d_real
 4 'Erro do modelo com os dados do CT7-5'         '%'      1  0 NaN  100*S.d_ref
 5 'Massa SAF: propulsão e energia'               'kg'     0 -1 lim  I.total(1)
 5 'Massa LH₂: propulsão e energia'               'kg'     0 -1 lim  I.total(2)
-5 'Massa à descolagem, SAF'                      'kg'     0 -1 d.m.MTOM I.m_desc(1)
-5 'Massa à descolagem, LH₂'                      'kg'     0 -1 d.m.MTOM I.m_desc(2)
+5 'Massa à descolagem, SAF'                      'kg'     0 -1 U.m_lim I.m_desc(1)-M.m_margem
+5 'Massa à descolagem, LH₂'                      'kg'     0 -1 U.m_lim I.m_desc(2)-M.m_margem
 5 'Energia gasta na missão, SAF'                 'MJ'     0 -1 NaN  I.E_in(1)
 5 'Energia gasta na missão, LH₂'                 'MJ'     0 -1 NaN  I.E_in(2)
 5 'Eficiência global, SAF'                       '%'      2  1 NaN  100*I.eta(1)
 5 'Permutador de H₂'                             'kg'     1 -1 NaN  I.perm
 5 'Alimentação de LH₂'                           'kg'     1 -1 NaN  I.parcelas(5,2)
+6 'Massa à descolagem da SAF, adverso'         'kg'     0 -1 U.m_lim U.m_real(1,3)
+6 'Massa à descolagem do LH₂, adverso'         'kg'     0 -1 U.m_lim U.m_real(2,3)
+6 'Massa à descolagem da híbrida, adverso'     'kg'     0 -1 U.m_lim U.m_real(3,3)
 6 'Folga da SAF, favorável'                      'kg'     0  1 0    U.folga(1,1)
 6 'Folga da SAF, central'                        'kg'     0  1 0    U.folga(1,2)
 6 'Folga da SAF, adverso'                        'kg'     0  1 0    U.folga(1,3)
+6 'Folga da SAF, central, sem margem'           'kg'     0  1 0    R.P.sem(1)
+6 'Folga da SAF, adverso, sem margem'           'kg'     0  1 0    R.P.sem(2)
+6 'Folga do LH₂, adverso, sem margem'           'kg'     0  1 0    R.P.sem(5)
+6 'Folga da híbrida, adverso, sem margem'       'kg'     0  1 0    R.P.sem(8)
 6 'Folga do LH₂, favorável'                      'kg'     0  1 0    U.folga(2,1)
 6 'Folga do LH₂, central'                        'kg'     0  1 0    U.folga(2,2)
 6 'Folga do LH₂, adverso'                        'kg'     0  1 0    U.folga(2,3)
@@ -113,8 +120,8 @@ L = {
 7 'Idem, com os valores máximos de CO₂e'       '%'      1  0 NaN  100*W.co2_int(2,end)
 7 'TRL do LH₂ para pontuação igual'              ''       1  0 NaN  W.TRL_min
 7 'Casos em que a SAF é selecionada'  'de 512' 0  0 NaN  sum(J.ganha(1:4))
-7 'Domínio de pesos favorável à SAF' '%'      1  0 NaN  100*O.dominio(1)
-7 'Métodos de agregação favoráveis à SAF'         'de 5'   0  0 NaN  sum(N.melhor == "SAF")
+7 'Conjuntos de pesos favoráveis à SAF'           'de 5'   0  0 NaN  sum(O.melhor == "SAF")
+7 'Normalizações favoráveis à SAF'                'de 3'   0  0 NaN  sum(N.melhor == "SAF")
 7 'Pontuação da híbrida, com durabilidade'       ''       3  1 NaN  W.pont(8,3)
 7 'Voos entre revisões do motor'                 'voos'   0  1 NaN  W.voos};
 T = cell2table(L, 'VariableNames', {'etapa','nome','unidade','casas','sentido','limite','valor'});

@@ -1,0 +1,281 @@
+% Caderno de decisão. Compilar nesta pasta com: latexmk -pdf caderno.tex
+% Os campos a amarelo (\preencher{...}) são para o grupo completar.
+\documentclass{../comum/tpaa}
+\documento{Caderno de decisão}
+\subtitulo{Propulsão de uma aeronave commuter de 19 passageiros}
+\dataentrega{\preencher{data de entrega}}
+
+% Ficha de decisão: os seis campos do guião, secção 14, e o registo
+\newenvironment{ficha}[2]{\subsection*{#1\quad #2}\addcontentsline{toc}{subsection}{#1\quad #2}%
+  \begin{small}\setlength{\LTpre}{2pt}\setlength{\LTpost}{6pt}\begin{longtable}{@{}>{\leavevmode\bfseries\color{tpaaazul}}L{2.35cm}>{\setlength{\parskip}{3pt}}L{\dimexpr\linewidth-2.35cm-2\tabcolsep}@{}}\toprule\endfirsthead\toprule\endhead\bottomrule\endfoot}%
+  {\end{longtable}\end{small}}
+\newcommand{\campo}[2]{#1&#2\\\addlinespace[3pt]}
+
+\begin{document}
+\capa
+\tableofcontents
+\clearpage
+\section{Âmbito}
+
+Este caderno conta como se chegou à solução do projeto A1: o que se decidiu em cada etapa, com que prova, que alternativas ficaram de lado e o que obrigaria a mudar de ideias. Acompanha o projeto desde o primeiro marco e mostra também o que mudou entre as entregas e a versão atual.
+
+Foram registadas as escolhas em que havia mais do que um caminho defensável e em que a opção altera um resultado ou a recomendação. O mesmo critério vale para os dados: quando as fontes publicam valores diferentes, indica-se o adotado, os outros e o efeito de os usar. Um valor mais adequado à aeronave do projeto substitui o anterior; quando não é adotado, a razão fica escrita na ficha.
+
+Cada ficha segue os seis campos do guião, secção 14, e indica onde está a prova: a folha e a secção do Excel e a figura, com os mesmos números na interface. A referência [n] é a da folha Referências; as usadas neste caderno estão no fim. Os valores são os da folha A1 Project Mission.xlsx, em 29/12/2026.
+
+\textbf{Os limites de massa são definidos com uma margem de projeto} de 3~\% do MTOM (264~kg), como recomendam o Anexo A1, secção 8, e Raymer~\cite{p16}, p. 564. O limite é de 8536~kg para a aeronave completa à descolagem, ou de 2436~kg para propulsão e energia. A folga é a distância a esse limite. Só quando se indica \textbf{sem margem} a comparação é feita com o MTOM.
+
+\section{Resumo das decisões}
+
+O quadro mostra a evolução de cada decisão, desde os marcos entregues: Pitch 1 (P1, 22/10/2026), Pitch 2 (P2, 12/11/2026) e Pitch 3 (P3, 03/12/2026).
+
+\begin{small}
+\begin{longtable}{@{}L{\dimexpr 0.0783\linewidth-1.6000\tabcolsep}L{\dimexpr 0.2410\linewidth-1.6000\tabcolsep}L{\dimexpr 0.2952\linewidth-1.6000\tabcolsep}L{\dimexpr 0.2651\linewidth-1.6000\tabcolsep}L{\dimexpr 0.1205\linewidth-1.6000\tabcolsep}@{}}
+\toprule
+\textbf{N.º} & \textbf{Assunto} & \textbf{Nos marcos entregues} & \textbf{Atual} & \textbf{Estado} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{N.º} & \textbf{Assunto} & \textbf{Nos marcos entregues} & \textbf{Atual} & \textbf{Estado} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+D-01 & Potência instalada & Fator 2,4 do Anexo: 3,16~MW (P2 e P3) & 2148~kW, potência específica do Beechcraft 1900D & Alterada \\
+D-02 & Polar da aeronave e sustentação máxima na descolagem & Polar do Anexo com $\pm$10~\%; descolagem não verificada (P2 e P3) & Polar do Anexo, com $k$ de 0,042 a 0,061 nos cenários; $C_{L,\text{máx}}$ de 1,9 & Nova \\
+D-03 & Motor de referência & PT6A-67F para a massa e PW123 para o consumo (P2) & PT6A-67D para a massa e para o consumo & Alterada \\
+D-04 & Seleção preliminar das arquiteturas & Elétrica excluída (P1). \LHd{} e híbrida: NO GO de prioridade (P2) & Elétrica excluída. SAF e \LHd{} finalistas & Confirmada \\
+D-05 & Configuração da arquitetura a \LHd{} & Turbina e 250~mm de isolamento (P2) & Turbina e 100~mm de isolamento & Alterada \\
+D-06 & Solução de arrefecimento da pá & Serpentina com película (P2) & Furos retos com TBC & Alterada \\
+D-07 & Temperatura à entrada da turbina e razão de pressões & TIT de 1700~K (P2) & TIT de 1450~K e OPR de 20 & Alterada \\
+D-08 & Material e limite de temperatura da pá & Limite de 1200~K. IN-738LC e CMSX-4 em comparação (P2) & Limite de 1200~K e CMSX-10 & Liga alterada \\
+D-09 & Método e papel do modelo do ciclo & Não apresentada & El-Sayed com a Tabela A-17; massa com consumo publicado & Nova \\
+D-10 & Método de análise da sensibilidade e da incerteza & Casos nominal e adverso (P2). Varrimento de três parâmetros (P3) & Três cenários, um parâmetro de cada vez e combinações & Alargada \\
+D-11 & Critério de escolha dos dados e aplicabilidade à classe & Dados de motores maiores em alguns casos (P2) & Dados da classe de 19 lugares; os restantes, justificados & Alargada \\
+D-12 & Regra de decisão, critérios e pesos & Cumprimento no nominal e no adverso (P2) & Três passos: admissibilidade, matriz e cenário adverso & Alargada \\
+D-13 & Maturidade e intensidade carbónica & Não apresentada & TRL 7, 4 e 5; \COd{}e mínimo publicado & Nova \\
+D-14 & Arquitetura recomendada & SAF, escolha provisória (P2 e P3) & Turbo-hélice a SAF & Confirmada \\
+\end{longtable}
+\end{small}
+
+\section{Decisões}
+
+% ---------------------------------------------------------------- D-01
+\begin{ficha}{D-01}{Potência instalada}
+\campo{Decisão}{Adotar a potência específica do Beechcraft 1900D (0,244~kW/kg), o que conduz a \textbf{2148~kW} no veio, em dois motores.}
+\campo{Evidência}{Aeronave certificada da mesma classe, com 19 lugares: Cai et al.~\cite{p3}.\par Verificação com um motor inoperativo, a 35~\textdegree{}C e no MTOM: são exigidos 2121~kW (folga de 1,3~\%).\par Verificação em cruzeiro, com a potência contínua: 1463~kW no central e 1762~kW no cenário adverso, dos 2148~kW instalados. O PT6A-67D dá 954~kW durante 5~min e 906~kW em contínuo~\cite{p9}; consegue 1613~shp e está limitado a 1279~shp~\cite{p37}, o que compensa grande parte da perda de potência em altitude.\par Localização: PC1, linhas 63 e 80 a 89; Fig. 1.1.}
+\campo{Hipóteses}{A potência escala com a massa máxima à descolagem. O Anexo A1 indica o fator 2,4 como preliminar e permite substituí-lo.}
+\campo{Alternativas}{\textbf{Fator 2,4 sobre a potência de cruzeiro (Anexo A1):} cerca de 3161~kW, um motor 47~\% mais potente. Acrescenta 434~kg e a SAF deixa de cumprir no cenário adverso.\par \textbf{Cálculo da corrida de descolagem:} exigiria pista, flaps e polar de descolagem, que o Anexo não define.}
+\campo{Incerteza}{Falta a polar de descolagem da aeronave. O efeito dos dados que o Anexo não define está na D-02.}
+\campo{Revisão}{Rever se a potência garantida pelo fabricante for inferior à adotada, ou se a sustentação máxima na descolagem for inferior à adotada (D-02), que define a menor folga.}
+\campo{Registo}{Etapa: PC1. Data da decisão: \preencher{data}. Autoria e verificação: secção~\ref{sec:autoria}.}
+\end{ficha}
+
+% ---------------------------------------------------------------- D-02
+\begin{ficha}{D-02}{Polar da aeronave e sustentação máxima na descolagem}
+\campo{Decisão}{Manter a polar do Anexo A1 no caso central ($C_{D0}$ de 0,030 e $k$ de 0,050), usar nos cenários os limites de $k$ publicados para a classe (0,042 a 0,061) e adotar um $C_{L,\text{máx}}$ de 1,9 com flaps de descolagem.}
+\campo{Evidência}{\textbf{$C_{D0}$:} o ensaio em voo de um Jetstream 31, de 19 lugares, deu 0,0376 para uma asa de 25,1 m\textsuperscript{2}~\cite{p72}. Referido aos 32 m\textsuperscript{2} do projeto, equivale a 0,0295 a 0,0312. Confirma o Anexo.\par \textbf{$k$:} a equação de Raymer~\cite{p16} dá 0,042 para uma asa com o alongamento do Jetstream 31 (10); o ensaio dessa aeronave deu 0,061~\cite{p72}. O valor do Anexo fica entre os dois.\par \textbf{$C_{L,\text{máx}}$:} sem flaps, o ensaio do Jetstream 31 cobre valores até 1,33; o túnel de vento dá 1,28, com até mais 0,30 pela diferença de escala, ou seja, 1,58~\cite{p72}. Os flaps de fenda acrescentam 0,39 a 0,52 na descolagem (Raymer~\cite{p16}, eq. 12.21). O total, 1,7 a 2,1, é coerente com as gamas publicadas: 1,6 a 2,2~\cite{p6} e 1,6 a 2,0~\cite{p16}. Adota-se o centro.\par Com um motor inoperativo, a 35~\textdegree{}C e no MTOM, são exigidos 2121~kW, para 2148~kW instalados: folga de 1,3~\%.\par Localização: PC1, linhas 82 a 91 e 121 a 127; PC6, secções 1, 22 e 24; Fig. 6.3 e 6.4.}
+\campo{Hipóteses}{A polar do Anexo é a da aeronave do enunciado. Flaps de fenda em 55~\% da asa, com 60 a 80~\% do efeito máximo na descolagem.}
+\campo{Alternativas}{\textbf{Usar o $k$ medido (0,061) também no caso central:} é um valor real, mas de outra asa. O Anexo não indica a envergadura, pelo que não se pode afirmar que seja mais válido para esta aeronave. Se fosse usado, a folga da SAF no central passaria de 729 para cerca de 697~kg e a recomendação seria a mesma.\par \textbf{Manter o intervalo de $\pm$10~\% do Anexo para $k$:} deixaria de fora o valor medido na classe. A folga da SAF no cenário adverso seria 250~kg, em vez de 232: o intervalo alargado é menos favorável, mas mais bem fundamentado.\par \textbf{$C_{L,\text{máx}}$ de 2,0 ou superior:} no limite superior da gama de Raymer. Seria uma escolha favorável ao projeto, sem o tipo de flap definido.\par \textbf{Aumentar a potência para cumprir no MTOM com o dado mais desfavorável:} exigiria mais 9~\% de potência e 86~kg de motor em todos os voos, para cobrir uma condição rara. A norma prevê outra solução: fixar o peso máximo à descolagem para cada altitude e temperatura (14 CFR 25.1533~\cite{p8}).}
+\campo{Incerteza}{Faltam a envergadura, o tipo de flap e a polar de descolagem. Com um $C_{L,\text{máx}}$ de 1,6, a potência chega até 8493~kg; com um $k$ de 0,061, até 8292~kg. Nos dois casos, o peso previsto da SAF (8071~kg) é possível.\par Com os dois em simultâneo, o limite seria 8008~kg, 63~kg abaixo do peso previsto. No cenário adverso, a SAF pesaria 8304~kg, sem contar a margem de projeto. A potência chega até 8393~kg em dia normal e até 8207~kg a 35~\textdegree{}C: em dia quente seria necessário reduzir 97~kg (PC6, secção 24; risco R-06).}
+\campo{Revisão}{Rever quando a asa estiver definida. No MTOM, a folga com um motor inoperativo anula-se com um $C_{L,\text{máx}}$ de 1,83 ou um $k$ de 0,051. Com o peso previsto da SAF, só se anula com 1,38 ou 0,065.}
+\campo{Registo}{Etapa: PC1 e PC6. Data da decisão: \preencher{data}. Autoria e verificação: secção~\ref{sec:autoria}.}
+\end{ficha}
+
+% ---------------------------------------------------------------- D-03
+\begin{ficha}{D-03}{Motor de referência}
+\campo{Decisão}{Utilizar o PT6A-67D como referência de massa (0,245~kg/kW) e de consumo em cruzeiro (324,9~g/kWh).}
+\campo{Evidência}{É o motor do Beechcraft 1900D, da classe de 19 lugares. Massa e potência: ficha da EASA~\cite{p9}. Consumo: Cai et al.~\cite{p3}, obtido com um modelo da NASA calibrado com dados publicados da aeronave.\par A regressão de cinco motores certificados difere 4,9~\% da massa adotada. Com esse valor, a folga da SAF no adverso seria 187~kg com margem e 451~kg sem margem.\par O PT6A-67D é preferido à regressão porque é um motor existente, certificado e em serviço numa aeronave de 19 lugares, com massa e consumo do mesmo motor.\par Localização: PC2, secções 1 e 2; PC6, secções 10 e 11; Fig. 6.1.}
+\campo{Hipóteses}{Massa proporcional à potência. Nas fases fora do cruzeiro, o consumo segue a proporção entre fases do PW123 (Lammen et al.~\cite{p4}).}
+\campo{Alternativas}{\textbf{PT6A-67F:} 0,204~kg/kW. É o mais leve da família, mas não equipa uma aeronave desta classe.\par \textbf{CT7-5A2:} 0,274~kg/kW e 280~g/kWh. A SAF mantém 377~kg de folga no cenário adverso.\par \textbf{PT6A-67D com perdas de instalação:} 368~g/kWh~\cite{p82}. A SAF mantém 232~kg de folga no cenário adverso.}
+\campo{Incerteza}{Faltam a massa instalada e o consumo medido em voo de um motor com a potência do projeto (1074~kW). O GE H85, do L 410 NG, tem 0,317~kg/kW. Com esse valor, a SAF não cumpre no cenário adverso (risco R-01).}
+\campo{Revisão}{Rever se a massa específica do motor selecionado exceder a adotada em mais de 25,2~\%, ou o consumo em mais de 37,7~\%.}
+\campo{Registo}{Etapa: PC2. Data da decisão: \preencher{data}. Autoria e verificação: secção~\ref{sec:autoria}.}
+\end{ficha}
+
+% ---------------------------------------------------------------- D-04
+\begin{ficha}{D-04}{Seleção preliminar das arquiteturas}
+\campo{Decisão}{Excluir a arquitetura elétrica, manter a híbrida como admissível e não finalista, e selecionar SAF e \LHd{} como finalistas.}
+\campo{Evidência}{Massa de propulsão e energia: SAF 1707~kg, \LHd{} 1699~kg (1763~kg com a alimentação e o permutador, na PC5), híbrida 1928~kg e elétrica 7173~kg, para um limite de 2436~kg.\par Volume de armazenamento: SAF 1,05~\mc{}, \LHd{} 5,83~\mc{}, híbrida 1,19~\mc{} e elétrica 3,86~\mc{}, para um limite de 9~\mc{}.\par Localização: PC2, secções 3 a 5; PC6, secções 2 e 24; Fig. 2.1.}
+\campo{Hipóteses}{Mesma missão, potência e reserva para as quatro arquiteturas. Bateria de 400~Wh/kg e índice gravimétrico do tanque de 0,35, assinalados como hipóteses para 2040.}
+\campo{Alternativas}{\textbf{Híbrida como finalista:} mais 221~kg do que a SAF, para uma redução de energia de 1,6~\%. Não cumpre no cenário adverso: excede o limite de massa em 79~kg.\par \textbf{Elétrica com a melhor bateria do Anexo (600~Wh/kg):} insuficiente, porque seriam necessários 1341~Wh/kg.}
+\campo{Incerteza}{Falta a demonstração, em sistemas aeronáuticos, da bateria de 400~Wh/kg e do índice do tanque de 0,35. As duas hipóteses favorecem as alternativas à SAF. Ainda assim, com um motor atual, só a SAF cumpre no cenário adverso.}
+\campo{Revisão}{Reabrir a elétrica com baterias de 1341~Wh/kg ou mais. Aprofundar a híbrida só se justificaria acima de 1710~Wh/kg, valor que iguala a massa da SAF.}
+\campo{Registo}{Etapa: PC2. Data da decisão: \preencher{data}. Autoria e verificação: secção~\ref{sec:autoria}.}
+\end{ficha}
+
+% ---------------------------------------------------------------- D-05
+\begin{ficha}{D-05}{Configuração da arquitetura a \LHd{}}
+\campo{Decisão}{Adotar turbina a hidrogénio, em vez de pilha de combustível, e um tanque com 100~mm de isolamento.}
+\campo{Evidência}{Com turbina: 1763~kg, folga de 673~kg no caso central. Com pilha (valor intermédio do Anexo): 2175~kg, folga de 261~kg.\par O isolamento de 100~mm minimiza a soma da espuma com o \Hd{} perdido no solo: 106~kg, face a 131~kg com 50~mm e 169~kg com 250~mm.\par Localização: PC2, secções 9 e 12; PC6, secção 2; Fig. 2.2.}
+\campo{Hipóteses}{Tanque cilíndrico de alumínio 2219 (Tzoumakis et al.~\cite{p13}) e 10~h entre abastecer e voar~\cite{p38}.}
+\campo{Alternativas}{\textbf{Pilha de combustível:} consome menos \Hd{}, mas só cumpriria no cenário adverso com 3,25~kW/kg. O máximo do Anexo é 4,0~kW/kg e o valor atual 0,50~\cite{p32}. O acréscimo de consumo do cenário adverso é o do motor e não se aplica à pilha.\par \textbf{Isolamento de 250~mm:} no cenário adverso, o tanque ocuparia 11,19~\mc{}, acima do limite de 9~\mc{}.}
+\campo{Incerteza}{Faltam dados de um tanque aeronáutico construído e ensaiado com esta dimensão. O índice de 0,35 é uma hipótese; os tanques atuais têm 0,15 a 0,20~\cite{p20}. Falta também a geometria da fuselagem, que o Anexo não define.}
+\campo{Revisão}{Reconsiderar o \LHd{} se for demonstrado um índice de pelo menos 0,304 no cenário adverso. Reconsiderar a pilha se atingir 3,25~kW/kg, já com o arrefecimento.}
+\campo{Registo}{Etapa: PC2 e PC5. Data da decisão: \preencher{data}. Autoria e verificação: secção~\ref{sec:autoria}.}
+\end{ficha}
+
+% ---------------------------------------------------------------- D-06
+\begin{ficha}{D-06}{Solução de arrefecimento da pá}
+\campo{Decisão}{Adotar furos retos com revestimento cerâmico (TBC), com 4,5~\% de ar de arrefecimento, em fração do gás.}
+\campo{Evidência}{Temperatura do metal no caso adverso: 1171~K, para um limite de projeto de 1200~K.\par O varrimento exige 3,4~\% de ar. Adotam-se 4,5~\% para que o caso adverso cumpra também com o perfil de temperatura máximo publicado (exige 4,1~\%) e com dois dos dez furos obstruídos (exige 4,4~\%).\par Convecção nos furos: Incropera et al.~\cite{p53}, eqs. 8.60 e 8.63, para tubos curtos com entrada em aresta viva.\par Solução em serviço em motores desta dimensão: Bevilacqua e Lightfoot~\cite{p50}.\par Localização: PC3, secções 1, 3, 4, 9 e 12; Fig. 3.1.}
+\campo{Hipóteses}{Temperatura média por pá, na descolagem, com 10 furos lisos de 0,9~mm. O caso adverso junta um erro de 25~\% nas correlações de convecção~\cite{p53} a um perfil de temperatura de 0,10.}
+\campo{Alternativas}{\textbf{Sem arrefecimento:} 1360~K no caso adverso, não cumpre.\par \textbf{Furos retos sem TBC:} 1233~K no caso adverso, não cumpre.\par \textbf{Serpentina com película:} adequada a pás maiores. As soluções dessas pás não são redutíveis a esta escala, por fragilidade dos núcleos e tolerâncias de fabrico~\cite{p50}.}
+\campo{Incerteza}{Falta o perfil de temperatura à saída da câmara de combustão deste motor. Num combustor de turbo-hélice pequeno, o valor publicado é 0,044 a 0,063~\cite{p51}; o caso adverso usa 0,10. Num combustor de mistura pobre, de motores maiores, chega a 0,145~\cite{p52}: a pá também cumpre, porque o ar foi escolhido com esse valor. O limite do projeto é 0,167, inferior ao máximo geral de 0,20 citado em~\cite{p51} (risco R-05).}
+\campo{Revisão}{Rever se o perfil exceder 0,167 ou se o revestimento se perder em serviço: no caso adverso sem TBC, o metal atinge 1233~K. Com a condutividade do TBC envelhecido (1,54~W/mK), atinge 1191~K e cumpre.}
+\campo{Registo}{Etapa: PC3. Data da decisão: \preencher{data}. Autoria e verificação: secção~\ref{sec:autoria}.}
+\end{ficha}
+
+% ---------------------------------------------------------------- D-07
+\begin{ficha}{D-07}{Temperatura à entrada da turbina e razão de pressões}
+\campo{Decisão}{Adotar TIT de \textbf{1450~K} e OPR de \textbf{20}.}
+\campo{Evidência}{Consumo de 215,4~g/kWh, 2,2~\% acima do mínimo do varrimento (1350~K e OPR 25), com um caudal de ar 20~\% inferior: motor de menor dimensão.\par O ar mínimo exigido é 3,4~\%, abaixo dos 5~\% habituais num rotor (Boyle~\cite{p46}).\par A TIT está na gama dos motores certificados da classe: 1369 a 1528~K (Strack~\cite{p40}).\par Localização: PC3, secções 6 e 14; Fig. 3.2, 3.3 e 4.1.}
+\campo{Hipóteses}{Eficiência do compressor dependente da altura das pás (Bermperis et al.~\cite{p5}) e ar mínimo que mantém a pá no limite, no caso adverso.}
+\campo{Alternativas}{\textbf{1700~K (valor de partida do Anexo):} acima da gama dos motores da classe. A 1650~K, os furos retos já exigem 10,8~\% de ar.\par \textbf{1550~K (mínimo do Anexo):} exige 6,7~\% de ar e, com o ar adotado, a pá atinge 1239~K no caso adverso.\par \textbf{1350~K:} menor consumo, mas exige um motor com mais 25~\% de ar.\par \textbf{OPR de 25, com 1450~K:} consumo de 214,1~g/kWh, 0,6~\% inferior, com pás do compressor mais curtas e um OPR ainda mais afastado dos motores da classe. OPR de 15: 221,2~g/kWh.}
+\campo{Incerteza}{Falta a geometria do compressor: a velocidade axial e a razão entre os raios do cubo e da ponta são hipóteses. Em 16 hipóteses alternativas, o ponto adotado fica 1,7 a 3,2~\% acima do consumo mínimo, sempre com um motor 19 a 28~\% mais pequeno. O OPR é superior ao dos motores certificados da classe (10,6 a 16,9).}
+\campo{Revisão}{Rever se o ar exigido ultrapassar 5~\% ou se não existir um motor com este OPR (risco R-13). Neste caso, a massa e o consumo do balanço não se alteram.}
+\campo{Registo}{Etapa: PC3 e PC4. Data da decisão: \preencher{data}. Autoria e verificação: secção~\ref{sec:autoria}.}
+\end{ficha}
+
+% ---------------------------------------------------------------- D-08
+\begin{ficha}{D-08}{Material e limite de temperatura da pá}
+\campo{Decisão}{Adotar a liga monocristalina CMSX-10 e um limite de projeto de \textbf{1200~K} para o metal.}
+\campo{Evidência}{Folga até ao limite da liga, no caso adverso: 152~K no CMSX-10 (limite de 1323~K~\cite{p45}) e 82~K no Inconel 738 (limite de 1253~K~\cite{p55}).\par O limite de projeto está na gama de 1173 a 1223~K, indicada por Erickson~\cite{p42} para o metal da secção quente de turbinas industriais. O mesmo valor, 1200~K, é utilizado num estator de uma aeronave de 19 lugares (Bermperis et al.~\cite{p5}).\par Localização: PC3, secções 1 e 7.}
+\campo{Hipóteses}{Limite aplicado à temperatura média do metal. A vida da pá é estimada apenas em ordem de grandeza (Larson-Miller).}
+\campo{Alternativas}{\textbf{Inconel 738:} cumpre, com menor folga e vida cerca de 22 vezes menor.\par \textbf{Compósito cerâmico SiC/SiC:} maior limite de temperatura, mas sem evidência de pás rotativas em serviço.\par \textbf{Limite de 1172~K (Whitney~\cite{p43}), o mais baixo encontrado:} a pá também o cumpre no caso adverso (1171~K), mas sem folga.}
+\campo{Incerteza}{Faltam as tensões na pá e os dados de fluência da liga nessas condições. As fontes para o limite variam entre 1172~K~\cite{p43} e 1250~K~\cite{p44}.}
+\campo{Revisão}{Rever se a análise de fluência da liga, com as tensões da pá, indicar um limite inferior a 1171~K.}
+\campo{Registo}{Etapa: PC3. Data da decisão: \preencher{data}. Autoria e verificação: secção~\ref{sec:autoria}.}
+\end{ficha}
+
+% ---------------------------------------------------------------- D-09
+\begin{ficha}{D-09}{Método e papel do modelo do ciclo}
+\campo{Decisão}{Calcular o ciclo pelo método de El-Sayed~\cite{p67}, com o cp do ar da Tabela A-17~\cite{p96} às temperaturas de cada zona. Utilizar o ciclo para selecionar a TIT e o OPR e para analisar tendências. O balanço de massa utiliza o consumo publicado do PT6A-67D.}
+\campo{Evidência}{O ciclo prevê 210,3~g/kWh em cruzeiro e 226,9~g/kWh na descolagem, 17,3~\% abaixo do CT7-5 real~\cite{p40}.\par Com a composição real dos gases, o consumo em cruzeiro é 214,0~g/kWh: o ciclo adotado subestima-o em 1,8~\%. O Cantera confirma o cálculo com uma diferença máxima de 0,4~\%.\par Calibração pelo método da aula 10: um fator (1,213), ajustado no CT7-5 e verificado em quatro motores. O erro não excede 3,7~\% em três deles. No TPE331-11, de menor potência, é de $-$7,7~\%, acima da tolerância de 5~\%.\par Localização: PC4, linhas 6 a 40, 62, 127 e 190 a 209; Rastreabilidade; Fig. 4.2 e 4.3.}
+\campo{Hipóteses}{Gases tratados como ar, eficiências constantes e ar de arrefecimento sem trabalho na turbina. O ar sangrado para a pá não recebe combustível (El-Sayed~\cite{p67}, eq. 5.56). O modelo não inclui fugas nem acessórios.}
+\campo{Alternativas}{\textbf{Um só cp para o ar frio e outro para os gases quentes:} mais simples, mas os valores não acompanham a temperatura. Com o cp do ar frio em todo o motor, o consumo seria 206,6~g/kWh.\par \textbf{Consumo do ciclo no balanço de massa:} reduziria o combustível de 787 para 509~kg, valor inferior ao que um motor real consome.\par \textbf{Ciclo calibrado:} 630~kg. O fator foi obtido na descolagem, o motor do projeto tem potência inferior à do motor de ajuste, e o único motor com OPR próximo de 20 não é um valor medido.}
+\campo{Incerteza}{Faltam dados medidos e publicados de um motor desta classe com OPR próximo de 20.}
+\campo{Revisão}{Rever se o consumo medido de um motor com OPR próximo de 20, na descolagem, diferir mais de 5~\% dos 275,2~g/kWh do ciclo calibrado. A tolerância de 5~\% é a da aula 10.}
+\campo{Registo}{Etapa: PC4. Data da decisão: \preencher{data}. Autoria e verificação: secção~\ref{sec:autoria}.}
+\end{ficha}
+
+% ---------------------------------------------------------------- D-10
+\begin{ficha}{D-10}{Método de análise da sensibilidade e da incerteza}
+\campo{Decisão}{Separar duas análises. \textbf{Sensibilidade:} quanto reage a folga de massa quando uma entrada muda. Mede-se variando um parâmetro de cada vez. \textbf{Incerteza:} dispersão da folga por as entradas não serem conhecidas com exatidão. Avalia-se propagando os intervalos plausíveis em três cenários (favorável, central e adverso) e em todas as combinações dos extremos.}
+\campo{Evidência}{\textbf{Resultado da verificação:} as combinações mostram que os efeitos se somam. As interações explicam 0,2~\% da variação da folga na SAF e 1,2~\% no \LHd{}. A análise de um parâmetro de cada vez é, por isso, suficiente.\par As duas definições são as da aula S11, diapositivo 3. O guião, secção 11, recomenda intervalos plausíveis quando não há dados para uma distribuição de probabilidade.\par Localização: PC6, secções 1, 2, 4, 5, 14 e 19; Fig. 6.2 a 6.5, 6.8 e 6.9.}
+\campo{Hipóteses}{\textbf{Dados a que se aplica (PC6, secções 1, 4, 5 e 14):} massa da aeronave, $C_{D0}$, $k$, eficiência da hélice, consumo e massa específica do motor. No \LHd{}, também o índice gravimétrico do tanque.\par \textbf{Intervalos:} do Anexo A1 ou publicados. O cenário adverso junta massa da aeronave +5~\%, $C_{D0}$ +10~\%, $k$ de 0,061, eficiência da hélice de 0,78, índice do tanque de 0,25 e consumo +13~\%.\par \textbf{Critério de entrada nos cenários:} entram os dados que podem ocorrer em conjunto na mesma aeronave. Os dois limites do consumo são do PT6A-67D: projeção 2035+~\cite{p2} e perdas de instalação~\cite{p82}. A massa específica do motor não entra, porque os seus limites são de outros motores, com outro consumo. É avaliada com motores reais, nas combinações e pelo valor crítico.}
+\campo{Alternativas}{\textbf{Só um parâmetro de cada vez:} mais simples, mas não mostra se os efeitos se somam.\par \textbf{Simulação com distribuições de probabilidade:} daria uma probabilidade de incumprimento, mas exigiria distribuições sem fonte.}
+\campo{Incerteza}{Falta informação estatística sobre a massa e o consumo da classe, pelo que não é possível indicar uma probabilidade. Em 1 de 64 combinações, a SAF não cumpre o limite com margem. É a que junta todos os dados desfavoráveis e o motor mais pesado da classe. Mesmo assim, fica 224~kg abaixo do MTOM.}
+\campo{Revisão}{Analisar em conjunto, e não um de cada vez, os dados que interajam entre si. É o caso da TIT e do OPR: com eles, as interações no ciclo sobem de 1,7 para 6,4~\%, pelo que foram varridos em conjunto (D-07).}
+\campo{Registo}{Etapa: PC6. Data da decisão: \preencher{data}. Autoria e verificação: secção~\ref{sec:autoria}.}
+\end{ficha}
+
+% ---------------------------------------------------------------- D-11
+\begin{ficha}{D-11}{Critério de escolha dos dados e aplicabilidade à classe}
+\campo{Decisão}{Escolher cada dado por esta ordem: documentos da unidade curricular; valor de uma aeronave de 19 lugares ou de um motor de potência semelhante; valor de aeronaves maiores, só quando não depende da dimensão ou quando é ajustado. Os outros valores publicados entram nos cenários ou nos riscos. \textbf{Horizonte:} a decisão é de 2026, para operar cerca de 2040 (guião, secção 5). A tecnologia que já existe entra com o valor atual, demonstrado; a que ainda não existe com este desempenho entra com o valor previsto na literatura para 2040, assinalado como hipótese.}
+\campo{Evidência}{\textbf{Os dados que definem a massa da SAF são todos da classe:} potência e consumo do Beechcraft 1900D~\cite{p3}, massa do motor PT6A-67D~\cite{p9} e fator de instalação de uma aeronave de 19 lugares~\cite{p15}.\par \textbf{Dados de aeronaves maiores:} do PW123~\cite{p4} usa-se apenas a proporção do consumo entre fases. A eficiência da hélice é adimensional e foi publicada para Mach e altitude quase iguais aos do projeto~\cite{p2}. O tanque de \LHd{}~\cite{p13} foi redimensionado para o \Hd{} da missão.\par \textbf{Eficiência da hélice de 0,84:} valor único. Com 0,73 na subida e 0,86 em cruzeiro~\cite{p1}, o combustível variaria 6~kg, porque os dois efeitos se compensam.\par \textbf{Eficiência do compressor:} 0,87 no ciclo, publicada para um turbo-hélice~\cite{p41}, e 0,84 na seleção da TIT e do OPR, por as pás serem curtas~\cite{p5}. Com 0,84, o consumo do ciclo passaria de 210,3 para 215,7~g/kWh, sem efeito na massa.\par Localização: PC6, secções 13, 22 e 23; Rastreabilidade; Referências.}
+\campo{Hipóteses}{Uma grandeza adimensional, como uma eficiência ou um coeficiente, pode ser usada entre classes se as condições de voo forem semelhantes.}
+\campo{Alternativas}{\textbf{Usar sempre o valor mais desfavorável:} cada dado já entra com esse valor no cenário adverso. No caso central, daria uma aeronave que não existe.\par \textbf{Usar soluções de motores maiores:} serpentina com película na pá e TIT de 1700~K foram apresentadas no Pitch 2 e abandonadas, por não serem aplicáveis a esta dimensão (fichas D-06 e D-07).}
+\campo{Incerteza}{Nem todos os dados têm mais do que uma fonte independente. A PC6, secção 22, reúne 14 dados com valores publicados diferentes, a escolha feita e o efeito de usar o outro valor. A secção 23 indica a classe de origem de cada dado.}
+\campo{Revisão}{Rever um dado quando for publicado um valor medido numa aeronave de 19 lugares ou num motor de cerca de 1100~kW.}
+\campo{Registo}{Etapa: PC1 a PC7. Data da decisão: \preencher{data}. Autoria e verificação: secção~\ref{sec:autoria}.}
+\end{ficha}
+
+% ---------------------------------------------------------------- D-12
+\begin{ficha}{D-12}{Regra de decisão, critérios e pesos}
+\campo{Decisão}{Decidir em três passos: (1) os limites de massa e de volume no caso central definem as soluções admissíveis; (2) o Pareto e a matriz comparam as admissíveis; (3) a solução recomendada tem de cumprir também no cenário adverso. Pesos: massa 40~\%, energia 25~\%, TRL 25~\% e \COd{} 10~\%.}
+\campo{Evidência}{O guião, secção 12, limita a matriz às soluções admissíveis. A aula S11, diapositivos 22 a 26, compara primeiro no caso nominal e verifica depois a admissibilidade no cenário crítico.\par Normalização pelo melhor valor e soma ponderada: Hwang e Yoon~\cite{p97}, eqs. 2.2, 2.4 e 3.24. Os pesos resultam da ordem de importância definida pelo grupo, pelo método rank-sum~\cite{p92}: com n critérios, o da posição r recebe $n+1-r$ pontos.\par A SAF tem a maior pontuação em 7 de 8 cenários de pesos. Com a normalização mínimo-máximo da aula S11, a SAF tem a maior pontuação entre as finalistas (0,650, face a 0,350 do \LHd{}); com a híbrida incluída, as duas são equivalentes (0,650).\par Localização: PC7, secções 1, 4, 9 e 11; Fig. 7.1, 7.2 e 7.4.}
+\campo{Hipóteses}{Massa em primeiro lugar, por ser a restrição mais condicionante. Energia e maturidade a par. \COd{} avaliado pela intensidade carbónica do combustível, para não duplicar a energia.}
+\campo{Alternativas}{\textbf{Aplicar o cenário adverso antes da matriz:} só a SAF seria admissível e não haveria comparação. A recomendação seria a mesma.\par \textbf{Pontuar sem limites prévios:} permitiria recomendar uma solução que não cumpre a missão.\par \textbf{Pesos pelo centroide das ordens (ROC):} Barron e Barrett~\cite{p93} recomendam-no, com base em simulação. Com 209 conjuntos de pesos de decisores reais, Burk e Nehring~\cite{p91} concluem o contrário: o ROC é o mais afastado e o rank-sum está entre os três mais próximos. Com o ROC, a SAF teria uma vantagem maior (0,950, face a 0,907).\par \textbf{Outras formas de converter a ordem em pesos (PC7, secção 9):} a SAF tem a maior pontuação em mais dois dos quatro métodos alternativos. Com o inverso das ordens, que dá mais peso ao \COd{}, as pontuações são equivalentes (0,909 da SAF e 0,913 do \LHd{}). Com pesos iguais, que não utilizam a ordem, o \LHd{} tem a maior (0,891, face a 0,819). A recomendação não se altera: o \LHd{} não cumpre no cenário adverso.}
+\campo{Incerteza}{A ordem de importância é um juízo do grupo: falta a validação por decisores externos. Os quatro métodos de pesos alternativos e os oito cenários de pesos medem o efeito desse juízo.}
+\campo{Revisão}{Rever a ordenação se o peso do \COd{} exceder 14,0~\% ou se o do TRL for inferior a 18,9~\%, com os restantes na mesma proporção.}
+\campo{Registo}{Etapa: PC7. Data da decisão: \preencher{data}. Autoria e verificação: secção~\ref{sec:autoria}.}
+\end{ficha}
+
+% ---------------------------------------------------------------- D-13
+\begin{ficha}{D-13}{Maturidade e intensidade carbónica}
+\campo{Decisão}{Atribuir TRL 4 ao \LHd{}, TRL 7 à SAF a 100~\% e TRL 5 à híbrida. Utilizar, na pontuação, o valor mínimo publicado de \COd{}e de cada combustível: 13,9 g/MJ na SAF e 4,3 g/MJ no \LHd{}.}
+\campo{Evidência}{\textbf{\LHd{}, TRL 4:} o sistema de alimentação de \LHd{} para uma turbina aeronáutica foi ensaiado em laboratório, e a própria fonte indica TRL 4 (DLR~\cite{p25}). O programa Clean Aviation situa esta tecnologia em TRL 4 a 5 na fase 1 e em TRL 6 só na fase 2~\cite{p26}.\par \textbf{\LHd{}, voos realizados:} não demonstram uma turbina a \LHd{} numa aeronave de passageiros. O Dornier 228 da ZeroAvia utilizou \Hd{} gasoso e pilha de combustível, num só lado~\cite{p106}. O turbo-hélice da classe de 1~MW voou numa aeronave não tripulada, e a fonte não indica se o \Hd{} era líquido~\cite{p27}.\par \textbf{SAF, TRL 7:} voos com 100~\% de SAF em turbo-hélices da ATR, em 2022~\cite{p24}. Correspondem à definição de TRL 7 da NASA: protótipo do sistema demonstrado em ambiente operacional~\cite{p115}. Nenhuma fonte consultada atribui um TRL a esta utilização.\par \textbf{Híbrida, TRL 5:} valor atribuído pela IEA às aeronaves híbridas regionais~\cite{p112}. É coerente com o ensaio em terra iniciado em 2026, com voo previsto para 2027~\cite{p28}. O TRL 6 é ainda uma meta do projeto DEMETRA, até 2030~\cite{p113}, e da NASA~\cite{p114}.\par \textbf{\COd{}e de ciclo de vida:} Peter et al.~\cite{p19}, tabela 1.\par Localização: PC2, secção 6; PC6, secções 15, 17, 18 e 21; PC7, secção 4; Fig. 6.11.}
+\campo{Hipóteses}{O TRL refere-se à tecnologia específica de cada arquitetura do projeto (no \LHd{}, turbina alimentada a hidrogénio líquido) e não ao hidrogénio na aviação em geral. Os combustíveis são comparados no mesmo critério, o valor mínimo de \COd{}e.}
+\campo{Alternativas}{\textbf{TRL 5 a 6 para o \LHd{} (aula de 22/10, diapositivo 22):} o exemplo é o conceito ZEROe da Airbus, que o próprio diapositivo descreve como ainda em fase de protótipo. A IEA atribui 5 à aeronave regional a hidrogénio e ao tanque de \LHd{}, e 6 à combustão direta numa turbina~\cite{p112}. Manteve-se 4, por ser o nível do sistema de \LHd{} para turbina ensaiado. Com TRL 5, a pontuação do \LHd{} seria 0,926, superior à da SAF (0,922). A recomendação não mudaria: o \LHd{} não cumpre a massa no cenário adverso.\par \textbf{TRL 6 a 7 para a híbrida (mesmo diapositivo):} o exemplo é o Ampaire Electric EEL, um Cessna 337 de 3 passageiros~\cite{p116}, fora da classe do projeto. Mesmo com TRL 7, a pontuação da híbrida seria 0,916, inferior à da SAF (0,922).\par \textbf{TRL 9 para a SAF:} válido para misturas até 50~\% e para a produção por HEFA~\cite{p112}. Não é coerente com o \COd{}e utilizado, que é o da SAF a 100~\%.\par \textbf{Valor máximo de \COd{}e nos dois combustíveis:} o peso limiar do \COd{} passa de 14,0 para 12,8~\%. Com o máximo só na SAF, passa a 11,0~\%. Mantém-se acima dos 10~\% adotados.}
+\campo{Incerteza}{Falta a demonstração em voo de um sistema completo com turbina e hidrogénio líquido. Com a tecnologia de 2040 em todas as arquiteturas, incluindo o motor, o \LHd{} já cumpre no cenário adverso, com 75~kg de folga. É o caso mais próximo de alterar a decisão: a escolha passa a depender só da pontuação (0,922 da SAF e 0,890 do \LHd{}). Com TRL 5, o \LHd{} passaria a ter a maior pontuação. Antes de o recomendar, seria necessário confirmar a potência com um motor inoperativo: no adverso, o peso excederia em 69~kg o que a potência permite em dia normal (PC6, secção 24).}
+\campo{Revisão}{Rever a pontuação se o TRL do \LHd{} atingir 4,9, ou seja, se for demonstrado o nível 5. Rever a recomendação se, em simultâneo, o \LHd{} cumprir a massa no cenário adverso: com um índice do tanque de pelo menos 0,304, ou com um valor inferior se o motor for também de 2040.}
+\campo{Registo}{Etapa: PC2 e PC7. Data da decisão: \preencher{data}. Autoria e verificação: secção~\ref{sec:autoria}.}
+\end{ficha}
+
+% ---------------------------------------------------------------- D-14
+\begin{ficha}{D-14}{Arquitetura recomendada}
+\campo{Decisão}{\textbf{Turbo-hélice a SAF, com dois motores.} Confiança média.}
+\campo{Evidência}{Passo 1: SAF, \LHd{} e híbrida são admissíveis no caso central. Passo 2: a SAF tem a maior pontuação (0,922; \LHd{} 0,890; híbrida 0,844). Passo 3: só a SAF cumpre também no cenário adverso.\par Massa da SAF à descolagem, para um limite de 8536~kg: 7807~kg no central (folga de 729~kg) e 8304~kg no adverso (folga de 232~kg).\par No adverso, o \LHd{} excede o limite em 265~kg (8801~kg à descolagem) e a híbrida em 79~kg (8615~kg).\par \textbf{A folga é adequada:} no cenário adverso, com todos os dados no valor desfavorável em simultâneo, restam 496~kg até ao MTOM (5,6~\%). São 1,9 vezes a margem de 264~kg do Anexo A1 e 2,4 vezes a folga do Beechcraft 1900D em serviço (211~kg).\par \textbf{Face à prática (PC7, secção 13):} Raymer~\cite{p16} recomenda reservar 3 a 15~\% da massa vazia. A folga central, 993~kg, cobre o máximo (768~kg). Cobre também o aumento médio de 19~\% da massa vazia, do conceito à entrada em serviço, observado em quatro projetos (973~kg)~\cite{p81}.\par \textbf{Só o combustível aumenta com o arrasto no cenário adverso:} a potência instalada é fixada pelo MTOM (D-01) e chega também neste cenário (1762 dos 2148~kW em cruzeiro). A massa do motor só mudaria se a potência instalada mudasse.\par A folga é uma reserva de projeto e não uma margem de segurança de voo: a aeronave nunca descola acima do MTOM.\par \textbf{O que a anularia:} uma massa do motor 25,2~\% superior à adotada, ou um consumo 37,7~\% superior ao do PT6A-67D. A regressão de cinco motores indica mais 4,9~\% de massa (D-03): a massa garantida do motor é a primeira informação a confirmar.\par Localização: PC6, secções 2, 11 e 24; PC7, secções 1, 4, 7, 8, 12 e 13; Fig. 6.2 e 7.1.}
+\campo{Hipóteses}{SAF a 100~\% aprovado em 2040. A norma atual permite misturas até 50~\%~\cite{p18}.}
+\campo{Alternativas}{\textbf{\LHd{}:} menor consumo de energia e menor \COd{}e, mas não cumpre a massa no cenário adverso com um motor atual e tem menor maturidade.\par \textbf{Híbrida:} dominada pelo \LHd{} em massa e energia, e não cumpre a massa no cenário adverso.}
+\campo{Incerteza}{Falta confirmar a massa do motor garantida pelo fabricante, a massa da aeronave no fim do projeto, a temperatura local da pá, a aprovação da SAF a 100~\% e a sua disponibilidade (riscos R-01 a R-05).}
+\campo{Revisão}{Passar a considerar o \LHd{} se o índice do tanque for de pelo menos 0,304 no cenário adverso, ou se houver um motor de 2040, e, em simultâneo, o peso do \COd{} exceder 14,0~\% ou o TRL exceder 4,9.\par Rever a SAF se a eficiência da hélice for inferior a 0,641, ou se o consumo exceder o adotado em mais de 37,7~\%.}
+\campo{Registo}{Etapa: PC7. Data da decisão: \preencher{data}. Autoria e verificação: secção~\ref{sec:autoria}.}
+\end{ficha}
+
+\section{Alterações face aos marcos entregues}
+
+O quadro compara os valores apresentados nos Pitch 2 (12/11/2026) e 3 (03/12/2026) com os atuais.
+
+\begin{small}
+\begin{longtable}{@{}L{\dimexpr 0.2108\linewidth-1.5000\tabcolsep}L{\dimexpr 0.2410\linewidth-1.5000\tabcolsep}L{\dimexpr 0.2229\linewidth-1.5000\tabcolsep}L{\dimexpr 0.3253\linewidth-1.5000\tabcolsep}@{}}
+\toprule
+\textbf{Grandeza} & \textbf{Entregue} & \textbf{Atual} & \textbf{Razão da alteração} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Grandeza} & \textbf{Entregue} & \textbf{Atual} & \textbf{Razão da alteração} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+Potência instalada & 3,16~MW (Pitch 2 e 3) & 2,15~MW & O fator 2,4 do Anexo é preliminar. Substituído pela potência específica de uma aeronave certificada (D-01). \\
+Massa específica do motor & 0,2045~kg/kW (Pitch 3) & 0,245~kg/kW & O PT6A-67F é o mais leve da família. O PT6A-67D equipa a aeronave de referência (D-03). \\
+Consumo da SAF em cruzeiro & 294~g/kWh (Pitch 2) & 324,9~g/kWh & Valor publicado para o motor de referência, em vez da curva de carga do PW123 (D-03). \\
+TIT & 1700~K (Pitch 2) & 1450~K & Valor de partida do Anexo, acima da gama dos motores da classe (D-07). \\
+Arrefecimento & Serpentina com película (Pitch 2) & Furos retos com TBC & Solução não redutível à dimensão da pá do projeto (D-06). \\
+Liga da pá & IN-738LC e CMSX-4 em comparação (Pitch 2) & CMSX-10 & Maior limite de temperatura, com dados publicados para o conjunto liga e revestimento (D-08). \\
+Isolamento do tanque de \LHd{} & 250~mm (Pitch 2) & 100~mm & O valor anterior era o de um tanque para pilha de combustível. Passou a minimizar espuma e \Hd{} perdido (D-05). \\
+Massa do sistema SAF, caso central & 1899~kg (Pitch 2 e 3) & 1707~kg & Consequência das alterações de potência, motor e consumo. \\
+Folga da SAF, caso central & 537~kg (Pitch 2 e 3) & 729~kg com margem; 993~kg sem margem & Idem. A margem de projeto passou a ser indicada em separado. \\
+\LHd{} no cenário adverso & Não cumpre massa nem volume (Pitch 2) & Não cumpre massa ($-$265~kg); cumpre volume (7,71~\mc{}) & O volume cumpre com o novo isolamento e a menor potência. \\
+Cenário adverso & Consumo +10~\%; massa da aeronave fixa (Pitch 2) & Massa da aeronave +5~\%; consumo +13~\%; $k$ de 0,061 & Intervalos do Anexo A1 ou medidos na classe (D-02 e D-10). \\
+Condição de revisão da SAF & Massa específica do motor acima de 0,24~kg/kW, com $C_{D0}$ e $\eta_p$ desfavoráveis (Pitch 3) & Acima de 0,306~kg/kW, no cenário adverso & A menor potência aumentou a folga. \\
+\textbf{Recomendação} & \textbf{SAF} & \textbf{SAF} & \textbf{Sem alteração.} \\
+\end{longtable}
+\end{small}
+
+\section{Autoria e verificação}\label{sec:autoria}
+
+O guião, secção 16, pede o registo da tarefa concreta, do resultado produzido, da autoria e da verificação por outro estudante. As responsabilidades devem rodar pelo menos uma vez depois da PC4.
+
+\begin{small}
+\begin{longtable}{@{}L{\dimexpr 0.1627\linewidth-1.6000\tabcolsep}L{\dimexpr 0.3855\linewidth-1.6000\tabcolsep}L{\dimexpr 0.1627\linewidth-1.6000\tabcolsep}L{\dimexpr 0.1627\linewidth-1.6000\tabcolsep}L{\dimexpr 0.1265\linewidth-1.6000\tabcolsep}@{}}
+\toprule
+\textbf{Etapa} & \textbf{Resultado produzido} & \textbf{Autor} & \textbf{Verificado por} & \textbf{Data} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Etapa} & \textbf{Resultado produzido} & \textbf{Autor} & \textbf{Verificado por} & \textbf{Data} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+PC1 & Requisitos, perfil de missão e potência & \preencher{nome} & \preencher{nome} & \preencher{data} \\
+PC2 & Seleção preliminar das arquiteturas e tanque de \LHd{} & \preencher{nome} & \preencher{nome} & \preencher{data} \\
+PC3 & Temperatura da pá e seleção do arrefecimento & \preencher{nome} & \preencher{nome} & \preencher{data} \\
+PC4 & Modelo do ciclo, verificação e calibração & \preencher{nome} & \preencher{nome} & \preencher{data} \\
+PC5 & Balanço integrado de massa, volume e energia & \preencher{nome} & \preencher{nome} & \preencher{data} \\
+PC6 & Sensibilidade, incerteza e valores críticos & \preencher{nome} & \preencher{nome} & \preencher{data} \\
+PC7 & Matriz de decisão, riscos e recomendação & \preencher{nome} & \preencher{nome} & \preencher{data} \\
+Implementação & Folha de cálculo, código e interface & \preencher{nome} & \preencher{nome} & \preencher{data} \\
+\end{longtable}
+\end{small}
+
+\textbf{Rotação depois da PC4:} \preencher{indicar que responsabilidades mudaram, de quem para quem}.
+
+\textbf{Utilização de IA:} a estrutura e a redação inicial deste caderno foram preparadas com apoio do Claude (Anthropic), a partir do modelo e das fontes do projeto. O conteúdo foi revisto e completado pelos autores em \preencher{data}. O detalhe consta da declaração de IA.
+
+\printbibliography[title={Fontes citadas}]
+\end{document}

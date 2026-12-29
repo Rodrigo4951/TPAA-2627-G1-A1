@@ -41,7 +41,7 @@ M.E_tot  = sum(M.E);                            % MJ  <- dimensiona o combustív
 end
 
 function s = trocos(m, v_kt, t_min, massa, sinal)
-% P = (D·V ± massa·g·razão)/η_p em cada troço; na descida o peso ajuda (sinal −)
+% P = (D·V ± massa·g·razão)/ηpr em cada troço; na descida o peso ajuda (sinal −)
 i = 0:4;  if sinal < 0, i = 4:-1:0; end
 Veq  = v_kt*0.514444;                           % m/s, velocidade equivalente
 q    = 0.5*1.225*Veq^2;

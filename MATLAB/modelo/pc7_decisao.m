@@ -18,7 +18,7 @@ W.TRL    = [w.TRL_saf w.TRL_lh2 w.TRL_hib];
 W.pareto_E   = dominada(W.m_desc, W.E_in);
 W.pareto_CO2 = dominada(W.m_desc, W.CO2);
 
-%% 4. Matriz de decisão: nota = melhor / valor (TRL: valor / melhor)
+%% 4. Matriz de decisão, para as admissíveis no caso central: nota = melhor / valor (TRL: valor / melhor). Hwang e Yoon [97], eqs. 2.2, 2.4 e 3.24
 %   O CO₂ entra pela intensidade carbónica do combustível (g/MJ). O total da missão repetia a energia.
 W.nota = [min(W.m_desc)./W.m_desc; min(W.E_in)./W.E_in; W.TRL/max(W.TRL); min(W.FE)./W.FE];
 p = [w.massa w.energia w.trl w.co2];
@@ -38,7 +38,7 @@ W.pont(8,:) = 0.9*W.pont(1,:) + 0.1*[1 1 min(1, w.n_bat/W.voos)];
 [~, im] = max(W.pont, [], 2);
 W.melhor = W.nomes(im)';
 
-%% Escolha: primeiro as restrições, depois a pontuação. Só é elegível quem cumpre no central e no adverso
+%% Escolha em três passos: admissíveis no central, pontuação e confirmação no cenário adverso (aula S11, diapositivos 22 a 26)
 W.elegivel = W.admissivel(1:3) == "Admissível" & W.adverso == "Cumpre";
 q = W.pont(1,:);  q(~W.elegivel) = -inf;  [x, ie] = max(q);
 W.escolha = "Nenhuma";  if x > -inf, W.escolha = W.nomes(ie); end

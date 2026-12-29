@@ -20,10 +20,12 @@ b.G   = mg./area*(1/cosd(48.2) + 1/cosd(61.9))/2;               % kg/(m²·s), m
 b.Re  = b.G.*b.corda/1000/4.96e-5;                              % ar a 1300 K
 b.h_g = 0.037*b.Re.^0.8*0.719^(1/3)*0.082./(b.corda/1000).*(1 + a.hg);
 
-%% Lado do ar: tubo curto (Incropera, eqs. 8.60 e 8.63) com nervuras
+%% Lado do ar: tubo curto (Incropera, eqs. 8.60 e 8.63; C e m para entrada de aresta viva, problema 8.78)
 b.m_pa = z.*mg/30;                                              % kg/s por pá (30 pás)
 b.Red  = b.m_pa./(t.n_furos*pi*t.d_furo.^2/4).*t.d_furo/3.843e-5;   % ar a 850 K
-b.h_c  = 0.023*b.Red.^0.8*0.716^0.4.*(1 + (t.d_furo*1000./b.altura).^(2/3)) ...
+rd     = max(b.Red, 1);                                         % sem ar o Reynolds é zero e a potência negativa não existe
+b.ent  = 1 + 24*rd.^-0.23./(b.altura./(t.d_furo*1000)).^(0.815 - 2.08e-6*rd);   % efeito da entrada: Nu médio / Nu desenvolvido
+b.h_c  = 0.023*b.Red.^0.8*0.716^0.4.*b.ent ...
          *0.0596./t.d_furo.*t.nervuras.*(1 - a.hc);
 
 %% Balanço: resistências em série, da pá para o ar

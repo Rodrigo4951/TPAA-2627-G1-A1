@@ -1,0 +1,24 @@
+\section{Restrição térmica e materiais}\label{sec:termica}
+\orientacao{\textbf{Critério do guião: integração térmica, materiais, massa e sistema (15~\%), com a secção~\ref{sec:resultados}.} Pretende-se uma restrição quantitativa com consequência na arquitetura; penaliza-se a lista de materiais sem consequência. \textbf{Espaço:} 1,5 páginas. \textbf{Evidência:} PC3; caderno, D-06 a D-08.}
+\subsection{Balanço de calor na pá}
+\begin{equation}
+Q=\frac{T_\text{rel}-T_c}{\sum R}\qquad\qquad T_m=T_\text{rel}-Q\left(R_\text{gás}+R_\text{TBC}\right)\qquad\qquad \varphi=\frac{\text{TIT}-T_m}{\text{TIT}-T_c}
+\end{equation}
+\escrever{Explicar o balanço: resistências em série, do gás até ao ar (gás, revestimento, parede, furo e aquecimento do ar). $T_\text{rel}$ é a temperatura do gás relativa à pá em rotação. Convecção: Incropera et al. \cite{p53}, eqs. 7.38, 8.60 e 8.63.}
+\begin{table}[htb]\centering\small
+\caption{Temperatura do metal da pá na descolagem (limite de projeto: 1200 K).}\label{tab:pa}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Solução}&\textbf{Central (K)}&\textbf{Caso adverso (K)}&\textbf{Resultado}\\\midrule
+Sem arrefecimento&1297&1360&Não cumpre\\
+Furos retos&1135&1233&Não cumpre no adverso\\
+Furos retos e revestimento cerâmico&1080&1171&Cumpre\\\bottomrule
+\end{tabular}\end{table}
+\subsection{Escolha da TIT e do OPR}
+\begin{figure}[htb]\centering
+\begin{minipage}[t]{0.49\textwidth}\centering\includegraphics[width=\linewidth]{sensibilidade_TIT}\caption{Sensibilidade do consumo à TIT, com o ar mínimo que a pá exige.}\label{fig:tit}\end{minipage}\hfill
+\begin{minipage}[t]{0.49\textwidth}\centering\includegraphics[width=\linewidth]{sensibilidade_OPR}\caption{Sensibilidade do consumo ao OPR.}\label{fig:opr}\end{minipage}
+\end{figure}
+\escrever{Dizer que o ponto escolhido não é o de menor consumo: gasta mais 2,2~\%, mas o motor precisa de menos 20~\% de ar e é mais pequeno.}
+\subsection{Consequência na arquitetura}
+\escrever{Fechar a ligação: sem revestimento a pá falha no caso adverso; o arrefecimento limita a TIT a valores dos motores da classe (1369 a 1528 K \cite{p40}); liga CMSX-10 \cite{p42,p45}.}

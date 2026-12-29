@@ -8,7 +8,7 @@ Q.SOT  = [t.SOT c.TIT];
 Q.Tref = 0.5*(Q.SOT + C.to.T3);
 Q.rotor = [0.03*Q.Tref - 29.684; 0.03*Q.Tref - 28.12]/100;      % [limite inferior; superior]
 Q.andar = [0.056*Q.Tref - 55.3;  0.056*Q.Tref - 48.605]/100;
-Q.modelo = C.to.zar;                                            % fração do ar do compressor
+Q.modelo = C.to.b;                                              % fração do ar do compressor
 Q.dif    = Q.modelo./Q.rotor(1,:) - 1;
 Q.custo_andar = [co("Andar completo, gás frio") co("Andar completo, gás quente")]/co("Base") - 1;
 

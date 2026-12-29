@@ -37,16 +37,16 @@ L = {
 't.zeta t.t_tbc t.d_furo t.n_furos t.T_lim c.TIT c.OPR'
 
 'PC4'
-'Consumo em função do OPR'
+'Sensibilidade do consumo ao OPR'
 'Consumo específico em cruzeiro em função do OPR, com duas hipóteses para a eficiência do compressor.'
 'Os losangos representam o mesmo ponto de projeto, um em cada curva.'
-'Com eficiência constante, o aumento do OPR reduz o consumo até OPR 30. Com a eficiência dependente da altura das pás, o mínimo desloca-se para OPR 20, porque pás mais curtas são menos eficientes e o ar de arrefecimento é mais quente.'
-'A correlação entre eficiência e altura da pá admite um compressor totalmente axial. É uma hipótese conservadora.'
+'Com eficiência constante, o aumento do OPR reduz o consumo até perto de OPR 35. Com a eficiência dependente da altura das pás, o mínimo desloca-se para perto de OPR 25, porque pás mais curtas são menos eficientes e o ar de arrefecimento é mais quente.'
+'A correlação entre eficiência e altura da pá admite um compressor totalmente axial. A perda é aplicada a todos os andares, embora só os últimos tenham pás curtas: o consumo calculado é superior ao esperado (folha 4, linha 104).'
 'c.OPR c.npc0 c.npc c.Va c.rc c.TIT'
 
 'PC4'
 'Consumo: modelo e motor real'
-'Consumo específico na descolagem: ciclo do projeto (análises fria e quente) e motor real CT7-5.'
+'Consumo específico na descolagem: ciclo do projeto (ar frio e Tabela A-17) e motor real CT7-5.'
 'A barra cinzenta é o CT7-5, motor certificado desta gama de potência. A terceira barra é o modelo com o OPR e a TIT do CT7-5.'
 'O modelo subestima o consumo. Com os dados do motor real a diferença mantém-se, pelo que é atribuída ao modelo.'
 'O modelo não inclui fugas, acessórios nem perdas de instalação. O balanço de massa utiliza o consumo real do PT6A-67D.'
@@ -65,8 +65,8 @@ L = {
 'Folga de massa (disponível menos utilizada) nos cenários favorável, central e adverso.'
 'Fundo verde: cumpre. Amarelo: folga inferior a 10 % da massa disponível. Vermelho: não cumpre.'
 'No cenário adverso todos os dados assumem o valor desfavorável em simultâneo. O LH₂ é mais penalizado por depender também do índice gravimétrico do tanque.'
-'O cenário adverso é um caso limite, de baixa probabilidade.'
-'m.aeronave u.d_aer u.d_pol u.np_adv u.ig_adv a.ig'
+'O cenário adverso é um caso limite: todos os dados no valor desfavorável em simultâneo. Sem distribuições publicadas, não se indica uma probabilidade.'
+'m.aeronave u.d_aer u.d_pol u.k_adv u.np_adv u.ig_adv a.ig'
 
 'PC6'
 'Fatorial: calculado e previsto'
@@ -74,10 +74,10 @@ L = {
 'Em abcissas, a folga prevista pela regressão linear; em ordenadas, a calculada pelo modelo. Pontos sobre a reta indicam efeitos aditivos.'
 'Os pontos seguem a reta, o que valida a análise de um parâmetro de cada vez.'
 'Os pontos na zona vermelha são combinações que não cumprem o limite de massa.'
-'u.d_aer u.d_pol u.np_adv u.ig_adv'
+'u.d_aer u.d_pol u.k_adv u.np_adv u.ig_adv'
 
 'PC6'
-'Contribuição de cada parâmetro para a variação da folga'
+'Contribuição de cada parâmetro para a incerteza da folga'
 'Fração da variância da folga atribuída a cada parâmetro no fatorial.'
 'As barras maiores identificam os parâmetros cuja incerteza é prioritário reduzir. Cada cor soma 100 %.'
 'Na SAF predominam a massa específica do motor e a massa da aeronave. No LH₂ predomina o índice gravimétrico do tanque, que é uma hipótese para 2040.'
@@ -89,11 +89,11 @@ L = {
 'Pontuação de cada arquitetura, decomposta pelos quatro critérios.'
 'Cada parcela é o produto do peso pela pontuação do critério. A pontuação é 1 na melhor alternativa. O total está indicado acima da barra.'
 'A massa e a energia diferenciam pouco as alternativas. A diferença resulta do TRL, favorável à SAF, e do CO₂, favorável ao LH₂.'
-'A pontuação só é utilizada para ordenar alternativas que cumprem as restrições. No cenário adverso, apenas a SAF as cumpre.'
+'A matriz ordena as soluções admissíveis no caso central. A recomendação exige também o cumprimento no cenário adverso, que só a SAF verifica.'
 'w.massa w.energia w.trl w.co2 w.TRL_lh2'
 
 'PC7'
-'Pontuação em função do peso do CO₂'
+'Sensibilidade da pontuação ao peso do CO₂'
 'Variação da pontuação com o peso do CO₂, mantendo a proporção entre os restantes critérios.'
 'O ponto preto assinala a igualdade entre SAF e LH₂. A linha a pontos é o peso adotado.'
 'O aumento do peso do CO₂ favorece o LH₂, que tem menor intensidade carbónica.'
@@ -125,7 +125,7 @@ L = {
 'c.npc c.npt m.np c.PCI c.TIT c.OPR'
 
 'PC6'
-'Varrimento da SAF, cenário central'
+'Sensibilidade da folga da SAF: varrimento, cenário central'
 'Folga da SAF em função de cada parâmetro, com os restantes no valor central.'
 'O zero em abcissas corresponde ao valor central. O declive indica a sensibilidade.'
 'A relação é praticamente linear e a folga mantém-se positiva em toda a gama.'
@@ -133,10 +133,10 @@ L = {
 'm.CD0 m.np a.P_ref a.m_ref'
 
 'PC6'
-'Varrimento da SAF, cenário adverso'
+'Sensibilidade da folga da SAF: varrimento, cenário adverso'
 'Folga da SAF em função de cada parâmetro, com os restantes no valor adverso.'
 'Fundo verde: cumpre. Amarelo: folga inferior a 10 % da massa disponível. Vermelho: não cumpre.'
-'A folga só se torna negativa com uma massa específica do motor cerca de 19 % superior à adotada. O GE H85, do L 410 NG, excede esse valor.'
+'A folga só se torna negativa com uma massa específica do motor cerca de 25 % superior à adotada. O GE H85, do L 410 NG, excede esse valor.'
 'É a condição mais exigente: a variação de um parâmetro sobreposta ao cenário adverso.'
 'm.CD0 u.np_adv u.d_aer'
 
@@ -150,18 +150,18 @@ L = {
 
 'PC4'
 'Consumo e modelo dos gases'
-'Consumo do ciclo com quatro modelos de propriedades dos gases, incluindo o Cantera.'
-'A análise quente é a adotada no projeto. A linha a tracejado é o CT7-5 real.'
-'A análise fria subestima o consumo por utilizar as propriedades do ar em todo o motor. A análise quente é conservadora face ao modelo de cp variável.'
-'O Cantera considera a dissociação dos gases, que o modelo de cp variável não inclui.'
-'c.cpg c.gg c.TIT c.OPR'
+'Consumo do ciclo com três modelos de propriedades dos gases.'
+'O cp do ar da Tabela A-17 é o adotado no projeto. A linha a tracejado é o CT7-5 real.'
+'O cp do ar frio subestima o consumo. A Tabela A-17, às temperaturas do ciclo, aproxima-se dos gases reais, mas o consumo é 1,8 % inferior.'
+'O modelo dos gases reais inclui o vapor de água e o CO₂, mas não a dissociação.'
+'c.TIT c.OPR'
 
 'PC5'
 'Efeito das propriedades dos gases de H₂'
 'Folga do LH₂ com e sem a redução de consumo de energia associada aos gases de combustão do H₂.'
-'Barra cinzenta: consumo de energia igual ao da SAF. Barra laranja: valor adotado.'
+'Barra cinzenta: consumo de energia igual ao da SAF. Segunda barra: valor adotado.'
 'A combustão do H₂ produz mais vapor de água, com cp superior, o que aumenta o trabalho específico da turbina e reduz a energia consumida.'
-'Calculado com cp variável e confirmado com o Cantera. Não altera o cumprimento dos requisitos.'
+'Calculado com a composição real dos gases. Não altera o cumprimento dos requisitos.'
 'a.f_H2 a.ig'
 
 'PC2'
@@ -173,10 +173,10 @@ L = {
 'a.isol l.p_max a.LD l.t_chao a.ig'
 
 'PC6'
-'Folga em função do horizonte tecnológico'
+'Folga com a tecnologia atual e com a de 2040'
 'Folga no cenário adverso com os dados do projeto, com a tecnologia atual e com a tecnologia prevista para 2040.'
 'Fundo verde: cumpre. Amarelo: folga inferior a 10 % da massa disponível. Vermelho: não cumpre.'
-'Com a tecnologia atual, apenas a SAF cumpre. O LH₂ e a híbrida dependem das hipóteses para 2040.'
+'Com a tecnologia atual, apenas a SAF cumpre. Com a de 2040, incluindo um motor mais leve e económico, cumprem as três, e a escolha depende da pontuação.'
 'O projeto atribui às alternativas dados de 2040 e à SAF dados atuais, hipótese que favorece as alternativas.'
 'u.ig_hoje_a u.bat_hoje_a u.prj_m u.prj_c'
 
@@ -189,10 +189,10 @@ L = {
 'a.isol l.passo a.ig'
 
 'PC3'
-'Consumo em função da TIT'
+'Sensibilidade do consumo à TIT'
 'Consumo em cruzeiro para cada TIT, com a fração mínima de ar que mantém o metal no limite de temperatura.'
 'O losango é o ponto de projeto.'
-'O aumento da TIT melhora o ciclo, mas exige mais ar de arrefecimento. Com furos lisos, o consumo mínimo ocorre a 1350 K. A 1450 K o consumo é 0,6 % superior e o motor tem menor dimensão.'
+'O aumento da TIT melhora o ciclo, mas exige mais ar de arrefecimento. Com furos lisos, o consumo mínimo ocorre a 1350 K. A 1450 K o consumo é 2,2 % superior, mas o motor tem menor dimensão.'
 'A eficiência do compressor depende da altura das pás, pelo que o consumo é superior ao do ciclo base.'
 't.T_lim t.t_tbc t.erro_h t.perfil c.npc0'
 
@@ -209,7 +209,7 @@ L = {
 'Consumo específico do motor em função da fração de carga.'
 'Losango: ponto de projeto, a 100 %. Círculo: carga exigida em cruzeiro. Faixa cinzenta: valores publicados.'
 'A redução de carga diminui a TIT e o OPR, com perda de eficiência térmica.'
-'Eficiências das máquinas constantes: o aumento de consumo está ligeiramente subestimado.'
+'As eficiências do compressor e da turbina mantêm-se constantes. Num motor real diminuem com a carga: o aumento de consumo pode ser superior.'
 'c.TIT c.OPR m.mach m.P_esp'
 
 'PC7'
@@ -249,6 +249,6 @@ num = ["1.1" "1.2" "2.1" "3.1" "4.1" "4.2" "6.1" "6.2" "6.8" "6.9" "7.1" "7.2" "
 c = {'grupo','titulo','mostra','ler','comp','nota','campos'};
 J = cell2struct(reshape(L, 7, []), c, 1);
 for k = 1:numel(J), J(k).num = num(k);  J(k).estudo = ""; end
-J(num == "4.3").estudo = "validar_cantera";  J(num == "3.3").estudo = "robustez_escolha";      % resultados fixos: a1_estudos
+J(num == "3.3").estudo = "robustez_escolha";      % resultados fixos: a1_estudos
 I = J;
 end

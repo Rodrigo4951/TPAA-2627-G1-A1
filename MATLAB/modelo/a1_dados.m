@@ -23,7 +23,7 @@ L = {
 'm.MTOM'      8800    'kg'      NaN    NaN    'PC1!B9'   'MTOM'                                      'Anexo A1 p.1'
 'm.S'         32      'm²'      NaN    NaN    'PC1!B10'  'Área alar'                                 'Anexo A1 p.1'
 'm.CD0'       0.03    '-'       0.027  0.033  'PC1!B11'  'C_D0'                                      'Anexo A1 pp.1, 5 (±10 %)'
-'m.k'         0.05    '-'       0.045  0.055  'PC1!B12'  'k da polar'                                'Anexo A1 pp.1, 5 (±10 %)'
+'m.k'         0.05    '-'       0.042  0.0607 'PC1!B12'  'k da polar'                                'Anexo A1 pp.1, 5; Raymer [16] e Lawson et al. [72]'
 'm.t_res'     45      'min'     NaN    NaN    'PC1!B13'  'Reserva: duração'                          'Anexo A1 p.1'
 'm.V_lim'     9       'm³'      NaN    NaN    'PC1!B14'  'Limite de volume'                          'Anexo A1 p.1'
 'm.g'         9.80665 'm/s²'    NaN    NaN    'PC1!B18'  'Gravidade'                                 'Anexo A1 p.3'
@@ -42,7 +42,7 @@ L = {
 'm.P_esp'     0.2441  'kW/kg'   0.181  0.359  'PC1!B63'  'Potência específica instalada'             'Beechcraft 1900D: Cai et al. [3]'
 'm.v_sub'     160     'kt'      130    160    'PC1!B64'  'Velocidade de subida (equivalente)'        'Cai et al. [3]'
 'm.v_des'     200     'kt'      160    200    'PC1!B68'  'Velocidade de descida (equivalente)'       'Cai et al. [3]'
-'m.CLmax'     2       '-'       1.6    2.2    'PC1!B82'  'C_L máximo com flaps de descolagem'        'Sun et al. [6], tabela II'
+'m.CLmax'     1.9     '-'       1.6    2.2    'PC1!B82'  'C_L máximo com flaps de descolagem'        'Sun et al. [6], tabela II; Raymer [16], p. 127'
 'm.np_v2'     0.64    '-'       0.64   0.78   'PC1!B83'  'Eficiência da hélice a V2'                 'Spinelli et al. [1], tabela 2'
 'm.dCD'       0.025   '-'       0.023  0.043  'PC1!B84'  'Aumento de arrasto, motor inoperativo'         'Sun et al. [6], tabela III'
 'm.np_sub'    0.73    '-'       0.73   0.9    ''         'Eficiência real da hélice em subida'       'Spinelli et al. [1], tabela 2'
@@ -55,7 +55,7 @@ L = {
 'a.f_inst'    1.75    '-'       NaN    NaN    'PC2!B10'  'Fator de instalação'                       'Marksel e Prapotnik Brdnik [15], eq. 8'
 'a.PCI_H2'    120     'MJ/kg'   NaN    NaN    'PC2!B13'  'PCI do H₂'                                 'Anexo A1, secção 6'
 'a.ig'        0.35    '-'       0.15   0.45   'PC2!B15'  'Índice gravimétrico do tanque de LH₂'      'Anexo A1, secção 6 (0,25 a 0,45)'
-'a.f_H2'      0.967   '-'       NaN    NaN    'PC4!B19'  'LH₂: energia consumida face à SAF'             'Ciclo com cp variável (pc4_cp_variavel), confirmado no Cantera'
+'a.f_H2'      0.966   '-'       NaN    NaN    'PC4!B17'  'LH₂: energia consumida face à SAF'             'Ciclo com a composição real dos gases (pc4_cp_variavel)'
 'a.n_mot'     0.96    '-'       0.93   0.987  'PC2!B17'  'Eficiência do motor elétrico'              'Anexo A1, secção 6'
 'a.n_inv'     0.97    '-'       0.94   0.99   'PC2!B18'  'Eficiência do inversor'                    'Anexo A1, secção 6'
 'a.e_bat'     400     'Wh/kg'   180    600    'PC2!B19'  'Bateria: energia específica do pack'       'Anexo A1, secção 6 (300 a 600)'
@@ -91,7 +91,7 @@ L = {
 't.n_furos'   10      '-'       8      12     'PC3!B19'  'Furos por pá'                              'Decisão de projeto'
 't.d_furo'    0.0009  'm'       0.00076 0.001  'PC3!B20' 'Diâmetro dos furos'                       'Decisão de projeto; mínimo de fabrico 0,76 mm [49]'
 't.nervuras'  1       '-'       NaN    NaN    'PC3!B21'  'Interior dos furos (1 = lisos)'            'Bevilacqua e Lightfoot [50]'
-'t.perfil'    0.10    '-'       0.04   0.145  'PC3!B23'  'Perfil de temperatura do combustor (adverso)' 'Hipótese; publicado: 0,04 a 0,145 [51] [52]'
+'t.perfil'    0.10    '-'       0.04   0.145  'PC3!B23'  'Perfil de temperatura do combustor (adverso)' 'Hipótese; na classe 0,044 a 0,063 [51]; máximo 0,145 [52]'
 't.erro_h'    0.25    '-'       0      0.25   'PC3!B24'  'Erro das correlações de convecção (adverso)'  'Incropera [53]: até 25 %'
 't.T_738'     1253    'K'       NaN    NaN    'PC3!B120'  'Limite do Inconel 738'                     'Wang et al. [55]'
 't.T_cmsx'    1323    'K'       NaN    NaN    'PC3!C120'  'Limite do CMSX-10'                         'Carvalho et al. [45]'
@@ -109,17 +109,15 @@ L = {
 'c.nb'        0.99    '-'       0.99   0.999  'PC4!B13'  'Eficiência de combustão'                   'Anexo A1, secção 6'
 'c.nm'        0.99    '-'       0.98   0.99   'PC4!B4'   'Eficiência mecânica'                       'Anexo A1, secção 6'
 'c.ncx'       0.99    '-'       NaN    NaN    'PC4!B15'  'Eficiência da caixa redutora'              'Spinelli et al. [1]'
+'c.nd'        0.95    '-'       NaN    NaN    'PC4!B16'  'Eficiência da admissão'                    'El-Sayed [67], caso de estudo 6.4.9'
 'c.nn'        0.98    '-'       0.95   0.995  'PC4!B10'  'Eficiência da tubeira'                     'Anexo A1, secção 7'
 'c.PCI'       43      'MJ/kg'   41     44     'PC4!B5'   'PCI do SAF'                                'Anexo A1, secção 6 (41 a 44)'
 'c.rho'       750     'kg/m³'   730    820    'PC4!B6'   'Densidade do SAF'                          'ASTM D7566 [18], em Kurzawska-Pietrowicz et al. [17]'
-'c.cpg'       1148    'J/(kg·K)' NaN    NaN    'PC4!B16'  'cp dos gases quentes'                      'Saravanamuttoo et al. [66], cap. 2'
-'c.gg'        1.333   '-'       NaN    NaN    'PC4!B17'  'γ dos gases quentes'                       'Saravanamuttoo et al. [66], cap. 2'
-'c.Tref'      298.15  'K'       NaN    NaN    'PC4!B18'  'Temperatura de referência do PCI'          'Definição (25 °C)'
 'c.c_real'    274.3   'g/kWh'   NaN    NaN    'PC4!R62'  'CT7-5 real: consumo na descolagem'         'Strack [40], tabela 2'
 'c.OPR_ref'   16.9    '-'       NaN    NaN    'PC4_sens!B70' 'CT7-5: OPR'                            'Strack [40], tabela 2'
 'c.TIT_ref'   1527.6  'K'       NaN    NaN    'PC4_sens!F70' 'CT7-5: TIT'                            'Strack [40], tabela 2'
-'c.Va'        150     'm/s'     120    200    'PC4!O101' 'Velocidade axial na última pá'             'Aziaka et al. [72]'
-'c.rc'        0.9     '-'       0.85   0.92   'PC4!O102' 'Raio do cubo / raio da ponta'              'Zhao et al. [73]'
+'c.Va'        150     'm/s'     120    200    'PC4!O101' 'Velocidade axial na última pá'             'El-Sayed [67], secção 13.8'
+'c.rc'        0.9     '-'       0.85   0.92   'PC4!O102' 'Raio do cubo / raio da ponta'              'El-Sayed [67], secção 13.8; Zhao et al. [73]'
 'c.npc0'      0.9     '-'       0.87   0.92   ''         'Eficiência de um compressor grande'        'Anexo A1, secção 7'
 'c.npc_ini'   0.825   '-'       NaN    NaN    'PC4_sens!C53' 'Eficiência inicial do cálculo iterativo' 'Estimativa inicial'
 % ------------------------------------------------------------------ PC5 · hidrogénio
@@ -134,10 +132,12 @@ L = {
 'l.p_max'     2.35    'bar'     1.45   3.5    'PC2!B183' 'Tanque: pressão máxima (absoluta)'          'Tzoumakis et al. [13], secção 4.2'
 'l.rho_esp'   32      'kg/m³'   NaN    NaN    'PC2!B171' 'Tanque: densidade da espuma de poliuretano'               'Tzoumakis et al. [13], secção 4.3.3'
 'l.t_chao'    10      'h'       0      10     'PC2!B172' 'Tempo entre abastecer e voar (H₂)'         'FlyZero (infraestrutura) [38], p. 45: até 10 h'
-'l.passo'     0.76    'm'       NaN    NaN    'PC2!B159' 'Distância entre filas de bancos'           'Dornier 228 [35] e L 410 NG [36]'
+'l.passo'     0.76    'm'       NaN    NaN    'PC2!B158' 'Distância entre filas de bancos'           'Dornier 228 [35] e L 410 NG [36]'
 % ------------------------------------------------------------------ PC6 · incerteza
 'u.d_aer'     0.05    '-'       0.05   0.19   ''         'Variação da massa da aeronave (±)'         'Anexo A1, secção 12'
-'u.d_pol'     0.1     '-'       NaN    NaN    ''         'Variação de C_D0 e k (±)'                  'Anexo A1, secção 12'
+'u.d_pol'     0.1     '-'       NaN    NaN    ''         'Variação de C_D0 (±)'                      'Anexo A1, secção 12; Lawson et al. [72]'
+'u.k_fav'     0.042   '-'       0.042  0.05   'PC6!B7'   'k da polar: favorável'                     'Raymer [16], eq. 12.48, alongamento de 10'
+'u.k_adv'     0.0607  '-'       0.05   0.0607 'PC6!D7'   'k da polar: adverso'                       'Lawson et al. [72], tabela 10: Jetstream 31'
 'u.np_fav'    0.9     '-'       0.84   0.9    'PC6!B8'   'Hélice: favorável'                         'Anexo A1, secção 7'
 'u.np_adv'    0.78    '-'       0.73   0.84   'PC6!D8'   'Hélice: adverso'                           'Anexo A1, secção 7'
 'u.ig_fav'    0.45    '-'       0.35   0.45   'PC6!B9'   'Índice do tanque: favorável'               'Anexo A1, secção 6'
@@ -193,11 +193,10 @@ d.c.teste = {'PW120A',         1566, 12.14, 1466,    286
              'CT7-5 derivado', 1734, 20.8,  1583.15, 0.43*608.277};
 
 % Aviões reais de 19 lugares, representativos da classe: largura e altura da cabina (m)
-% Dornier 228 e L 410 NG: brochuras dos fabricantes. 1900D e Jetstream 31: sítios de aviação [37]
+% Dornier 228 e L 410 NG: brochuras dos fabricantes. 1900D: Aarons [37], p. 49
 d.l.avioes = {'Dornier 228',      1.328, 1.55
               'Beechcraft 1900D', 1.37,  1.80
-              'L 410 NG',         1.87,  1.65
-              'Jetstream 31',     1.85,  1.80};
+              'L 410 NG',         1.87,  1.65};
 
 P = cell2table(L, 'VariableNames', {'campo','valor','unidade','minimo','maximo','celula','nome','fonte'});
 k = isnan(P.minimo);  P.minimo(k) = P.valor(k);  P.maximo(k) = P.valor(k);      % não se varia

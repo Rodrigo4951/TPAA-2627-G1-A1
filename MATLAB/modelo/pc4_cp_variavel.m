@@ -1,6 +1,6 @@
 function X = pc4_cp_variavel(d, M, C, S)
-%PC4_CP_VARIAVEL  Terceira análise do ciclo: fria -> quente -> cp variável. E com H₂ em vez de SAF?
-%   Não entra na massa (que usa o consumo real do PT6A-67D): serve para avaliar a análise quente.
+%PC4_CP_VARIAVEL  O mesmo ciclo com a composição real dos gases. E com H₂ em vez de SAF?
+%   Não entra na massa (que usa o consumo real do PT6A-67D): serve para avaliar o uso da tabela do ar.
 t = d.t;  c = d.c;
 zB  = @(T3) t.zeta;                                             % ar de arrefecimento: decisão de projeto
 cr  = entradas_ciclo(d, M, "cruzeiro");  to = entradas_ciclo(d, M, "descolagem");
@@ -8,12 +8,12 @@ cr  = entradas_ciclo(d, M, "cruzeiro");  to = entradas_ciclo(d, M, "descolagem")
 X.cr = ciclo_cp_variavel(cr, "SAF", zB);
 X.to = ciclo_cp_variavel(to, "SAF", zB);
 
-% As três análises: linhas fria, quente, cp variável · colunas c cruzeiro, c descolagem, w descolagem
-X.nomes  = ["Fria" "Quente" "cp variável"];
+% As três análises: linhas fria, Tabela A-17, gases reais · colunas c cruzeiro, c descolagem, w descolagem
+X.nomes  = ["Fria" "Tabela A-17" "Gases reais"];
 X.tabela = [S.X(S.nome=="Análise fria",22) S.fq(1,13) S.fq(1,12)
             C.cr.c C.to.c C.to.w
             X.cr.c X.to.c X.to.w];
-X.erro_quente = X.tabela(2,:)./X.tabela(3,:) - 1;               % erro da análise quente
+X.erro_quente = X.tabela(2,:)./X.tabela(3,:) - 1;               % erro de usar as propriedades do ar
 
 % Modelo com os dados do CT7-5
 pw = to;  pw.OPR = c.OPR_ref;  pw.TIT = c.TIT_ref;

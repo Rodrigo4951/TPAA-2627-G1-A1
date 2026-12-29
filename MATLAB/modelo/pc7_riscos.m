@@ -17,19 +17,16 @@ nom   = struct('hg',0, 'hc',0, 'perfil',0, 'escala',T.to.escala);
 tbc   = pa(sem, 1, adv);  furos = pa(ob, 1, adv);  quente = pa(t, 321.15/t.T_to, adv);
 ok    = [T.rob.x(T.rob.nome == "TBC perdido", 3), pa(ob, 1, nom).Tm] <= t.T_lim;
 
-%% Um motor inoperativo com C_L máximo de 1,6 (flap simples, limite inferior publicado [6])
-m = d.m;  w = m.MTOM*m.g;  CL = 1.6/1.44;
-V2 = 1.2*sqrt(2*w/(V.rho2*m.S*1.6));
-ex = 2*(w/CL*(m.CD0 + m.k*CL^2 + m.dCD) + 0.024*w)*V2/m.np_v2/1000;
-f16 = R.M.P_inst/1000/ex - 1;
+%% Um motor inoperativo: C_L máximo de 1,6 [6] ou k de 0,061 [72], o mais desfavorável
+m = d.m;  f16 = min(V.desc(2:3,2));
 
 %% Riscos: valor desfavorável, limiar, probabilidade, severidade
-u = d.u;
+u = d.u;  m_vazia = m.aeronave + A.total(1) - A.comb(1);                 % aeronave, turbinas e instalação
 X = [K.f_m(3)          1 + U.crit.kgkW                          % massa específica do motor
-     0.19              (K.d_aer(3) + U.folga(1,3))/m.aeronave   % crescimento da massa da aeronave [81]
-     p_max             p_lim                                    % perfil de temperatura do gás
+     0.19              (K.d_aer(3) + U.folga(1,3))/m_vazia      % crescimento da massa vazia [81]
      0.5               1                                        % mistura máxima de SAF aprovada
      0.34              1                                        % quota mínima de SAF em 2040
+     p_max             p_lim                                    % perfil de temperatura do gás
      f16               0                                        % folga de potência, um motor inoperativo
      W.co2_int(2,1)    W.co2_int(1,1)                           % CO₂e do SAF
      tbc.Tm            t.T_lim
@@ -39,11 +36,11 @@ X = [K.f_m(3)          1 + U.crit.kgkW                          % massa específ
      quente.Tm         t.T_lim                                  % 48 °C
      c.OPR             16.9                                     % OPR máximo dos motores da classe [40]
      0.20              U.crit.ig];                              % índice dos tanques atuais [20]
-pior = X(:,1) > X(:,2);  k = [4 5 6 11];  pior(k) = X(k,1) < X(k,2);      % nestes quatro, o desfavorável é o valor baixo
+pior = X(:,1) > X(:,2);  k = [3 4 6 11];  pior(k) = X(k,1) < X(k,2);      % nestes quatro, o desfavorável é o valor baixo
 P = repmat("Baixa", 14, 1);  P(pior) = "Média";
-if pior(4), P(4) = "Alta"; end, if pior(5), P(5) = "Alta"; end            % a condição já se verifica
+if pior(3), P(3) = "Alta"; end, if pior(4), P(4) = "Alta"; end            % a condição já se verifica
 P([8 9]) = "Média";  P(7 + find(ok)) = "Baixa";                           % acontecimentos: decide o caso central
-S = ["Alta";"Alta";"Alta";"Média";"Média";"Média";"Média";"Alta";"Alta";"Alta";"Alta";"Média";"Baixa";"Média"];
+S = ["Alta";"Alta";"Média";"Média";"Alta";"Média";"Média";"Alta";"Alta";"Alta";"Alta";"Média";"Baixa";"Média"];
 E.risco = table("R-" + compose("%02d", (1:14)'), X(:,1), X(:,2), P, S, matriz(P, S), 'VariableNames', {'id','valor','limiar','prob','sev','rel'});
 
 %% Matriz: que riscos ficam em cada par de probabilidade (linhas) e severidade (colunas)
@@ -60,13 +57,13 @@ fora = A.comb(1) - A.comb_seg(4);                               % combustível f
 desc = sum(R.M.subida.V.*R.M.subida.t*60) + sum(R.M.descida.V.*R.M.descida.t*60);      % m percorridos em subida e descida
 rad  = 5.67e-8*(T.to.T_rel^4 - T.to.Ts^4)/1000/T.q(3);          % radiação, limite superior (corpo negro)
 NQ = NaN;
-L = {dT                               t.T_lim - Tm         "Otimista"      "R4.1"
-     NQ                               NQ                   "Indeterminado" "R4.1"
+L = {NQ                               NQ                   "Indeterminado" "R4.1"
      V.folga(4) - f16                 V.folga(4)           "Indeterminado" "R2.1"
      max(abs([R.S.d_ref; R.S.classe(:,2)]))                     U.crit.consumo       "Otimista"      "Objetivo"
-     U.reta.dif                       U.crit.kgkW          "Otimista"      "R3.1"
      K.r_ct7 - 1                      U.crit.kgkW          "Otimista"      "R3.1"
-     K.f_c(3) - 1                     U.folga(1,3)/(fora*K.kappa(3)) "Indeterminado" "R3.1"
+     U.reta.dif                       U.crit.kgkW          "Otimista"      "R3.1"
+     dT                               t.T_lim - Tm         "Otimista"      "R4.1"
+     K.f_c(3) - 1                     U.folga(1,3)/(fora*K.kappa(3)) + K.f_c(3) - 1 "Indeterminado" "R3.1"
      rad                              t.erro_h             "Otimista"      "R4.1"
      NQ                               NQ                   "Otimista"      "Objetivo"
      NQ                               NQ                   "Indeterminado" "Objetivo"
@@ -80,7 +77,7 @@ L = {dT                               t.T_lim - Tm         "Otimista"      "R4.1
      0.01                             U.crit.consumo       "Otimista"      "R3.1"
      -A.comb_seg(4)*desc/1000/m.alcance NQ                 "Conservador"   "R1.1"
      U.refin(6)                       NQ                   "Conservador"   "R1.1"
-     R.X.cr.c/R.C.cr.c - 1            NQ                   "Conservador"   "Objetivo"
+     R.X.cr.c/R.C.cr.c - 1            U.crit.consumo       "Otimista"      "Objetivo"
      NQ                               NQ                   "Conservador"   "Objetivo"};
 n = size(L,1);  ef = vertcat(L{:,1});  li = vertcat(L{:,2});  se = vertcat(L{:,3});  am = vertcat(L{:,4});
 r = strings(n,1);

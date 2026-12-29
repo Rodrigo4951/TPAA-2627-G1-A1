@@ -2,11 +2,11 @@ function varargout = A1_GUI()
 %A1_GUI  Interface do projeto A1: muda parâmetros e vê logo o cumprimento, os gráficos e a decisão.
 %   Escrever  A1_GUI  na janela de comandos.
 %
-%   Em cima     : sete verificações. Um clique abre a etapa respetiva.
+%   Em cima     : sete verificações, no caso central e no cenário adverso. Um clique abre a etapa respetiva.
 %   À esquerda  : os parâmetros que mais mudam a figura aberta. A lista completa escolhe-se no menu por cima.
 %   Abas 1 a 7  : as etapas do projeto (PC1 a PC7), pela ordem de trabalho. Uma figura ou um quadro de cada vez.
 %   Cenários    : nas abas 3, 4, 6 e 7, um botão por cenário analisado: o que muda, o resultado face à base e a conclusão.
-%   Explorar    : muda um parâmetro e mostra o efeito em todos os resultados do projeto, etapa a etapa.
+%   Sensibilidade: muda um parâmetro e mostra o efeito em todos os resultados do projeto, etapa a etapa.
 %
 %   Botão "i": explica a etapa, a figura ou o quadro. Botão "Guardar": guarda só a figura que está à vista.
 %   Verde cumpre · amarelo cumpre com folga curta · vermelho não cumpre · azul alterado face à base.
@@ -28,7 +28,7 @@ for k = 1:7
     j = find(string({info.grupo}) == "PC" + k);  [~, q] = sort(str2double(extractAfter(string({info(j).num}), ".")));  figs{k} = j(q);
 end
 quadros = ["req" "mat" "cen" "met" "mar" "mtz" "ris" "lim" "cal"];   % quadros: na etapa 7 têm os números 0 a -7; a calibração, na etapa 4, é o -8
-nomeQ = ["Requisitos por arquitetura" "Matriz de decisão" "Cenários de pesos" "Métodos de agregação" "Folgas face aos limiares" "Matriz de riscos" "Registo de riscos" "Registo de limitações" "Calibração do ciclo com motores reais"];  reg = {[] []};      % registos: textos das folhas 7.1 e 7.2, valores do caso em ensaio
+nomeQ = ["Requisitos por arquitetura" "Matriz de decisão" "Cenários de pesos" "Verificação com mínimo-máximo" "Folgas face aos limiares" "Matriz de riscos" "Registo de riscos" "Registo de limitações" "Calibração do ciclo com motores reais"];  reg = {[] []};      % registos: textos das folhas 7.1 e 7.2, valores do caso em ensaio
 figs{7} = [0:-1:-7 figs{7}];  figs{4} = [figs{4} -8];
 LQ = a1_quadros();  mp = [];                             % casos e métodos do Excel, em quadro: números -9 para baixo
 for k = 1:height(LQ), quadros(9+k) = "qd" + k;  nomeQ(9+k) = LQ.nome(k);  j = LQ.etapa(k);  n = numel(figs{j});  if j == 7, n = sum(figs{j} < 1); end, figs{j} = [figs{j}(1:n) -8-k figs{j}(n+1:end)]; end      % na etapa 7 os quadros vêm antes das figuras
@@ -47,12 +47,12 @@ mn = uimenu(fig, 'Text', 'Ficheiro');
 uimenu(mn, 'Text', 'Guardar caso…',            'MenuSelectedFcn', @(~,~) guardar());
 uimenu(mn, 'Text', 'Abrir caso…',              'MenuSelectedFcn', @(~,~) abrir());
 uimenu(mn, 'Text', 'Exportar quadros para Excel…',    'MenuSelectedFcn', @(~,~) exportar(), 'Separator', 'on');
-uimenu(mn, 'Text', 'Exportar exploração para Excel…', 'MenuSelectedFcn', @(~,~) exportarExploracao());
+uimenu(mn, 'Text', 'Exportar sensibilidade para Excel…', 'MenuSelectedFcn', @(~,~) exportarExploracao());
 
 esq = 350;  if larg < 1340, esq = 288; end              % num ecrã pequeno, para caberem as oito abas
 ma = uimenu(fig, 'Text', 'Referências');  uimenu(ma, 'Text', 'Ver a lista completa…', 'MenuSelectedFcn', @(~,~) verReferencias());
 
-g = uigridlayout(fig, [5 2], 'ColumnWidth', {esq, '1x'}, 'RowHeight', {55, 0, 27, '1x', 18}, 'Padding', [10 6 10 8], 'ColumnSpacing', 12, 'RowSpacing', 6, 'BackgroundColor', cor.fundo);
+g = uigridlayout(fig, [5 2], 'ColumnWidth', {esq, '1x'}, 'RowHeight', {75, 0, 27, '1x', 18}, 'Padding', [10 6 10 8], 'ColumnSpacing', 12, 'RowSpacing', 6, 'BackgroundColor', cor.fundo);
 
 %% Parâmetros
 ge = uigridlayout(g, [6 1], 'RowHeight', {22, 26, 150, 190, 34, '1x'}, 'Padding', 0, 'RowSpacing', 6, 'BackgroundColor', cor.fundo);
@@ -67,7 +67,7 @@ hp = uihtml(ge);
 cs = uislider(ge, 'MajorTicks', [], 'MinorTicks', [], 'ValueChangedFcn', @(s,~) moverCursor(s.Value), 'Tooltip', 'Variar o valor na gama documentada');
 
 %% Verificações
-tk = quadro_html(g, @(e) irEtapa(e));  tk.Tooltip = 'Selecionar uma coluna para abrir a etapa correspondente';
+tk = quadro_html(g, @(e) irEtapa(e));  tk.Tooltip = 'Caso central e cenário adverso. Os limites de massa são definidos com a margem de projeto (3 % do MTOM). Selecionar uma coluna para abrir a etapa correspondente';
 tk.Layout.Row = 1;  tk.Layout.Column = 2;
 
 % Avisos: só aparecem quando há alguma incoerência
@@ -77,11 +77,11 @@ av.Layout.Row = 2;  av.Layout.Column = 2;
 %% Abas: as sete etapas pela ordem de trabalho e, no fim, a exploração
 % O grupo de abas só tem os títulos. As páginas estão por baixo e não são reconstruídas ao mudar de aba (era isso que demorava)
 tg = uitabgroup(g, 'SelectionChangedFcn', @(~,~) trocar());  tg.Layout.Row = 3;  tg.Layout.Column = 2;
-nomes = [(1:7) + ". " + string({et.aba}) "Explorar"];
+nomes = [(1:7) + ". " + string({et.aba}) "Sensibilidade"];
 for k = 1:8, ab(k) = uitab(tg, 'Title', nomes(k), 'BackgroundColor', 'w'); end %#ok<AGROW>
 
 % Página das etapas: uma figura ou um quadro de cada vez, e os resultados ao lado
-pE = uigridlayout(g, [7 2], 'ColumnWidth', {'1x', 290}, 'RowHeight', {24, 36, 28, '1x', 38, 0, 0}, 'Padding', [12 10 12 8], 'RowSpacing', 8, 'ColumnSpacing', 16, 'BackgroundColor', 'w');
+pE = uigridlayout(g, [7 2], 'ColumnWidth', {'1x', 330}, 'RowHeight', {24, 36, 28, '1x', 38, 0, 0}, 'Padding', [12 10 12 8], 'RowSpacing', 8, 'ColumnSpacing', 16, 'BackgroundColor', 'w');
 pE.Layout.Row = 4;  pE.Layout.Column = 2;
 go = uigridlayout(pE, [1 2], 'ColumnWidth', {'1x', 22}, 'Padding', 0, 'ColumnSpacing', 4, 'BackgroundColor', 'w');  go.Layout.Column = [1 2];
 to = uilabel(go, 'Text', '', 'FontSize', 15, 'FontWeight', 'bold');
@@ -242,12 +242,13 @@ if nargout > 0, varargout{1} = fig; end
 %% ---------------------------------------------------------------- Mostrar resultados
     function atualizar()
         marcar();  V = a1_verifica(R);  reg = {[] []};  Cn = cell(1,7);  mp = [];
-        x = V.topo.txt(1,:);  b = Vb.topo.txt(1,:);  s = ["" "✓ " "! " "✗ "];  muda = any(x ~= b);
-        t = s(V.topo.est + 1) + x;  if muda, t = [t; "base: " + b]; end
-        e_ = V.topo.est;  if muda, e_ = [e_; 4*(x ~= b)]; end
-        mostrarHTML(tk, {quadro_bloco(V.topo.cab, t, 'est', e_, 'esq', [], 'nl', 1, 'clique', true, 'cls', "u p")});
+        t = V.topo.txt;  b = Vb.topo.txt;  e_ = V.topo.est;  s = ["" "✓ " "! " "✗ "];  dif = t ~= b;  muda = any(dif, 'all');
+        t = reshape(s(e_ + 1), size(t)) + t;
+        b = replace(erase(regexprep(b, '\n.*', ''), "folga "), ["excede " "faltam "], "−");
+        if muda, t = [t; "Base" b(1,2:end) + " · " + b(2,2:end)];  e_ = [e_; 4*any(dif, 1)]; end      % central · adverso
+        mostrarHTML(tk, {quadro_bloco(V.topo.cab, t, 'est', e_, 'esq', 1, 'nl', 1:2, 'nc', 1, 'larg', ["66px" repmat("", 1, 7)], 'clique', true, 'cls', "u p")}, "", V.topo.nota);
         av.Text = join(avisos(R.d, d), "   |   ");
-        g.RowHeight(1:2) = {51 + 24*muda, 24*(strlength(av.Text) > 0)};
+        g.RowHeight(1:2) = {126 + 24*muda + 14*(fig.Position(3) < 1250), 24*(strlength(av.Text) > 0)};
         mostrar();
     end
     function trocar()                                   % mudou de aba
@@ -293,21 +294,21 @@ if nargout > 0, varargout{1} = fig; end
             fc = uilabel(pC, 'Text', '', 'WordWrap', 'on', 'FontSize', 14, 'FontWeight', 'bold', 'VerticalAlignment', 'top');  fc.Layout.Column = [1 2];
         end
         C = lerCenarios();  k_ = cen(eA);  q_ = C(k_);  tc.Text = "Cenário: " + q_.titulo;  fc.Text = q_.frase;  leitura = q_.frase;
-        e_ = zeros(size(q_.res));  e_(:,3) = q_.est(:);
-        mostrarHTML(cm, {quadro_bloco(["Dado" "Base" "Cenário"], q_.muda, 'larg', ["" "27%" "27%"], 'nc', 3, 'tit', "O que muda", 'cls', "p"), ...
-                         quadro_bloco(["Resultado" "Base" "Cenário" "Limite"], q_.res, 'est', e_, 'larg', ["" "64px" "68px" "64px"], 'nc', 3, 'tit', "Resultado", 'cls', "p")}, ...
+        e_ = zeros(size(q_.res));  e_(:,3) = q_.est(:);  tit_ = "Resultado";  if eA == 6, tit_ = "Massa à descolagem e, entre parênteses, folga (kg)"; end
+        mostrarHTML(cm, {quadro_bloco(["Resultado" "Base" "Cenário" "Limite"], q_.res, 'est', e_, 'larg', ["" "92px" "92px" "60px"], 'nc', 3, 'tit', tit_, 'cls', "p"), ...
+                         quadro_bloco(["Dado" "Base" "Cenário"], q_.muda, 'larg', ["" "27%" "27%"], 'nc', 3, 'tit', "O que muda", 'cls', "p")}, ...
                     "", "O cenário não altera os parâmetros nem as verificações do topo, que se referem sempre ao caso em ensaio.");
         t = a1_grafico_cenario(axc, C, k_);  axc.Toolbar.Visible = 'off';
         lc.RowHeight{1} = (24 + 20*(fig.Position(3) < 1300))*(t ~= "");  if t ~= "", lh.HTMLSource = t; end      % legenda: duas linhas numa janela pequena
     end
     function mostrarCalibracao()                        % motores reais, erro antes e depois, e fator em função da potência
         if isempty(pK), pK = uigridlayout(pE, [1 1], 'Padding', 0, 'BackgroundColor', 'w');  pK.Layout.Row = 6;  pK.Layout.Column = [1 2];  axk = uiaxes(pK); end
-        K_ = R.Cal;  e = 100*K_.desvio;  f = @(x, c) arrayfun(@(z) num(z, c), x(:));  s_ = zeros(5,9);  j_ = K_.papel(:) == "Teste";  s_(j_,9) = 1 + 2*(abs(e(j_,3)) > 5);
+        K_ = R.Cal;  e = 100*K_.desvio;  f = @(x, c) arrayfun(@(z) num(z, c), x(:));  s_ = zeros(5,9);  j_ = K_.papel(:) == "Teste";  s_(j_,9) = 1 + 2*(abs(e(j_,2)) > 5);
         cal = {quadro_bloco(["Motor" "Função" "Potência equivalente (kW)" "OPR" "TIT (K)" "Real (g/kWh)" "Ciclo (g/kWh)" "Erro sem fator (%)" "Erro com fator (%)"], ...
-              [K_.nome(:) K_.papel(:) f(K_.P_mot,0) f(K_.OPR,1) f(K_.TIT,0) f(K_.real,1) f(K_.mod,1) arrayfun(@(z) sinal(z,1), e(:,[1 3]))], ...
+              [K_.nome(:) K_.papel(:) f(K_.P_mot,0) f(K_.OPR,1) f(K_.TIT,0) f(K_.real,1) f(K_.mod,1) arrayfun(@(z) sinal(z,1), e)], ...
               'est', s_, 'nc', 9, 'larg', ["" "70px" "150px" "58px" "68px" "100px" "100px" "128px" "128px"])};
         pE.RowHeight{4} = 24*6 + 78;  pE.RowHeight{6} = '1x';  a1_grafico_calibracao(axk, R);  axk.Toolbar.Visible = 'off';
-        leitura = "Fator de " + num(K_.fator,3) + " à potência do projeto. Erro máximo nos motores de teste: " + num(100*K_.pior(3),1) + " % (tolerância: 5 %). Consumo em cruzeiro, com carga parcial: " + num(K_.projeto(3,1),1) + " → " + num(K_.projeto(3,2),1) + " g/kWh. O balanço de massa não se altera.";
+        leitura = "Fator de " + num(K_.fator,3) + ", ajustado no CT7-5. Cumprem a tolerância de 5 % " + sum(abs(e(2:5,2)) <= 5) + " dos 4 motores de teste. O TPE331-11, de menor potência, tem um erro de " + sinal(e(3,2),1) + " %. Consumo em cruzeiro, com carga parcial: " + num(K_.projeto(3,1),1) + " → " + num(K_.projeto(3,2),1) + " g/kWh. O balanço de massa não se altera.";
         tl.Text = leitura;  mostrarHTML(tD, cal, leitura);
     end
     function mostrarEtapa()
@@ -336,9 +337,9 @@ if nargout > 0, varargout{1} = fig; end
     end
     function mostrarResultados()
         q_ = V.etapa(eA);  m = find(q_.txt(:,2) ~= Vb.etapa(eA).txt(:,2));
-        c = 2 + any(q_.est);                            % sem limites não se mostra a coluna
-        cab_ = ["Resultado" "Valor" "Limite"];  w = ["" "86px" "68px"];  n_ = size(q_.txt, 1);  e_ = zeros(n_, c);  e_(m,1) = 4;  e_(:,2) = q_.est(:);
-        mostrarHTML(te, {quadro_bloco(cab_(1:c), q_.txt(:,1:c), 'est', e_, 'larg', w(1:c), 'nc', 2, 'tit', "Resultados da etapa", 'cls', "p")});
+        c = 2 + 2*any(q_.est);                          % sem limites não se mostram as colunas
+        cab_ = ["Resultado" "Valor" "Limite" "Folga"];  w = ["" "76px" "62px" "50px"];  nota_ = "";  if isfield(q_, 'nota') && ~isempty(q_.nota), nota_ = q_.nota; end,  n_ = size(q_.txt, 1);  e_ = zeros(n_, c);  e_(m,1) = 4;  e_(:,2) = q_.est(:);
+        mostrarHTML(te, {quadro_bloco(cab_(1:c), q_.txt(:,1:c), 'est', e_, 'larg', w(1:c), 'nc', 2, 'tit', "Resultados da etapa", 'cls', "p")}, "", nota_);
     end
     function mostrarHTML(h, blocos, frase, nota)         % põe um ou mais quadros num componente de quadro_html
         if nargin < 3, frase = ""; end
@@ -393,7 +394,7 @@ if nargout > 0, varargout{1} = fig; end
         n_ = figs{eA};  j_ = mod(find(n_ == sel(eA)) - 1 + k, numel(n_)) + 1;  lg.Value = n_(j_);  escolherGrafico();
     end
     function irEtapa(e)                                 % clique numa verificação de cima
-        if isempty(e.Indices), return, end
+        if isempty(e.Indices) || isnan(V.topo.etapa(e.Indices(1,2))), return, end
         tg.SelectedTab = ab(V.topo.etapa(e.Indices(1,2)));  trocar();
     end
 
@@ -406,7 +407,7 @@ if nargout > 0, varargout{1} = fig; end
         c_ = ["unica" "requisito" "constante" "medido" "calculado"];  n_ = ["Sem gama publicada" "Requisito do Anexo A1" "Constante ou propriedade" "Medido em equipamento real" "Calculado pelo modelo"];
         tp_ = arrayfun(@(i) gama(P.campo{i}).tipo, (1:height(P))');  t = "<h4>1. Parâmetros fixos</h4><p>A cinzento e itálico: não podem ser alterados. A razão consta da ficha de cada um. Selecionar um grupo para ver a lista.</p>";
         for i_ = 1:5, m = ~livre & tp_ == c_(i_);  t = t + "<details><summary>" + n_(i_) + " (" + sum(m) + ")</summary><p>" + join(string(P.nome(m)), "; ") + ".</p></details>"; end
-        t = t + "<h4>2. Resultados fixos</h4><p>Três estudos feitos à parte com o caso base. Os parâmetros podem ser alterados, mas estes resultados não se atualizam. Não se deve a falta de referência.</p><table>";
+        t = t + "<h4>2. Resultados fixos</h4><p>Dois estudos feitos à parte com o caso base. Os parâmetros podem ser alterados, mas estes resultados não se atualizam. Não se deve a falta de referência.</p><table>";
         for E_ = a1_estudos()', t = t + linha(E_.script, E_.razao); end
         t = t + "</table>";
     end
@@ -454,8 +455,8 @@ if nargout > 0, varargout{1} = fig; end
                 for i_ = 1:5, t = t + linha(q_.alt_nome(i_), num(q_.alt(i_,2),0) + " K, " + lower(q_.alt_cumpre(i_))); end
                 t = t + "</table><p>Conjunto: liga CMSX-10, ligação NiCoCrAlY e cerâmica YSZ (folha 3, secção 12).</p>";
             elseif c == "etapa4"
-                q_ = R.Cal;  t = t + "<h4>Calibração com motores reais</h4><p>Detalhe no quadro Calibração do ciclo com motores reais e no botão Ciclo calibrado.</p><table>" + linha("Fator", num(q_.fator,3) + " à potência do projeto") + linha("Motores de teste", join(q_.nome([2 4 5]) + ": " + arrayfun(@(z) num(z,1), 100*q_.desvio([2 4 5],3)') + " %", "<br>")) + ...
-                    linha("Cruzeiro", num(q_.projeto(3,1),1) + " → " + num(q_.projeto(3,2),1) + " g/kWh") + "</table><p>O fator corrige o consumo previsto pelo ciclo. O balanço de massa continua a utilizar o consumo real do PT6A-67D.</p><h4>Hipóteses alternativas: efeito no consumo</h4><table>" + linha("Admissão, eficiência 0,95", sinal(100*q_.alt(1,2),1) + " %") + linha("Admissão, razão de pressão 0,97", sinal(100*q_.alt(2,2),1) + " %") + linha("Caixa redutora, 0,95", sinal(100*q_.alt(3,2),1) + " %") + linha("cp variável", sinal(100*q_.alt(4,2),1) + " %") + "</table>";
+                q_ = R.Cal;  t = t + "<h4>Calibração com motores reais</h4><p>Detalhe no quadro Calibração do ciclo com motores reais e no botão Ciclo calibrado.</p><table>" + linha("Fator", num(q_.fator,3) + ", ajustado no CT7-5") + linha("Motores de teste", join(q_.nome(2:5) + ": " + arrayfun(@(z) num(z,1), 100*q_.desvio(2:5,2)') + " %", "<br>")) + ...
+                    linha("Cruzeiro", num(q_.projeto(3,1),1) + " → " + num(q_.projeto(3,2),1) + " g/kWh") + "</table><p>O fator corrige o consumo previsto pelo ciclo. O balanço de massa continua a utilizar o consumo real do PT6A-67D.</p><h4>Hipóteses alternativas: efeito no consumo</h4><table>" + linha("Admissão sem perdas", sinal(100*q_.alt(1,2),1) + " %") + linha("Admissão, razão de pressão 0,97", sinal(100*q_.alt(2,2),1) + " %") + linha("Caixa redutora, 0,95", sinal(100*q_.alt(3,2),1) + " %") + linha("Composição real dos gases", sinal(100*q_.alt(4,2),1) + " %") + "</table>";
             elseif c == "etapa6"
                 q_ = R.Sn;  t = t + "<h4>Sensibilidade normalizada S*</h4><p>Variação do resultado, em %, por cada +1 % no dado.</p><table>" + linha("<b>Massa da SAF</b>", "");
                 for i_ = 1:6, t = t + linha(q_.massa_nome(i_), num(q_.massa(i_,1),2)); end
@@ -492,11 +493,11 @@ if nargout > 0, varargout{1} = fig; end
                     bloco("Leitura", "Otimista: o modelo favorece o resultado. Conservador: penaliza o resultado. Relevância elevada: o efeito iguala ou excede o limiar admissível, ou não está quantificado num requisito obrigatório. Reduzida: efeito inferior a 10 % do limiar, ou sentido conservador.") + ...
                     bloco("Limitações", "Os tons de azul indicam relevância, não cumprimento. As limitações de cada etapa estão também na explicação da respetiva aba.");
             case "dec_cal", t = bloco("Descrição", "O ciclo prevê um consumo inferior ao dos motores reais. A calibração multiplica-o por um fator, obtido com motores da classe.") + ...
-                    bloco("Método", "Fator = consumo real / consumo do ciclo, com o OPR e a TIT de cada motor. O fator é ajustado com o CT7-5 e o TPE331-11, varia com a potência entre os dois e é constante acima de " + num(R.Cal.P_mot(1),0) + " kW. Os restantes três motores não entram no ajuste: servem para testar.") + ...
-                    bloco("Leitura", "Verde: erro do motor de teste até 5 % (aula 10, diapositivo 3). Nos motores de ajuste o erro é nulo por construção. A potência e o consumo dos motores reais são valores equivalentes, com a potência do jato incluída, como nas fontes [40] e [111]. No ciclo do projeto o jato é nulo na descolagem, pelo que a comparação é coerente. No gráfico, os pontos dentro da faixa cumprem a tolerância.") + ...
+                    bloco("Método", "Fator = consumo real / consumo do ciclo, com o OPR e a TIT de cada motor. O fator é ajustado só com o CT7-5 e é o mesmo para todas as potências. Os restantes quatro motores não entram no ajuste: servem para testar.") + ...
+                    bloco("Leitura", "Verde: erro do motor de teste até 5 % (aula 10, diapositivo 3). No motor de ajuste o erro é nulo por construção. O TPE331-11, a 779 kW, excede a tolerância. O motor do projeto fica entre esse motor e o CT7-5: o consumo real pode exceder a estimativa em até " + num(-100*R.Cal.desvio(3,2)/(1 + R.Cal.desvio(3,2)),1) + " %. A potência e o consumo dos motores reais são valores equivalentes, com a potência do jato incluída, como nas fontes [40] e [111]. No ciclo do projeto o jato é nulo na descolagem, pelo que a comparação é coerente. No gráfico, os pontos dentro da faixa cumprem a tolerância.") + ...
                     bloco("Aplicação", "Estima o consumo absoluto do motor do projeto. Não entra no balanço de massa, que utiliza o consumo real do PT6A-67D, nem altera a decisão.") + ...
                     bloco("Limitações", "A TIT do PW120A é estimada pela fonte [111]. O CT7-5 derivado é uma especificação prevista pelo fabricante, não um valor medido (Strack [40]).") + bloco("Origem", "Folha 4 do Excel, linhas 190 a 209.");
-            case "dec_req", t = bloco("Descrição", "Verificação das restrições de massa e de volume de cada arquitetura.") + ...
+            case "dec_req", t = bloco("Descrição", "Verificação das restrições de massa e de volume de cada arquitetura. Cada célula indica o valor absoluto e, entre parênteses, a folga até ao limite. O limite de massa é definido com a margem de projeto.") + ...
                     bloco("Leitura", "Verde cumpre, amarelo cumpre com menos de 10 % de folga, vermelho não cumpre. A última linha resume os quatro primeiros requisitos.") + ...
                     bloco("Análise", "A elétrica é excluída pela massa da bateria. O LH₂ e a híbrida cumprem no cenário central, mas não no adverso. A SAF cumpre em ambos.") + ...
                     bloco("Limitações", "A linha relativa à tecnologia atual é informativa e não entra na conclusão. Só é recomendada uma arquitetura que cumpra nos cenários central e adverso.");
@@ -507,8 +508,8 @@ if nargout > 0, varargout{1} = fig; end
             case "dec_cen", t = bloco("Descrição", "Pontuação em oito cenários de pesos: base, peso dominante × 0,8 e × 1,2, três prioridades e dois cenários adicionais.") + ...
                     bloco("Leitura", "Diferença: pontuação de " + V.cen.escolha + " menos a melhor das restantes. Verde: superior a 0,05. Amarelo: até 0,05. Vermelho: outra arquitetura tem maior pontuação.") + ...
                     bloco("Análise", "A ordenação só se altera com prioridade à sustentabilidade, com um peso de 60 % para o CO₂.") + ...
-                    bloco("Limitações", "Diferenças de poucas centésimas não são significativas. A pontuação não substitui as restrições de massa e volume.");
-            case "dec_met", t = bloco("Descrição", "Pontuação com os mesmos pesos e cinco métodos de agregação dos critérios.") + ...
+                    bloco("Limitações", "Diferenças de poucas centésimas não são significativas. A pontuação não substitui os limites de massa e de volume, nem a confirmação no cenário adverso.");
+            case "dec_met", t = bloco("Descrição", "Pontuação com os mesmos pesos e outra normalização: a do mínimo-máximo (aula S11, diapositivo 25).") + ...
                     bloco("Leitura", "Verde: mantém-se a arquitetura com maior pontuação. Vermelho: altera-se. A primeira linha é o método adotado no projeto.") + ...
                     bloco("Análise", "Na normalização mínimo-máximo, o melhor valor é 1 e o pior é 0, mesmo para diferenças de 3 %. Com a híbrida incluída, a diferença de massa entre SAF e LH₂ perde relevância e as pontuações são equivalentes. Só com as finalistas, a SAF tem uma vantagem clara.") + ...
                     bloco("Limitações", "A híbrida é dominada pelo LH₂ em massa e energia. A alteração da ordenação por inclusão de uma alternativa dominada é uma limitação conhecida deste método (inversão de ordem).");
@@ -522,9 +523,9 @@ if nargout > 0, varargout{1} = fig; end
                     bloco("Cores nos gráficos", "Cada cor representa sempre a mesma grandeza, na interface e no Excel. O tom claro identifica a segunda condição, por exemplo o caso adverso.") + "<table>" + ...
                     cx(cor.saf, "SAF") + cx(cor.lh2, "LH₂") + cx(cor.hib, "Híbrida") + cx(cor.motor, "Motor do projeto: potência, energia, combustível e consumo") + cx(cor.real, "Motores reais, massa da turbina e critério da massa") + ...
                     cx(cor.tanque, "Sistema de LH₂: tanque, alimentação, permutador") + cx(cor.bat, "Bateria e sistema elétrico") + cx(cor.trl, "TRL") + cx(cor.co2, "CO₂") + cx(cor.cd0, "C_D0") + cx(cor.helice, "Eficiência da hélice") + ...
-                    cx(cor.cantera, "Modelos de validação: cp variável e Cantera") + linha("Losango preto", "Ponto de projeto") + linha("Tracejado vermelho", "Limite") + "</table>" + ...
+                    cx(cor.cpv, "Modelo com a composição real dos gases") + linha("Losango preto", "Ponto de projeto") + linha("Tracejado vermelho", "Limite") + "</table>" + ...
                     bloco("Limitações", "Estes valores são uma convenção de leitura da interface. Não constam do guião e não alteram os cálculos nem a decisão.");
-            case "explorar", t = bloco("Descrição", "Propagação da variação de um parâmetro a todos os resultados do projeto, por efeito direto e indireto. Exemplo: TIT → ar mínimo da pá → ciclo → consumo → combustível → tanque → folga → decisão.") + ...
+            case "explorar", t = bloco("Descrição", "Sensibilidade: quanto reage um resultado quando uma entrada muda (aula S11, diapositivo 3). Propagação da variação de um parâmetro a todos os resultados do projeto, por efeito direto e indireto. Exemplo: TIT → ar mínimo da pá → ciclo → consumo → combustível → tanque → folga → decisão.") + ...
                     bloco("Utilização", "Selecionar a etapa, o parâmetro e o valor, e premir Calcular. As alterações são cumulativas. A seleção de um resultado apresenta a sua variação em toda a gama. A opção Parâmetro secundário repete a curva para três valores de outro parâmetro.") + ...
                     "<h4>Coluna Diferença</h4><table>" + linha("Azul", "Valor alterado face ao caso base") + linha("Vermelho", "Valor em ensaio fora do limite") + linha("Independente", "O resultado não depende do parâmetro") + linha("Sem variação", "Existe dependência, mas o resultado não varia neste valor") + ...
                     linha("Não documentada", "É expectável uma dependência, sem relação quantificada nas fontes") + linha("*", "Variação parcial: uma das dependências não está documentada") + "</table>" + ...
@@ -551,7 +552,7 @@ if nargout > 0, varargout{1} = fig; end
         if ~isempty(pX), return, end
         pX = uigridlayout(g, [5 2], 'ColumnWidth', {'1x', 350}, 'RowHeight', {24, 30, 30, '1x', 40}, 'Padding', [12 10 12 8], 'RowSpacing', 8, 'ColumnSpacing', 16, 'BackgroundColor', 'w', 'Visible', 'off');  pX.Layout.Row = 4;  pX.Layout.Column = 2;
         q_ = uigridlayout(pX, [1 2], 'ColumnWidth', {'1x', 22}, 'Padding', 0, 'ColumnSpacing', 4, 'BackgroundColor', 'w');  q_.Layout.Column = [1 2];
-        uilabel(q_, 'Text', 'Propagação da variação de um parâmetro no projeto', 'FontSize', 15, 'FontWeight', 'bold');  botaoInfo(q_, @() "explorar");
+        uilabel(q_, 'Text', 'Sensibilidade: efeito de um parâmetro em todo o projeto', 'FontSize', 15, 'FontWeight', 'bold');  botaoInfo(q_, @() "explorar");
         % Escolher: etapa, parâmetro e valor
         q_ = uigridlayout(pX, [1 7], 'ColumnWidth', {200, '1x', 40, 90, 70, 100, 72}, 'Padding', 0, 'ColumnSpacing', 6, 'BackgroundColor', 'w');  q_.Layout.Row = 2;  q_.Layout.Column = [1 2];
         x1 = uidropdown(q_, 'Items', (1:7) + ". " + string({et.aba}), 'ItemsData', 1:7, 'FontSize', 13, 'Tooltip', 'Etapa do parâmetro', 'ValueChangedFcn', @(~,~) escolherGrupo());
@@ -675,7 +676,7 @@ if nargout > 0, varargout{1} = fig; end
             if a == "Nenhuma", t = t + " Nenhuma arquitetura cumpre as restrições nos cenários central e adverso.";
             elseif a == Rb.W.escolha, t = t + " Arquitetura recomendada: " + a + " (sem alteração).";
             else, t = t + " A arquitetura recomendada passa a " + a + "."; end
-            if a ~= "Nenhuma" && p_ ~= a, t = t + " A maior pontuação é a de " + p_ + ", que não cumpre as restrições no cenário adverso."; end
+            if a ~= "Nenhuma" && p_ ~= a, t = t + " A maior pontuação é a de " + p_ + ", que não cumpre no cenário adverso."; end
             if R.lig.z_min >= 0.2, t = t + " A pá não é arrefecível nestas condições: os valores não correspondem a um motor exequível."; end
             sx.Text = t;
         end
@@ -724,14 +725,14 @@ if nargout > 0, varargout{1} = fig; end
         hold(a, 'off');  drawnow limitrate;  virgula(a);
     end
     function guardarCurva()
-        [f, p] = uiputfile({'*.png';'*.pdf'}, 'Guardar gráfico', char("explorar_" + strrep(P.campo{iX}, '.', '_') + ".png"));  figure(fig);
+        [f, p] = uiputfile({'*.png';'*.pdf'}, 'Guardar gráfico', char("sensibilidade_" + strrep(P.campo{iX}, '.', '_') + ".png"));  figure(fig);
         if f == 0, return, end
         title(axx, strrep(sB.nome(curva.sel), '_', '\_'));  exportgraphics(axx, fullfile(p,f), 'Resolution', 300, 'BackgroundColor', 'white');  title(axx, '');
     end
     function escolherCurva(j), curva.sel = j;  desenharCurva(); end
     function exportarExploracao()
-        if curva.i == 0, uialert(fig, 'É necessário executar primeiro o cálculo na aba Explorar.', 'Exportar exploração', 'Icon', 'info'); return, end
-        [f, p] = uiputfile('*.xlsx', 'Exportar exploração', 'exploracao.xlsx');  figure(fig);  if f ~= 0, escreverExploracao(fullfile(p,f)); end
+        if curva.i == 0, uialert(fig, 'É necessário executar primeiro o cálculo na aba Sensibilidade.', 'Exportar sensibilidade', 'Icon', 'info'); return, end
+        [f, p] = uiputfile('*.xlsx', 'Exportar sensibilidade', 'exploracao.xlsx');  figure(fig);  if f ~= 0, escreverExploracao(fullfile(p,f)); end
     end
     function escreverExploracao(nome)                   % resultados face à base e todos os pontos da gama
         s = a1_saidas(R);  e = situacao(s);  t = ["alterado" "sem variação neste valor" "independente" "não documentada" "alterado, dependência parcialmente documentada"];

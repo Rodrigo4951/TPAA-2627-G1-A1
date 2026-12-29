@@ -1,0 +1,26 @@
+% Uma página, obrigatória. Escrever no fim, quando o resto estiver fechado.
+\section*{Memorando de decisão}\addcontentsline{toc}{section}{Memorando de decisão}
+\orientacao{\textbf{Uma página, para quem decide.} Deve ler-se sem o resto do relatório. Responde ao desafio do guião, secção 1: que arquitetura, com que configuração, com que desempenho, com que limitações e com que confiança. O argumento completo fica no corpo.}
+
+\textbf{Decisão.} \escrever{Uma frase: a arquitetura recomendada e o número de motores.}
+
+\textbf{Configuração e desempenho.}
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Grandeza}&\textbf{Turbo-hélice a SAF}&\textbf{Limite}\\\midrule
+Potência instalada, dois motores&2148 kW&2121 kW exigidos\\
+Ciclo&TIT 1450 K, OPR 20&metal da pá: 1171 K em 1200 K\\
+Massa à descolagem, central&7807 kg (folga de 729 kg)&8536 kg, com a margem de projeto\\
+Massa à descolagem, cenário adverso&8304 kg (folga de 232 kg)&8536 kg, com a margem de projeto\\
+Volume de combustível&1,05 \mc&9 \mc\\\bottomrule
+\end{tabular}\end{center}
+
+\textbf{Porquê.} \escrever{Dois ou três argumentos com números: a SAF é a única que cumpre no cenário adverso; tem a maior pontuação (0,922, face a 0,890 do \LHd{} e 0,844 da híbrida); usa um motor já certificado.}
+
+\textbf{Limitações.} \escrever{As duas de relevância elevada (folha 7.2) e o risco da SAF a 100~\% ainda não aprovada.}
+
+\textbf{Confiança.} \escrever{Média, e porquê. Dizer o que a faria subir.}
+
+\textbf{Condição quantitativa de revisão.} \escrever{Os valores que mudariam a decisão: massa específica do motor +25~\% ou consumo +38~\% (SAF); índice do tanque de pelo menos 0,304 no cenário adverso e, em simultâneo, TRL acima de 4,9 ou peso do \COd{} acima de 14~\% (\LHd{}).}
+\clearpage

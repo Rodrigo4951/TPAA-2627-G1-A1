@@ -1,0 +1,23 @@
+\section{Decisão e robustez}\label{sec:decisao}
+\orientacao{\textbf{Critério do guião: decisão multiobjetivo, robustez e risco (15~\%), com a secção~\ref{sec:risco}.} Pareto, pesos derivados da missão e robustez; penaliza-se a preferência sem admissibilidade. \textbf{Espaço:} 1,5 páginas. \textbf{Evidência:} PC7; caderno, D-12 a D-14.}
+\subsection{Regra de decisão}
+\escrever{Três passos (aula S11, diapositivos 22 a 26): (1) limites no caso central; (2) Pareto e matriz entre as admissíveis; (3) confirmação no cenário adverso. Uma pontuação alta não compensa um limite que falha.}
+\subsection{Pareto e matriz}
+\begin{figure}[htb]\centering
+\begin{minipage}[t]{0.49\textwidth}\centering\includegraphics[width=\linewidth]{pareto}\caption{Pareto: massa e energia. Massa com a margem de projeto (264 kg) incluída.}\label{fig:pareto}\end{minipage}\hfill
+\begin{minipage}[t]{0.49\textwidth}\centering\includegraphics[width=\linewidth]{sensibilidade_pesos}\caption{Sensibilidade da pontuação ao peso do \COd{}.}\label{fig:pesos}\end{minipage}
+\end{figure}
+\begin{table}[htb]\centering\small
+\caption{Matriz de decisão. Pesos pelo método rank-sum \cite{p92}.}\label{tab:matriz}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Critério}&\textbf{Peso (\%)}&\textbf{SAF}&\textbf{\LHd{}}&\textbf{Híbrida}\\\midrule
+Massa&40&1,000&0,993&0,973\\
+Energia&25&0,966&1,000&0,982\\
+Maturidade (TRL 7, 4 e 5)&25&1,000&0,571&0,714\\
+Intensidade carbónica&10&0,309&1,000&0,309\\\midrule
+\textbf{Pontuação}&&\textbf{0,922}&\textbf{0,890}&\textbf{0,844}\\\bottomrule
+\end{tabular}\end{table}
+\escrever{Justificar a ordem dos critérios pela missão. Justificar o rank-sum: fica entre os três métodos mais próximos de decisores reais \cite{p91}, embora \cite{p93} recomende o ROC.}
+\subsection{Robustez dos pesos e horizonte}
+\escrever{Peso dominante $\times$0,8 e $\times$1,2 (guião, secção 12) e cenários de prioridade: a SAF tem a maior pontuação em 7 de 8. Com tecnologia de 2040 em todas, incluindo o motor, o \LHd{} também cumpre no adverso (folga de 75 kg) e a escolha passa a depender da maturidade.}

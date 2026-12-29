@@ -20,12 +20,13 @@ poe('B15',M.T); poe('B16',M.p/1000); poe('B17',M.rho);
 poe('B27',M.fator(2)); poe('B29',M.fator(3)); poe('B31',M.fator(5));
 poe('B33:B45',[M.m_disp M.m_margem M.m_proj M.m_cr M.a M.V M.q M.L M.CL M.CD M.D M.P_prop M.P_cr]');
 poe('B46',M.t_cr); poe('B47:B51',M.P([1 2 3 5 6])'); poe('B52:B57',M.E'); poe('B58',M.P_inst); poe('B59',M.E_tot);
-poe('B65',M.subida.razao); poe('B66',M.P(3)/1000); poe('B67',V.fracao);
+poe('B65',M.subida.razao); poe('B66',M.P(3)/1000); poe('B67',V.fracao); poe('B69',V.disp);
 poe('B73:H77',trocos(M.subida)); poe('B98:H102',trocos(M.descida));
 poe('B85:B89',V.exigida'); poe('C85:C89',V.cumpre'); poe('D85:D89',V.folga');
 poe('C91',V.rho2); poe('D91',V.V2); poe('E91',V.CL2); poe('B92',V.reserva); poe('C92',V.reserva_cumpre);
 h = R.H;  poe('C106',m.D_hel); poe('C107',m.rpm); poe('B108:C111',[h.T; h.V; h.maxima; h.usada]); poe('B112:C112',h.cumpre); poe('B113:C113',h.mach);
 poe('B117:D119',V.topo);
+poe('B123:D126',V.desc); poe('E123:E126',V.desc_ok);
 poe('W4:W13',[M.CL M.CD M.D M.P_prop M.P(1:4) M.P(5) M.P(6)]');
 poe('W14:W19',[m.t_taxi m.t_to m.t_sub M.t_cr m.t_des m.t_res]');
 poe('W20:W28',[M.E_tot M.P_inst M.m_disp M.m_margem M.T M.p/1000 m.mach M.V m.np]');
@@ -53,7 +54,7 @@ poe('A144:I149',[z.fonte z.S_fonte z.calor z.evapora z.noite z.volume z.volume_a
 [~,~,q] = h2_saturado(1);  poe('A178:E182',q(:,1:5)); poe('G178:G182',q(:,6)); poe('F178:F182',q(:,5)-q(:,4)); poe('H178:H182',q(:,6)./q(:,3)-1);
 poe('B184:B185',[R.d.a.rho_H2 R.d.l.h_vap]'); poe('B14',R.d.a.rho_H2); poe('B138',R.d.l.h_vap);
 poe('A165:H170',[z.isol z.espuma z.perdido z.soma z.De z.cabe z.volume z.volume_adv]); poe('B173',z.melhor);
-z = R.F;  poe('B155:D158',[z.largura z.altura z.D_max]); poe('E155:E158',z.cabe); poe('F155:I158',[z.comprimento z.filas z.volume]);
+z = R.F;  poe('B155:D157',[z.largura z.altura z.D_max]); poe('E155:E157',z.cabe); poe('F155:I157',[z.comprimento z.filas z.volume]);
 poe('P4',M.P_inst/1000); poe('P5:P10',A.psfc');
 poe('P11:S13',[A.comb; A.turb; A.inst]); poe('Q14',A.f_V);
 poe('P16:S19',[A.total; A.m_desc; A.volume; A.E_in]); poe('P20:S20',A.passa);
@@ -98,10 +99,11 @@ F = 'PC4';
 poe('B14',m.np);
 for j = 1:2
     if j == 1, s = C.cr; k = 'Q'; e = [M.T M.p m.mach]; else, s = C.to; k = 'R'; e = [t.T_to 101325 0]; end
-    poe([k '6'],s.cpa); poe([k '7:' k '9'],e'); poe([k '10'],s.V0); poe([k '11'],s.zeta);
-    lin = [13 14 16 17 18 21 22 23 25:31 33 35:38 40];
-    x = [s.T2 s.p2 s.T3 s.p3 s.wc s.p4 s.f s.zar s.V9 s.T5a s.T5b s.T5 s.p5 s.T9 s.wt s.w s.Fj s.weq s.c s.eta s.fecho];
+    poe([k '7:' k '9'],e'); poe([k '10'],s.V0); poe([k '11'],s.zeta);
+    lin = [6 12:18 20:33 35:38 40];
+    x = [s.cpc s.gc s.T2 s.p2 s.nc s.T3 s.p3 s.wc s.cpcc s.p4 s.f s.b s.cph s.gh s.dh s.nt s.alfa s.dht s.T5 s.wt s.V9 s.w s.Fj s.weq s.c s.eta s.fecho];
     for i = 1:numel(lin), poe([k num2str(lin(i))],x(i)); end
+    poe(sprintf('B%d:F%d',19+4*j,22+4*j),s.itc);  poe(sprintf('B%d:H%d',30+3*j,32+3*j),s.itt);
 end
 poe('R39',C.m_ar);
 poe('N48:N53',M.nomes');
@@ -111,7 +113,7 @@ poe('Q61:S61',[C.m_seg(4) C.breguet C.d_breguet]); poe('Q62',C.to.c); poe('S62',
 poe('Q63:S63',[S.fq(4,13) c.c_real S.d_ref]);
 cl = c.classe;  poe('O134:O136',[1215 cl{:,2}]'); poe('Q134:S136',[S.fq(4:end,13) [c.c_real cl{:,5}]' [S.d_ref; S.classe(:,2)]]); poe('Q64:S64',[S.eta_ideal S.eta_ideal(1)/S.eta_ideal(2)-1]);
 nomes = ["Base" "TIT −100 K" "TIT +100 K" "OPR 15" "OPR 25" "OPR 45" "ηpc 0,82" "ηpc 0,92" "ηpt 0,87" "ηpt 0,94" ...
-         "Δp 2 %" "Δp 6 %" "PCI 41" "PCI 44" "ηpr 0,78" "ηpr 0,90" "ηpt −1 ponto"];
+         "ΔP 2 %" "ΔP 6 %" "PCI 41" "PCI 44" "ηpr 0,78" "ηpr 0,90" "ηpt −1 ponto"];
 for i = 1:17, poe(sprintf('Q%d:S%d',67+i,67+i),S.X(S.nome==nomes(i),[22 19 23])); end
 poe('O72',25);
 poe('O99:O100',[C.m_motor C.rho3]'); poe('O103:O107',[C.h_pa C.corr C.npc_est c.npc c.npt]');
@@ -127,8 +129,9 @@ fr = S.nome=="Análise fria";
 fq = [S.X(fr,22) C.cr.c; S.fq(1,13) C.to.c; S.fq(1,12) C.to.w; S.X(fr,23) C.comb];
 poe('Q120:S123',[fq fq(:,2)./fq(:,1)-1]);
 
-X = R.X;                                                        % validação com cp variável
+X = R.X;                                                        % composição real dos gases
 poe('Q127:R128',[C.cr.c X.cr.c; C.to.c X.to.c]); poe('Q129:R129',[S.fq(4,13) X.pw.c]); poe('R130',1+X.dE_H2(1));
+poe('S127:S129',[X.cr.c/C.cr.c; X.to.c/C.to.c; X.pw.c/S.fq(4,13)]-1);
 poe('Q144:R158',[m.altitude 0; m.mach 0; M.T t.T_to; c.OPR*[1 1]; c.TIT*[1 1]; t.zeta*[1 1]; [M.P_cr M.P_inst]/1000; M.P_cr/(V.fracao*M.P_inst) 1
     C.m_ar/2*[C.cr.p2/C.to.p2*sqrt(C.to.T2/C.cr.T2) 1]; C.cr.w C.to.w; C.cr.c C.to.c; C.cr.eta C.to.eta; C.cr.T3 C.to.T3; C.cr.T5 C.to.T5; T.cr.Tm T.to.Tm]);
 g = R.L;  poe('Q170:R173',[1 g.carga; c.TIT g.TIT; c.OPR g.OPR; C.cr.c g.c]); poe('R174',g.aumento); poe('O182:O185',g.ref(:,1)); poe('Q182:Q185',g.ref(:,2)); poe('R182:R186',[g.gama; g.carga]); poe('Q186',M.P_cr/1000); poe('O186',M.P_cr/1000/g.carga); poe('R187',g.dentro); poe('Q175:R175',C.comb + [0 C.m_seg(4)*g.aumento]);
@@ -140,12 +143,14 @@ poe('B4:X18',S.X(1:15,:)); poe('B22',S.X(1,22)-C.cr.c); poe('B25:X49',traco(S.X(
 poe('Y25:Y28',[0.96 0.995 0.99*c.nm 0.99*c.nb]'); poe('Y29',0); poe('Y32:Y34',[0.03 0.06 15]'); poe('Y37:Y38',[20 c.npt-0.01]'); poe('Y40:Y41',[30 35]');
 g = R.L;  X_ = zeros(6,23);
 for i = 1:6
-    s = g.s(i);  X_(i,:) = [g.it(i,1:2) c.npc c.npt c.dp c.PCI m.np s.T3 s.f s.zeta s.zar s.p4 s.V9 s.T5a s.T5b s.T5 s.wt s.wc s.w s.Fj s.weq s.c C.comb*s.c/C.cr.c];
+    s = g.s(i);  X_(i,:) = [g.it(i,1:2) c.npc c.npt c.dp c.PCI m.np s.T3 s.f s.zeta s.b s.p4 s.V9 s.T5a s.T5b s.T5 s.wt s.wc s.w s.Fj s.weq s.c C.comb*s.c/C.cr.c];
 end
 poe('B74:X79',X_); poe('Y74:Y79',g.it(:,4)); poe('Y72',g.carga);
 poe('B53:L62',S.tam); poe('B67:N70',S.fq(1:4,:)); poe('B83:N84',S.fq(5:6,:));
 
 %% PC5
+F = 'PC4_tabela';  q = entalpia_ar();  q(:,2) = 1000*q(:,2);  poe('A4:B121',q);  poe('C4:C120',diff(q(:,2))./diff(q(:,1)));
+
 F = 'PC5';
 poe('C12:C16',[I.m_H2 I.dh I.calor I.fracao I.perm]'); poe('B20:C25',I.parcelas); poe('B27:C27',I.total);
 poe('B28:C28',M.m_proj*[1 1]); poe('B29:C30',[I.folga; I.m_desc]); poe('B31:C32',[I.comb_ciclo; I.total_ciclo]);
@@ -185,6 +190,7 @@ poe('A188:A191',W.trl_x'); poe('B188:B191',W.trl_limiar'); poe('C188:C191',W.trl
 g = R.G;  poe('B206:D207',[g.kgkW; g.consumo]); poe('B208:D209',g.ig); poe('B210:D211',g.bat); poe('B212:D212',g.p_mot);
 poe('B213:D220',[g.saf; g.lh2; g.vol; g.hib; g.ele]); poe('B221:D221',g.cumprem);
 poe('B263:D271',[g.m_desc; g.E_in; g.pont]); poe('B272:D272',g.escolha); poe('B273:D273',g.TRL_min);
+poe('B308:D308',U.pot.exigida); poe('B309:D310',U.pot.instalada(2:3,:)); poe('B311:D311',veredicto(U.pot.exigida <= U.pot.instalada(1,:))); poe('B312:D312',veredicto(U.pot.exigida <= U.pot.instalada(3,:))); poe('B313:D316',U.pot.peso);
 
 F = 'PC6_fatorial';
 poe('A5:A132',(1:128)'); poe('B5:H132',f.X); poe('I5:M132',[f.kappa f.saf f.lh2 f.V f.V250]); poe('N5:O132',f.prev); poe('P3:W3',R.J.fixa); poe('P5:W132',R.J.dif);
@@ -194,19 +200,19 @@ poe('B136:H137',f.b(2:8,:)'); poe('I136:I137',f.b(1,:)'); poe('J136:J137',f.R2')
 F = 'PC7';
 h = R.O;  vz = num2cell(h.viragem);  vz(isnan(h.viragem)) = {'Não muda'};
 poe('B98:E102',h.pesos); poe('F98:H102',h.pont); poe('I98:I102',h.melhor); poe('B97:E97',h.ordem);
-poe('B106:B109',h.usados'); poe('C106:C109',vz'); poe('B113:B114',h.dominio'); poe('B115',h.trl_min);
-poe('B121:D124',[h.usados' h.dif' h.pontos']); poe('F121:F124',h.influencia'); poe('G121:G124',h.sem'); poe('B125',h.razao_min);
-poe('B129:E130',h.outras); poe('F129:H130',h.outras_pont); poe('I129:I130',h.outras_melhor);
+poe('B115:B118',h.usados'); poe('C115:C118',vz');
+poe('B122:D125',[h.usados' h.dif' h.pontos']); poe('F122:F125',h.influencia'); poe('G122:G125',h.sem'); poe('B126',h.razao_min);
 poe('B5:E5',W.massa); poe('B6:E6',W.volume); poe('B7:E7',W.admissivel); poe('B8:D8',W.adverso);
 poe('B12:D13',[W.m_desc; W.E_in]); poe('B14:D14',W.pareto_E); poe('B15:D15',W.pareto_CO2); poe('B20:D20',W.CO2);
 poe('B29:D32',W.nota); poe('B35:E42',W.pesos); poe('F35:H42',W.pont); poe('I35:I42',W.melhor);
 poe('B43',W.peso_troca); poe('B46:F49',W.co2_int);
-poe('B73',W.peso_troca); poe('B74',M.P_inst/1000); poe('B76',I.total(1)); poe('B77',I.m_desc(1)); poe('B78',I.volume(1)); poe('B79',I.E_in(1)); poe('B81',W.CO2(1));
-poe('B135:D139',traco(R.N.pont)); poe('F135:F139',R.N.melhor);
+poe('B74',M.P_inst/1000); poe('B76',I.total(1)); poe('B77',I.m_desc(1)); poe('B78',I.volume(1)); poe('B79',I.E_in(1)); poe('B81',W.CO2(1));
+q = R.P;  poe('B138:D146',[q.com q.sem q.rel]); poe('C147:D147',q.real'); poe('F138:F146',m.MTOM-q.sem); poe('G138:G146',repmat(U.m_lim,9,1)); poe('F147',I.real(1,2)-I.real(6,2)); poe('B151:D151',q.outros(1,:)); poe('B152:C153',q.outros(2:3,1:2)); poe('B157:B160',q.pratica); poe('C157:D160',repmat(q.sem(1:2)',4,1));
+poe('B130:D132',traco(R.N.pont)); poe('F130:F132',R.N.melhor);
 poe('B87:B93',[r.np W.peso_troca W.TRL_min r.ig A.pack_min_e r.consumo r.kgkW]');
 
 %% PC7.1 e PC7.2
-F = 'PC4';  q = R.Cal;  poe('Q192:S196',q.desvio); poe('Q197:S197',q.pior); poe('R200:R201',[q.fixo q.origem]'); poe('S201',q.declive); poe('R213:S216',q.alt); poe('Q204:S208',q.projeto);
+F = 'PC4';  q = R.Cal;  poe('Q192:R196',q.desvio); poe('Q197:R197',q.pior); poe('R200',q.fator); poe('R213:S216',q.alt); poe('Q204:S208',q.projeto);
 F = 'PC4_sens';  poe('B89:X116',R.S.X(41:68,:)); poe('B120:X122',R.S.X(69:71,:)); poe('B126:N127',R.Cal.ciclo);
 F = 'PC6';  poe('B244:D249',R.Sn.massa); poe('B252:D258',R.Sn.ciclo);
 F = 'PC3';  poe('D88:D89',T.phi_adv');

@@ -6,7 +6,7 @@ function R = a1_ligado(d)
 %     1. eficiência do compressor: segue o tamanho das pás (eficiencia_tamanho, Bermperis et al.)
 %     2. ar de arrefecimento: segue o mínimo que mantém a pá no limite, no caso adverso (pa_furos)
 %     3. consumo da missão: o do PT6A-67D, corrigido pelo nosso ciclo à carga que o cruzeiro pede (carga_parcial)
-%     4. energia do LH₂ face à SAF: segue o ciclo com cp variável (pc4_cp_variavel)
+%     4. energia do LH₂ face à SAF: segue o ciclo com a composição real dos gases (pc4_cp_variavel)
 %     5. massa do tanque de LH₂: segue a área da parede e a espuma (verificar_tanque, Tzoumakis et al.)
 %     6. pesos da decisão: somam sempre 1; os que não foram alterados encolhem na mesma proporção
 %   R.lig guarda os valores destas ligações.
@@ -46,13 +46,13 @@ end
 function [z, npc] = pa_minimo(d, M, d0)
 % Ar mínimo e eficiência do compressor na descolagem: as mesmas quatro passagens do varrimento da PC3
 c = d.c;  t = d.t;  dn = c.npc - d0.c.npc;  npc = 0.83 + dn;  z = 0.04;
-t.f_rel = 1 - (2*0.621*0.946*sind(74.2) - 0.621^2)*(c.gg-1)/(c.gg+1);
+gh = ciclo_turbohelice(entradas_ciclo(d, M, "descolagem")).gh;  t.f_rel = 1 - (2*0.621*0.946*sind(74.2) - 0.621^2)*(gh-1)/(gh+1);
 adv = struct('hg',t.erro_h, 'hc',t.erro_h, 'perfil',t.perfil);
 for p = 1:4
     e = entradas_ciclo(d, M, "descolagem");  e.npc = npc;  e.zeta = z;  s = ciclo_turbohelice(e);
     ar = M.P_inst/(max(50, s.w)*1000)/2;
     [~, n] = eficiencia_tamanho(ar, s.p3/(d.m.R*s.T3), c);
-    b = pa_furos(c.TIT, s.T3, ar*(1-s.zar)*(1+s.f), s.p4, max(z, 1e-6), t, adv);
+    b = pa_furos(c.TIT, s.T3, ar*s.gas, s.p4, max(z, 1e-6), t, adv);
     npc = n + dn;  z = b.z_novo;  if b.T_rel <= t.T_lim, z = 0; end
 end
 end

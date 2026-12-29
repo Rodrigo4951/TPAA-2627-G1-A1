@@ -17,7 +17,7 @@ B.Bi  = procura(T, O, sem);
 %% A: sem ar, o metal fica à temperatura do gás; a TIT desce até caber em T_lim
 n = numel(B.OPR);  z = zeros(n,1);  O = B.OPR';  npc = 0.83*ones(n,1);  tb = [];
 for passagem = 1:4
-    Tc = t.T_to*O.^((d.m.gama-1)./(d.m.gama*npc));
+    Tc = arrayfun(@(i) T3_descolagem(O(i), npc(i)), (1:n)');
     T  = (t.T_lim/t.f_rel + t.perfil*Tc)/(1 + t.perfil);
     [x, novo] = descolagem(T, O, npc, z);
     b  = pa_furos(T, x(:,1), x(:,6), x(:,7), z, t);
@@ -25,7 +25,7 @@ for passagem = 1:4
     npc = novo;
 end
 B.A = consumo(T, O, npc, z);  B.A.passagens = tb;  B.A.altura = b.altura;
-B.A.ar = x(:,6)./((1-x(:,3)).*(1+x(:,2)));
+B.A.ar = x(:,6)./(1+x(:,2)-x(:,3));
 
 %% Melhor ponto de cada solução, dentro da grelha
 B.nomes = ["A: sem arrefecimento" "B.i: furos retos" "B.ii: furos retos e TBC"];
@@ -45,7 +45,7 @@ chave = k;  guardado = B;
         s = consumo(T, O, npc, z);  s.passagens = tb;  s.altura = b.altura;
         u = z <= 0.10;                                          % zona útil: até 10 % de ar
         s.conv = max(abs(x4(u)./z(u) - 1));                     % última correção do ar
-        s.ar = x(:,6)./((1-x(:,3)).*(1+x(:,2)));                % kg/s por motor
+        s.ar = x(:,6)./(1+x(:,2)-x(:,3));                % kg/s por motor
     end
     function [x, novo] = descolagem(T, O, npc, z)
         x = zeros(numel(T),7);  novo = npc;
@@ -53,7 +53,7 @@ chave = k;  guardado = B;
             e = entradas_ciclo(d, M, "descolagem");  e.TIT = T(i);  e.OPR = O(i);  e.npc = npc(i);  e.zeta = z(i);
             s = ciclo_turbohelice(e);  s.w = max(50, s.w);                 % cantos sem motor possível
             ar = M.P_inst/(s.w*1000)/2;
-            x(i,:) = [s.T3 s.f s.zar s.T5 s.w ar*(1-s.zar)*(1+s.f) s.p4];
+            x(i,:) = [s.T3 s.f s.b s.T5 s.w ar*s.gas s.p4];
             [~, novo(i)] = eficiencia_tamanho(ar, s.p3/(d.m.R*s.T3), c);
         end
     end
@@ -62,9 +62,12 @@ chave = k;  guardado = B;
         for i = 1:numel(T)
             e = entradas_ciclo(d, M, "cruzeiro");  e.TIT = T(i);  e.OPR = O(i);  e.npc = npc(i);  e.zeta = z(i);
             q = ciclo_turbohelice(e);  q.weq = q.weq - q.w + max(50, q.w);  q.w = max(50, q.w);
-            q.c = (1-q.zar)*q.f/q.weq*3.6e6;  s.c(i) = q.c;
-            s.x(i,:) = [q.T3 q.f q.zar q.p4 q.V9 q.T5a q.T5b q.T5 q.wt q.wc q.w q.weq q.c];
+            q.c = q.f/q.weq*3.6e6;  s.c(i) = q.c;
+            s.x(i,:) = [q.T3 q.f q.b q.p4 q.V9 q.T5a q.T5b q.T5 q.wt q.wc q.w q.weq q.c];
         end
+    end
+    function y = T3_descolagem(OPR, npc)                        % não depende da TIT
+        e = entradas_ciclo(d, M, "descolagem");  e.OPR = OPR;  e.npc = npc;  y = ciclo_turbohelice(e).T3;
     end
     function l = topo(s)
         [~, i] = min(s.c);  l = [s.TIT(i) s.OPR(i) s.zeta(i) s.c(i) s.altura(i) s.ar(i)];

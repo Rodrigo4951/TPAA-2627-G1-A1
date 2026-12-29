@@ -92,8 +92,8 @@ F.total = [A.total(3:4) + F.arref(1:2), F.arref(3:4) + F.pilha + F.motel(3:4) + 
 F.folga = M.m_proj - F.total;
 ka = K.kappa(3);  H2adv = F.m_H2*ka*(1/K.ig(3) + d.l.k_alim/a.rho_H2);
 bat_adv = massa_bateria(A.E_bat(3), A.P_bat(3), K.bat(3), a.C_bat);
-F.folga_adv = [K.m_lim(3) - (A.total(3) - A.bat(3) + bat_adv + F.arref(1))*ka, NaN, ...
-               K.m_lim(3) - (F.arref(3:4) + F.pilha + F.motel(3:4) + F.inst)*ka - H2adv];
-F.p_min = F.P(3:4)./((K.m_lim(3) - H2adv)/ka - F.arref(3:4) - F.motel(3:4) - F.inst);
+F.folga_adv = [K.m_lim(3) - (A.total(3) - A.bat(3) + bat_adv + A.comb(3)*(K.f_c(3)*ka - 1) + F.arref(1)), NaN, ...
+               K.m_lim(3) - (F.arref(3:4) + F.pilha + F.motel(3:4) + F.inst) - H2adv];
+F.p_min = F.P(3:4)./((K.m_lim(3) - H2adv) - F.arref(3:4) - F.motel(3:4) - F.inst);
 A.pilha = F;
 end

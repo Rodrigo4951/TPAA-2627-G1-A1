@@ -32,7 +32,7 @@ L = {
 'Desempenho do ciclo termodinâmico e parâmetros dominantes'
 'potência (PC1) e ar de arrefecimento (PC3)'
 'consumo específico em cruzeiro e na descolagem, caudal de ar e temperaturas'
-'Análise de um ciclo de turbo-hélice por estações: admissão, compressor, câmara de combustão, turbina e tubeira. O resultado é validado com três motores reais da classe, com um modelo de cp variável e com o Cantera.'
+'Análise de um ciclo de turbo-hélice por estações: admissão, compressor, câmara de combustão, turbina e tubeira. O resultado é validado com três motores reais da classe, e com um modelo que inclui a composição dos gases.'
 'O modelo subestima o consumo dos motores reais. Por esse motivo, o balanço de massa utiliza o consumo específico real do PT6A-67D.'
 'Ciclo passo a passo, com as equações; iterações da carga parcial e casos de tendência (folha 4.1); domínio de validade.'
 
@@ -53,11 +53,11 @@ L = {
 'Base de cada intervalo; valores dos varrimentos; as 128 combinações do fatorial (folha 6.1); credibilidade do modelo.'
 
 'Decisão'
-'Seleção da arquitetura: restrições, pontuação e robustez'
+'Seleção da arquitetura: admissibilidade, matriz de decisão e cenário adverso'
 'massa e energia (PC5) e verificação no cenário adverso (PC6)'
 'arquitetura recomendada e condições de revisão da decisão'
-'Em primeiro lugar aplicam-se as restrições de massa e volume, nos cenários central e adverso. A pontuação ordena as alternativas em massa, energia, TRL e CO₂, com pesos obtidos pelo método rank-sum a partir da ordem de importância definida pelo grupo.'
-'Uma pontuação superior não compensa o incumprimento de uma restrição. A recomendação é revista se o LH₂ cumprir o cenário adverso e a sua maturidade aumentar.'
+'A seleção tem três passos. Primeiro, os limites de massa e de volume no caso central definem as soluções admissíveis. Depois, a matriz ordena as admissíveis em massa, energia, TRL e CO₂, com pesos obtidos pelo método rank-sum a partir da ordem de importância definida pelo grupo. Por fim, a recomendação tem de cumprir também no cenário adverso.'
+'Uma pontuação superior não compensa o incumprimento de um limite. A recomendação é revista se o LH₂ cumprir o cenário adverso e a sua maturidade aumentar.'
 'Fundamentação de cada critério e fontes dos métodos; critérios de classificação dos riscos e das limitações (folhas 7.1 e 7.2).'};
 J = cell2struct(reshape(L, 7, []), {'aba','objetivo','recebe','passa','calculo','atencao','excel'}, 1);
 E = J;

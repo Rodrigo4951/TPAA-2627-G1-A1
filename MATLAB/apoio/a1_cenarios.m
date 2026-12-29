@@ -35,10 +35,10 @@ switch etapa
     case 4                                                      % PC4 e PC4.1: outras hipóteses para o mesmo ciclo, em cruzeiro
         S = R.S;  K = R.Cal;  c0 = R.C.cr.c;  at = @(nm) find(S.nome == nm, 1);
         fr = at("Análise fria");  sa = at("Sem arrefecimento");  ti = at("TIT mínima do Anexo");  op = at("OPR 30, ηpc do tamanho");
-        g = ["cp dos gases de combustão" n(d.c.cpg,0)+" J/(kg·K)"];  ar = ["Ar de arrefecimento" n(100*d.t.zeta,1)+" %"];
-        L = {"Análise quente" "Caso base: análise quente, no ponto de projeto" "" strings(0,3) [c0 R.C.comb] "4"
-             "Análise fria" "Análise fria, com as propriedades do ar em todo o motor" "Hipótese dos ciclos padrão a ar. Serve de comparação e quantifica a influência das propriedades dos gases." [g n(R.C.cr.cpa,0)+" J/(kg·K)"; "γ dos gases de combustão" n(d.c.gg,3) n(d.m.gama,1)] S.X(fr,22:23) "4.1, linha 49"
-             "cp variável" "Propriedades dos gases em função da temperatura" "Modelo mais rigoroso, validado com o Cantera. Verifica se a análise adotada é conservadora." [g "função da temperatura"; "Composição dos gases" "não considerada" "combustão completa"] [R.X.cr.c R.C.comb*R.X.cr.c/c0] "4, linhas 125 a 130"
+        g = ["cp dos gases na turbina" n(R.C.cr.cph,0)+" J/(kg·K)"];  ar = ["Ar de arrefecimento" n(100*d.t.zeta,1)+" %"];
+        L = {"Tabela A-17" "Caso base: cp do ar da Tabela A-17, no ponto de projeto" "" strings(0,3) [c0 R.C.comb] "4"
+             "Ar frio" "cp do ar frio em todo o motor" "Hipótese dos ciclos padrão a ar frio. Serve de comparação e quantifica a influência da temperatura no cp." [g n(d.m.gama*d.m.R/(d.m.gama-1),0)+" J/(kg·K)"; "γ dos gases na turbina" n(R.C.cr.gh,3) n(d.m.gama,1)] S.X(fr,22:23) "4.1, linha 49"
+             "Gases reais" "Composição real dos gases de combustão" "Modelo mais rigoroso, com os coeficientes da NASA. Mostra que o ciclo adotado é ligeiramente otimista." [g "função da temperatura"; "Composição dos gases" "ar" "combustão completa"] [R.X.cr.c R.C.comb*R.X.cr.c/c0] "4, linhas 125 a 130"
              "Carga parcial" "Cruzeiro com o motor em carga parcial" "O motor é dimensionado pela descolagem. Em cruzeiro funciona a uma fração da potência disponível, com maior consumo." ["Carga do motor em cruzeiro" "ponto de projeto" n(100*R.L.carga,0)+" %"] K.projeto(3:4,1)' "4, quadro Carga parcial"
              "Ciclo calibrado" "Ciclo calibrado com motores reais" "Aproxima o consumo previsto ao de motores reais. Os motores e os erros estão no quadro Calibração do ciclo. Não entra no balanço de massa." ["Fator de calibração" "1" n(K.fator,3); "Carga do motor em cruzeiro" "ponto de projeto" n(100*R.L.carga,0)+" %"] K.projeto(3:4,2)' "4, linhas 190 a 208"
              "Sem arrefecimento" "Ciclo sem ar de arrefecimento" "Quantifica o custo do ar de arrefecimento. É um caso de comparação: sem ar, a pá não cumpre o limite térmico." [ar "0 %"] S.X(sa,22:23) "4.1, linha 29"
@@ -62,8 +62,8 @@ switch etapa
         for i = 1:2
             k = j(i);  c = base({nm(i) "Cenário " + lower(nm(i)) pq(i) ...
                 ["Variação da massa da aeronave (kg)" "0" sinal(K.d_aer(k),0); "C_D0" n(K.CD0([2 k]),3); "k da polar" n(K.k([2 k]),3); "Eficiência da hélice" n(K.np([2 k]),2); "Índice do tanque de LH₂" n(K.ig([2 k]),2); "Bateria (Wh/kg)" n(K.bat([2 k]),0)]});
-            c.res = ["Folga de massa, " + ["SAF";"LH₂";"híbrida"] + " (kg)" n(U.folga(:,2),0) n(U.folga(:,k),0) repmat("≥ 0",3,1); "Volume do LH₂ (m³)" n(U.volume(2,[2 k]),2) "≤ "+n(V,0)];
-            c = fechar(c, U.folga(:,k)', U.volume(2,k));  c.excel = "Folha 6, secção 2";
+            c.res = [["SAF";"LH₂";"Híbrida"] fv(U.folga(:,2)) fv(U.folga(:,k)) repmat("≤ "+n(U.m_lim,0),3,1); "Volume do LH₂ (m³)" n(U.volume(2,[2 k]),2) "≤ "+n(V,0); "Híbrida: potência em cruzeiro (kW)" n(U.pot.exigida([2 k]),0) "≤ "+n(U.pot.instalada(3,k),0)];
+            c = fechar(c, U.folga(:,k)', U.volume(2,k), U.pot.instalada(3,k) - U.pot.exigida(k));  c.excel = "Folha 6, secção 2";
             c.graf = pares(a3, U.folga(:,2), U.folga(:,k), "central", lower(nm(i)));  C = [C c]; %#ok<AGROW>
         end
         nm = ["Tecnologia atual" "Tecnologia de 2040"];
@@ -99,24 +99,29 @@ switch etapa
             c.est = zeros(1,5);
             c.frase = "Maior pontuação: " + W.melhor(i) + " (" + n(max(y),3) + ").";
             if rec == "Nenhuma", c.frase = c.frase + " Nenhuma arquitetura cumpre as restrições.";
-            elseif rec ~= W.melhor(i), c.frase = c.frase + " Não é elegível: não cumpre as restrições no cenário adverso. Arquitetura recomendada: " + rec + ".";
+            elseif rec ~= W.melhor(i), c.frase = c.frase + " Não pode ser recomendada: não cumpre no cenário adverso. Arquitetura recomendada: " + rec + ".";
             elseif rec == W.escolha, c.frase = c.frase + " A recomendação mantém-se.";
             else, c.frase = c.frase + " A recomendação passa a " + rec + "."; end
             c.excel = "Folha 7, linha " + (34+i);  c.graf = pares(W.nomes, W.pont(1,:)', y', "pesos base", lower(extractBefore(W.cenarios(i),2)) + extractAfter(W.cenarios(i),1));  c.graf.eixo = "Pontuação";  c.graf.casas = 3;  C = [C c]; %#ok<AGROW>
         end
 end
 
-    function c = fechar(c, folga, vol)                          % cores e conclusão a partir das folgas e do volume
-        mg = 0.1*R.M.m_proj;  c.est = [a1_estado(folga, mg) a1_estado(d.m.V_lim - vol, 0.1*d.m.V_lim)];
-        ok = folga >= 0;  ok(2) = ok(2) && vol <= d.m.V_lim;  c.frase = quem(["SAF" "LH₂" "Híbrida"], ok, lower(extractBefore(c.titulo, 2)) + extractAfter(c.titulo, 1));
+    function c = fechar(c, folga, vol, pot)                          % cores e conclusão a partir das folgas e do volume
+        mg = 0.1*R.M.m_proj;  c.est = [a1_estado(folga, mg) a1_estado(d.m.V_lim - vol, 0.1*d.m.V_lim) a1_estado(pot, 0.05*R.U.pot.instalada(3,1))];
+        ok = folga >= 0;  ok(3) = ok(3) && pot >= 0;  ok(2) = ok(2) && vol <= d.m.V_lim;  c.frase = quem(["SAF" "LH₂" "Híbrida"], ok, lower(extractBefore(c.titulo, 2)) + extractAfter(c.titulo, 1));
     end
+    function t = fv(f), t = n(R.U.m_lim - f, 0) + " (" + n(f, 0) + ")"; end       % valor absoluto à descolagem e folga até ao limite
     function c = datas(c, a, c0, c1, a0, a1, vol)
         mg = 0.1*R.M.m_proj;  m = numel(a);  c.res = strings(0,4);  c.est = [];
         for r = 1:m
-            c.res = [c.res; "Folga central, "+junta(a(r))+" (kg)" n([c0(r) c1(r)],0) "≥ 0"; "Folga no adverso, "+junta(a(r))+" (kg)" n([a0(r) a1(r)],0) "≥ 0"];  c.est = [c.est a1_estado([c1(r) a1(r)], mg)];
+            c.res = [c.res; a(r)+", central" fv([c0(r) c1(r)]) "≤ "+n(R.U.m_lim,0); a(r)+", adverso" fv([a0(r) a1(r)]) "≤ "+n(R.U.m_lim,0)];  c.est = [c.est a1_estado([c1(r) a1(r)], mg)];
         end
         c.res(end+1,:) = ["Volume do LH₂, adverso (m³)" n(vol,2) "≤ "+n(d.m.V_lim,0)];  c.est(end+1) = a1_estado(d.m.V_lim - vol(2), 0.1*d.m.V_lim);
-        ok = (a1 >= 0 & c1 >= 0)';  ok(2) = ok(2) && vol(2) <= d.m.V_lim;  c.frase = quem(a, ok, "cenário central e no adverso");
+        ok = (a1 >= 0 & c1 >= 0)';  p = R.U.pot;
+        if m == 3                                               % a híbrida também tem de manter M 0,42
+            c.res(end+1,:) = ["Híbrida, adverso: potência em cruzeiro (kW)" n(p.exigida([3 3]),0) "≤ "+n(p.instalada(3,3),0)];  c.est(end+1) = a1_estado(p.instalada(3,3) - p.exigida(3), 0.05*p.instalada(3,3));  ok(3) = ok(3) && p.exigida(3) <= p.instalada(3,3);
+        end
+        ok(2) = ok(2) && vol(2) <= d.m.V_lim;  c.frase = quem(a, ok, "cenário central e no adverso");
     end
 end
 

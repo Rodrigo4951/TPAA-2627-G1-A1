@@ -55,20 +55,20 @@
 },
 {
 "n": 7,
-"autores": "Computational Design Laboratory",
-"ano": "s.d.",
-"titulo": "Aircraft Design: Parasitic (Zero-lift) drag",
-"publicacao": "Material de ensino em linha",
-"ligacao": "computationaldesignlab.github.io/aircraft-design/aerodynamics/drag_buildup.html",
+"autores": "União Europeia",
+"ano": "em vigor",
+"titulo": "Regulamento (UE) n.º 965/2012, operações aéreas: CAT.OP.MPA.181, planeamento de combustível",
+"publicacao": "Jornal Oficial da União Europeia",
+"ligacao": "regulatorylibrary.caa.co.uk/965-2012",
 "aplicacao": "Geral (física ou método)"
 },
 {
 "n": 8,
 "autores": "Estados Unidos, FAA",
 "ano": "em vigor",
-"titulo": "14 CFR, secção 25.121, Climb: One-engine-inoperative",
+"titulo": "14 CFR, secções 25.121, Climb: One-engine-inoperative, e 25.1533, Additional operating limitations",
 "publicacao": "Electronic Code of Federal Regulations",
-"ligacao": "www.law.cornell.edu/cfr/text/14/25.121",
+"ligacao": "www.law.cornell.edu/cfr/text/14/part-25",
 "aplicacao": "Geral (física ou método)"
 },
 {
@@ -325,11 +325,11 @@
 },
 {
 "n": 37,
-"autores": "GlobalAir; Paramount Business Jets; Starr Luxury Jets",
-"ano": "s.d.",
-"titulo": "Medidas da cabina do Beechcraft 1900D e do Jetstream 31",
-"publicacao": "Sítios de venda e aluguer de aviões",
-"ligacao": "www.globalair.com",
+"autores": "Aarons, R. N.",
+"ano": "1991",
+"titulo": "Beech's 1900D Airliner/Execuliner",
+"publicacao": "Business & Commercial Aviation, dezembro de 1991, pp. 46-51",
+"ligacao": "d16bsf97ryvc45.cloudfront.net/Media/2012/10/1900d.pdf",
 "aplicacao": "Classe de 19 lugares"
 },
 {
@@ -456,7 +456,7 @@
 "titulo": "Large-Eddy Simulation of a Full Annular RQL Combustion Chamber & Fuel Distribution Effects on the Combustor Exit Temperature Profile",
 "publicacao": "52nd AIAA/SAE/ASEE Joint Propulsion Conference, AIAA 2016-4786",
 "ligacao": "doi.org/10.2514/6.2016-4786",
-"aplicacao": "Geral (física ou método)"
+"aplicacao": "Potência semelhante"
 },
 {
 "n": 52,
@@ -465,7 +465,7 @@
 "titulo": "The effects of flame-coupling on exit temperature distribution in a centrally-staged combustor",
 "publicacao": "Applied Thermal Engineering, 279, 127875",
 "ligacao": "doi.org/10.1016/j.applthermaleng.2025.127875",
-"aplicacao": "Geral (física ou método)"
+"aplicacao": "Avião ou motor maior"
 },
 {
 "n": 53,
@@ -631,21 +631,21 @@
 },
 {
 "n": 71,
-"autores": "Wassgren, C.",
-"ano": "s.d.",
-"titulo": "Device isentropic efficiencies, ME 200, aula 31",
-"publicacao": "Purdue University, apontamentos",
-"ligacao": "engineering.purdue.edu/~wassgren/teaching/ME20000/NotesAndReading/Lec31_LectureNotes.pdf",
+"autores": "Dixon, S. L.; Hall, C. A.",
+"ano": "2010",
+"titulo": "Fluid Mechanics and Thermodynamics of Turbomachinery, 6.ª edição",
+"publicacao": "Butterworth-Heinemann, secção 1.11, pp. 21 e 23",
+"ligacao": "booksite.elsevier.com/samplechapters/9781856177931/02~Chapter_1.pdf",
 "aplicacao": "Geral (física ou método)"
 },
 {
 "n": 72,
-"autores": "Aziaka, D. S.; Osigwe, E. O.; Lebele-Alawa, B. T.",
-"ano": "2014",
-"titulo": "Structural and Conceptual Design Analysis of an Axial Compressor for a 100 MW Industrial Gas Turbine (IND100)",
-"publicacao": "World Journal of Mechanics, 4(11), 332-347",
-"ligacao": "doi.org/10.4236/wjm.2014.411033",
-"aplicacao": "Fora da classe"
+"autores": "Lawson, N. J.; Jacques, H.; Gautrey, J. E.; Cooke, A. K.; Holt, J. C.; Garry, K. P.",
+"ano": "2017",
+"titulo": "Jetstream 31 national flying laboratory: Lift and drag measurement and modelling",
+"publicacao": "Aerospace Science and Technology, 60, 84-95",
+"ligacao": "doi.org/10.1016/j.ast.2016.11.001",
+"aplicacao": "Classe de 19 lugares"
 },
 {
 "n": 73,
@@ -712,12 +712,12 @@
 },
 {
 "n": 80,
-"autores": "Kim, B.; Mai, T. D.; Vo, D. T.; Lee, H. K.; Jeong, Y.; Chang, S.; Lee, H.; Ryu, J.",
-"ano": "2024",
-"titulo": "Hydrogen combustion in two-stage high-pressure gas turbine: thermal and flow simulations for performance comparison with fossil fuels",
-"publicacao": "International Journal of Engine Research, 25(3), 513-526",
-"ligacao": "doi.org/10.1177/14680874231196987",
-"aplicacao": "Geral (física ou método)"
+"autores": "Kim, B.",
+"ano": "2023",
+"titulo": "The Effect of Hydrogen Combustion in 2-stage High Pressure Gas Turbine",
+"publicacao": "Chung-Ang University, dissertação de mestrado",
+"ligacao": "",
+"aplicacao": "Avião ou motor maior"
 },
 {
 "n": 81,
@@ -838,12 +838,12 @@
 },
 {
 "n": 94,
-"autores": "Lahdelma, R.; Hokkanen, J.; Salminen, P.",
-"ano": "1998",
-"titulo": "SMAA - Stochastic multiobjective acceptability analysis",
-"publicacao": "European Journal of Operational Research, 106(1), 137-143",
-"ligacao": "doi.org/10.1016/S0377-2217(97)00163-X",
-"aplicacao": "Geral (física ou método)"
+"autores": "Estados Unidos, FAA",
+"ano": "em vigor",
+"titulo": "14 CFR, secção 23.2005, Certification of normal category airplanes",
+"publicacao": "Electronic Code of Federal Regulations",
+"ligacao": "www.law.cornell.edu/cfr/text/14/23.2005",
+"aplicacao": "Classe de 19 lugares"
 },
 {
 "n": 95,
@@ -856,11 +856,11 @@
 },
 {
 "n": 96,
-"autores": "Edwards, W.; Barron, F. H.",
-"ano": "1994",
-"titulo": "SMARTS and SMARTER: Improved Simple Methods for Multiattribute Utility Measurement",
-"publicacao": "Organizational Behavior and Human Decision Processes, 60(3), 306-325",
-"ligacao": "doi.org/10.1006/obhd.1994.1087",
+"autores": "Çengel, Y. A.; Boles, M. A.",
+"ano": "2008",
+"titulo": "Thermodynamics: An Engineering Approach, 6.ª ed., Tabela A-17",
+"publicacao": "McGraw-Hill, pp. 936-937",
+"ligacao": "",
 "aplicacao": "Geral (física ou método)"
 },
 {
@@ -913,7 +913,7 @@
 "autores": "Kuk, V. H. M.; Ireland, P. T.; Jones, T. V.; Rose, M. G.",
 "ano": "1994",
 "titulo": "Particle Deposition in Gas Turbine Blade Film Cooling Holes",
-"publicacao": "AGARD-CP-558; NASA NTRS 19950013245",
+"publicacao": "AGARD-CP-558, artigo 10, pp. 10-1 a 10-18; NASA NTRS 19950013245",
 "ligacao": "ntrs.nasa.gov/citations/19950013245",
 "aplicacao": "Avião ou motor maior"
 },
