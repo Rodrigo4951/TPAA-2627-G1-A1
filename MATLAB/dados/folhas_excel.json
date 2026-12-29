@@ -18642,7 +18642,7 @@
 [
 "T||Massa seca da turbina (kg/kW)",
 "C|0.000|PC6!B163",
-"T||0,205 a 0,317",
+"T||0,204 a 0,317",
 "T||Real",
 "E||PC6!E163§junta(\"Motores da classe (secção 10). A regressão dos cinco motores indica \",fixo(v(\"Gráficos!V60\")./v(\"Gráficos!V52\"),3),\" kg/kW à potência do projeto: \",se(v(\"Gráficos!V61\")>=0,\"+\",\"−\"),fixo(100.*abs(v(\"Gráficos!V61\")),0),\" % (Fig. 6.1). No adverso, a SAF admite até +\",fixo(100.*v(\"PC6!B48\"),0),\" % (secção 3)\")"
 ],

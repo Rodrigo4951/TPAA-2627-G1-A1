@@ -43,7 +43,7 @@ L = {
 'm.D_hel'      'unica'      'A fonte apresenta um único valor, sem gama.'
 'm.rpm'        'publicada'  'Beechcraft 1900D [11]; L 410 NG [36]'
 'a.P_ref'      'medido'     'Valor de um motor real, utilizado como referência.'
-'a.m_ref'      'publicada'  '0,205 kg/kW do PT6A-67F [9] a 0,317 do GE H85 do L 410 NG [36]'
+'a.m_ref'      'publicada'  '0,204 kg/kW do PT6A-67F [9] a 0,317 do GE H85 do L 410 NG [36]'
 'a.f_inst'     'unica'      'A fonte apresenta um único valor, sem gama.'
 'a.PCI_H2'     'constante'  'Constante física.'
 'a.ig'         'publicada'  'McKinsey [20]: 0,15 atual; Anexo A1, secção 6'
