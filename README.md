@@ -8,6 +8,8 @@ Este projeto dimensiona e compara quatro sistemas propulsivos (SAF, LH₂, híbr
 
 **Resultado:** turbo-hélice a SAF, a única arquitetura que cumpre massa e volume nos cenários central e adverso.
 
+**Repositório GitHub** - Disponível em https://github.com/Rodrigo4951/TPAA-2627-G1-A1. A criação do repositório online foi motivada pela tentativa de facilitar a partilha e integração do projeto devido à considerável quantidade de entregáveis. 
+
 ## 1. Executar o caso nominal
 
 Abrir a pasta `MATLAB` no MATLAB e escrever:
