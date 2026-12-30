@@ -82,7 +82,7 @@ L = {
 't.n_furos'    'ensaio'     'Opção do grupo: compatível com a geometria da pá (PC3, secções 2 e 4)'
 't.d_furo'     'ensaio'     'Mínimo de fabrico: patente [49]; máximo avaliado na PC3, secção 4'
 't.nervuras'   'unica'      'A fonte apresenta um único valor, sem gama.'
-'t.perfil'     'publicada'  'Kocaman et al. [51]: 0,04; Wang et al. [52]: 0,145'
+'t.perfil'     'publicada'  'Kocaman et al. [51]: 0,044; Wang et al. [52]: 0,145'
 't.erro_h'     'publicada'  'Incropera [53]: até 25 %'
 't.T_738'      'constante'  'Propriedade do material, medida na fonte.'
 't.T_cmsx'     'constante'  'Propriedade do material, medida na fonte.'

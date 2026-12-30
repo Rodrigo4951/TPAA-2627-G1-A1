@@ -2,7 +2,7 @@
 \section{Limitações}\label{an:limitacoes}
 Sentido otimista: o valor real é menos favorável do que o calculado. A dimensão de cada efeito está na folha 7.2.
 {\scriptsize
-\begin{longtable}{@{}L{\dimexpr 0.0500\linewidth-1.7143\tabcolsep}L{\dimexpr 0.0600\linewidth-1.7143\tabcolsep}L{\dimexpr 0.2050\linewidth-1.7143\tabcolsep}L{\dimexpr 0.1350\linewidth-1.7143\tabcolsep}L{\dimexpr 0.1150\linewidth-1.7143\tabcolsep}L{\dimexpr 0.2500\linewidth-1.7143\tabcolsep}L{\dimexpr 0.1850\linewidth-1.7143\tabcolsep}@{}}
+\begin{longtable}{@{}L{\dimexpr 0.0650\linewidth-1.7143\tabcolsep}L{\dimexpr 0.0600\linewidth-1.7143\tabcolsep}L{\dimexpr 0.2000\linewidth-1.7143\tabcolsep}L{\dimexpr 0.1380\linewidth-1.7143\tabcolsep}L{\dimexpr 0.1250\linewidth-1.7143\tabcolsep}L{\dimexpr 0.2320\linewidth-1.7143\tabcolsep}L{\dimexpr 0.1800\linewidth-1.7143\tabcolsep}@{}}
 \caption{Limitações do trabalho, por ordem de relevância.}\label{tab:limitacoes}\\
 \toprule
 \textbf{ID} & \textbf{PC} & \textbf{Limitação} & \textbf{Sentido} & \textbf{Relevância} & \textbf{Consequência na seleção} & \textbf{Como a superar} \\
@@ -20,7 +20,7 @@ Sentido otimista: o valor real é menos favorável do que o calculado. A dimens�
 \mbox{L-04} & PC5 & Massa adicional do arrefecimento da pá não contabilizada & Otimista & Moderada & Sem alteração: com a massa e o consumo do CT7-5A2, a SAF cumpre no adverso & Massa da turbina arrefecida por componente \\
 \mbox{L-05} & PC2 & Massa do motor proporcional à potência & Otimista & Moderada & Sem alteração na seleção: é igual nas arquiteturas com turbina. Com esse valor, a folga da SAF no adverso seria 187~kg com margem e 451~kg sem margem & Massa garantida pelo fabricante para a potência do projeto \\
 \mbox{L-06} & PC3 & Temperatura média por pá, sem pontos quentes & Otimista & Moderada & Sem alteração. Pode exigir mais ar de arrefecimento ou uma TIT inferior. O limite da liga (1323~K) não é atingido & Análise térmica 2D ou 3D da pá \\
-\mbox{L-07} & PC2 & Consumo fora do cruzeiro estimado pela proporção entre fases do PW123 & Indeterminado & Moderada & Sem alteração: a mesma proporção é aplicada às três arquiteturas com turbina & Mapa de consumo do motor por regime \\
+\mbox{L-07} & PC2 & Consumo fora do cruzeiro estimado pela proporção entre fases do PW123; na reserva, adotado o de cruzeiro & Indeterminado & Moderada & Sem alteração: aplica-se às três arquiteturas com turbina. Com o motor a baixa potência, a reserva gastaria mais 41~kg e a descida menos 23~kg & Mapa de consumo do motor por regime \\
 \mbox{L-08} & PC3 & Radiação do gás para a pá desprezada & Otimista & Moderada & Sem alteração: inferior ao acréscimo de 25~\% do lado do gás incluído no caso adverso & Incluir a emissividade dos gases e do revestimento \\
 \mbox{L-09} & PC1 & Aeródromo alternante não incluído na reserva & Otimista & Moderada & Sem alteração na seleção. Condiciona as rotas em que a carga útil completa é possível & Definir a rede de aeródromos da operação \\
 \mbox{L-10} & PC5 & Posição dos tanques, centro de gravidade e estrutura não avaliados & Indeterminado & Moderada & Sem alteração: a SAF utiliza tanques convencionais. No \LHd{} a limitação é mais relevante & Modelo de configuração e balanço de momentos \\
@@ -34,6 +34,6 @@ Sentido otimista: o valor real é menos favorável do que o calculado. A dimens�
 \mbox{L-18} & PC5 & Combustível não utilizável não incluído & Otimista & Reduzida & Sem alteração & Geometria dos depósitos \\
 \mbox{L-19} & PC1 & Os 450~km são percorridos integralmente em cruzeiro & Conservador & Reduzida & Sem alteração: sobrestima o combustível & Descontar a distância de subida e de descida \\
 \mbox{L-20} & PC1 & Massa constante em cruzeiro, a 90~\% do MTOM & Conservador & Reduzida & Sem alteração & Integrar o cruzeiro com a variação de massa \\
-\mbox{L-21} & PC4 & Gases tratados como ar, com um cp por zona & Otimista & Reduzida & Sem alteração: a massa e o combustível utilizam o consumo real do PT6A-67D & Utilizar o ciclo com a composição real dos gases (ciclo\_cp\_variavel.m) \\
+\mbox{L-21} & PC4 & Gases tratados como ar, com um cp por zona & Otimista & Reduzida & Sem alteração: a massa e o combustível utilizam o consumo real do PT6A-67D. A escolha da TIT e do OPR mantém-se com gases reais & Utilizar o ciclo com a composição real dos gases (ciclo\_cp\_variavel.m) \\
 \mbox{L-22} & PC2 & Hipóteses de 2040 para o tanque, a bateria e as máquinas elétricas; fuselagem adicional do \LHd{} não contabilizada & Conservador & Reduzida & Sem alteração: com a tecnologia atual, só a SAF cumpre no cenário adverso. Com a de 2040 cumprem também as alternativas, e a SAF tem a maior pontuação & Dados medidos de tanques e baterias aeronáuticos \\
 \end{longtable}}

@@ -1,11 +1,21 @@
 \section{Arquiteturas e seleção preliminar}\label{sec:selecao}
-\orientacao{\textbf{Critério do guião: seleção e screening (10~\%).} As restrições aplicam-se antes de qualquer preferência; penaliza-se a escolha precoce. \textbf{Espaço:} 1,5 páginas; cerca de 450 palavras. \textbf{Evidência:} PC2; caderno, D-04 e D-05.}
-\subsection{Arquiteturas comparadas}
-\escrever{\begin{enumerate}\item As quatro arquiteturas e o que muda em cada uma.
-\item O que é igual em todas: missão, reserva e potência.
-\item Que dados são de hoje (motor) e quais são hipóteses para 2040 (tanque de 0,35; bateria de 400~Wh/kg).
-\end{enumerate}}
+\subsection{Arquiteturas comparadas}\label{sec:arquiteturas}
+Foram comparadas as quatro arquiteturas indicadas no Anexo A1 (quadro~\ref{tab:arquiteturas}). Todas partilham a missão, a reserva, a potência no veio (2148~kW) e os limites de massa e de volume. As diferenças resultam, assim, apenas da forma de armazenar e converter a energia.
+\begin{table}[htb]\centering\small\setlength{\tabcolsep}{4.5pt}
+\caption{Arquiteturas comparadas e dados que as distinguem.}\label{tab:arquiteturas}
+\begin{tabularx}{\textwidth}{@{}lYYl@{}}
+\toprule
+\textbf{Arquitetura}&\textbf{Propulsão}&\textbf{Dados decisivos}&\textbf{Natureza}\\\midrule
+SAF&Turbo-hélice&Motor: 0,245 kg/kW \cite{p9} e 324,9 g/kWh \cite{p3}&Atual\\
+\LHd{}&Turbo-hélice com o mesmo motor&Índice gravimétrico do tanque: 0,35 \cite{p5,p19,p20}&Hipótese 2040\\
+Híbrida&Turbo-hélice com 10 \% de assistência elétrica \cite{p23}&Bateria: 400 Wh/kg \cite{p1,p2}&Hipótese 2040\\
+Elétrica&Motores elétricos e baterias&Bateria: 400 Wh/kg; motor elétrico: 8 kW/kg \cite{p2,p21}&Hipótese 2040\\\bottomrule
+\end{tabularx}\end{table}
+
+A turbina, comum às três primeiras, tem a massa e o consumo publicados do PT6A-67D, um motor certificado que equipa o Beechcraft 1900D. O tanque, a bateria e as máquinas elétricas usam valores do Anexo para 2040, comparados com fontes publicadas. Os valores atuais são inferiores: 0,15 a 0,20 no tanque \cite{p20} e 180 a 300~Wh/kg na bateria \cite{p86}. A comparação favorece, portanto, as alternativas à SAF, pelo que uma eventual vantagem desta não resulta de dados mais otimistas.
+
 \subsection{Aplicação das restrições}
+Os limites de massa e de volume aplicam-se antes de qualquer preferência: uma arquitetura que exceda 2436~kg ou 9~\mc{} é excluída. A massa soma os motores, a instalação, o combustível, o armazenamento e os componentes elétricos (secção~\ref{sec:modelos}). A maturidade tecnológica não exclui nesta fase e é considerada na decisão (secção~\ref{sec:decisao}). O quadro~\ref{tab:selecao} e a figura~\ref{fig:massa} apresentam os resultados.
 \begin{table}[htb]\centering\small
 \caption{Restrições no caso central, com os dados da seleção preliminar.}\label{tab:selecao}
 \begin{tabular}{@{}lcccc@{}}
@@ -16,11 +26,17 @@ Volume (\mc), limite 9&1,05&5,83&1,19&3,86\\
 Resultado&Cumpre&Cumpre&Cumpre&Não cumpre\\\bottomrule
 \end{tabular}\end{table}
 \begin{figure}[htb]\centering
-\includegraphics[width=0.86\textwidth]{massa_arquitetura}
-\caption{Massa de propulsão e energia por arquitetura e limite de projeto.}\label{fig:massa}
+\includegraphics[width=0.66\textwidth]{massa_arquitetura}
+\caption{Massa de propulsão e energia por arquitetura e limite de projeto (2436 kg). A faixa amarela assinala os últimos 10 \% até ao limite.}\label{fig:massa}
 \end{figure}
+
+A SAF e o \LHd{} têm os mesmos motores e a mesma instalação (920~kg), pelo que diferem apenas na energia e no seu armazenamento. O \LHd{} necessita de menos 515~kg de combustível, porque tem um poder calorífico 2,8 vezes superior, mas o tanque acrescenta 506~kg. A diferença final é de apenas 9~kg a favor do \LHd{} e inverte-se na secção~\ref{sec:resultados}: com o sistema de alimentação e o permutador (64~kg), o \LHd{} fica 55~kg mais pesado do que a SAF. No volume, a baixa densidade e o isolamento conduzem a 5,83~\mc{}, mais de cinco vezes o da SAF.
+
+Na híbrida, com assistência na descolagem e na subida, é a potência, e não a energia, que dimensiona a bateria: a descarga máxima de 2~kW por kWh \cite{p22} exige 288~kg, face aos 160~kg necessários para a energia. Na elétrica, só a bateria pesa 6751~kg, 2,8 vezes o limite.
+
 \subsection{Exclusões e condições de reabertura}
-\escrever{\begin{enumerate}\item Elétrica: excluída pela massa da bateria. Só reabre com 1341~Wh/kg.
-\item Híbrida: cumpre, mas pesa mais 221~kg do que a SAF e poupa só 1,6~\% de energia. É dominada pelo \LHd{} em massa e energia.
-\item Finalistas: SAF e \LHd{}.
-\end{enumerate}}
+\textbf{Elétrica: excluída.} Excede o limite de massa em 4737~kg, mesmo sem contabilizar hélices e nacelas. Só cumpriria com uma bateria de 1341~Wh/kg, mais do dobro do máximo indicado no Anexo para 2040 (600~Wh/kg).
+
+\textbf{Híbrida: admissível, mas não finalista.} Pesa mais 221~kg do que a SAF e reduz a energia em apenas 1,6~\%, porque a bateria e as máquinas elétricas (331~kg) pesam mais do que o motor e o combustível poupados (110~kg). É também superada pelo \LHd{}, que tem menos massa e consome menos energia. Só igualaria a massa da SAF com 1710~Wh/kg.
+
+\textbf{Finalistas: SAF e \LHd{}.} São as duas de menor massa, dentro do máximo de duas previsto no guião. O \LHd{} é estudado com turbina e não com pilha de combustível: com o valor central do Anexo para a pilha (2,5~kW/kg, face a 0,50 atualmente \cite{p32}), a massa aumentaria 413~kg. As hipóteses para 2040 estão registadas como limitação (anexo~\ref{an:limitacoes}, L-22) e o seu efeito é avaliado na secção~\ref{sec:sensibilidade}.

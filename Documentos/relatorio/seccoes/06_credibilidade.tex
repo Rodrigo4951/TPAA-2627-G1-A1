@@ -1,23 +1,31 @@
 \section{Credibilidade do modelo}\label{sec:credibilidade}
-\orientacao{\textbf{Critério do guião: verificação e validação (10~\%).} Testes independentes, ordens de grandeza e dados externos. Separar \emph{verificação} (as equações estão bem resolvidas?) de \emph{validação} (o resultado concorda com a realidade?). \textbf{Espaço:} 1,5 páginas; cerca de 500 palavras. \textbf{Evidência:} PC4 e PC6, secção 6.}
+A credibilidade depende de duas perguntas distintas. A \textbf{verificação} avalia se as equações estão bem montadas e resolvidas; a \textbf{validação}, se o resultado concorda com a realidade. O quadro~\ref{tab:validacao} resume os testes.
 \begin{table}[htb]\centering\small
 \caption{Verificação e validação.}\label{tab:validacao}
 \begin{tabularx}{\textwidth}{@{}lYl@{}}
 \toprule
 \textbf{Tipo}&\textbf{Teste}&\textbf{Diferença}\\\midrule
 Verificação&Ciclo ideal, com solução analítica&0\\
+Verificação&Balanço de calor da pá: exercício da aula S7&0,02 K em 968,8 K\\
 Verificação&Combustível em cruzeiro pela equação de Breguet&1,6~\%\\
 Verificação&Ciclo com gases reais, calculado no Cantera&até 0,4~\%\\
-Verificação&Excel e MATLAB, calculados em separado&0 em 14\,657 células\\
+Verificação&Excel e MATLAB, implementados em separado&0 em 14\,674 células\\
 Validação&Consumo do CT7-5 na descolagem \cite{p40}&$-$17,3~\%\\
 Validação&Ciclo calibrado, em quatro motores de teste&até 3,7~\% em três; $-$7,7~\% no quarto\\\bottomrule
 \end{tabularx}\end{table}
-\begin{figure}[htb]\centering
-\includegraphics[width=0.52\textwidth]{validacao_consumo}
-\caption{Consumo do modelo e do motor real.}\label{fig:validacao}
-\end{figure}
-\escrever{\begin{enumerate}\item O que prova cada verificação e o que não prova. Breguet verifica a ligação à missão, não o ciclo.
-\item Porque o ciclo é otimista: sem sangrias, fugas nem acessórios.
-\item A consequência: o ciclo compara opções; a massa usa o consumo de um motor real.
-\item O motor que não cumpre os 5~\% e o que isso diz sobre o domínio de validade (quadro~\ref{tab:calibracao}).
-\end{enumerate}}
+
+\textbf{Verificação.} Os testes confirmam a implementação, mas não as hipóteses. A diferença de 1,6~\% face a Breguet surge porque esta equação desconta o combustível queimado, enquanto o modelo mantém a massa constante em cruzeiro. As duas contas usam o mesmo consumo específico: o teste verifica a passagem do consumo a combustível, e não o valor do consumo. Do mesmo modo, a igualdade entre o Excel e o MATLAB exclui erros de cálculo, mas não uma hipótese errada comum aos dois.
+
+O erro de tratar os gases de combustão como ar foi quantificado com a sua composição real \cite{p74}, num cálculo confirmado no Cantera: o ciclo subestima o consumo em 1,8~\%. A escolha da TIT e do OPR mantém-se. Nas 35 combinações com gases reais, o mínimo ocorre no mesmo ponto e a solução adotada continua 2,2~\% acima.
+
+\noindent\begin{minipage}[c]{0.53\textwidth}\setlength{\parskip}{4pt}
+\textbf{Validação.} Na descolagem, o ciclo fica 17,3~\% abaixo do consumo do CT7-5, um motor certificado. Com o OPR e a TIT desse motor, a comparação mais direta, a diferença é de 17,6~\%. Na figura~\ref{fig:validacao}, as três variantes do modelo são quase iguais. O desvio não resulta, portanto, do $c_p$ nem do ponto de funcionamento, e é atribuído às perdas que o modelo não inclui: fugas, acessórios, sangria para a cabine e arrefecimento de estatores e discos (anexo~\ref{an:limitacoes}, L-03). Depois de calibrado, o ciclo só excede 5~\% no TPE331-11, o motor de menor potência e o mais antigo (quadro~\ref{tab:calibracao}).
+\end{minipage}\hfill
+\begin{minipage}[c]{0.44\textwidth}\centering
+\includegraphics[width=\linewidth]{validacao_consumo}
+\captionsetup{hypcap=false}\captionof{figure}{Consumo na descolagem: três variantes do modelo e motor real.}\label{fig:validacao}
+\end{minipage}\par\medskip
+
+O ar de arrefecimento, de 4,4~\% do ar do compressor, está entre os 3,3 e os 4,8~\% estimados para os rotores de motores reais com gás a 1450~K \cite{p44,p61}.
+
+\textbf{Consequência.} Um desvio de 17~\% impede que o ciclo seja usado para prever o consumo absoluto, mas não invalida o projeto. O balanço de massa usa a massa e o consumo publicados de um motor existente, o PT6A-67D. O ciclo serve apenas para comparar opções, em que o erro é semelhante. O combustível obtido, 787~kg, difere 1,4~\% do estimado para o Beechcraft 1900D na mesma missão. Esta comparação confirma a ordem de grandeza, mas não é independente, porque o consumo provém da mesma fonte \cite{p3}. Faltam dados medidos de um motor com OPR próximo de 20 e da temperatura de uma pá desta dimensão.

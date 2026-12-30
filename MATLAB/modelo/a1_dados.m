@@ -91,7 +91,7 @@ L = {
 't.n_furos'   10      '-'       8      12     'PC3!B19'  'Furos por pá'                              'Decisão de projeto'
 't.d_furo'    0.0009  'm'       0.00076 0.001  'PC3!B20' 'Diâmetro dos furos'                       'Decisão de projeto; mínimo de fabrico 0,76 mm [49]'
 't.nervuras'  1       '-'       NaN    NaN    'PC3!B21'  'Interior dos furos (1 = lisos)'            'Bevilacqua e Lightfoot [50]'
-'t.perfil'    0.10    '-'       0.04   0.145  'PC3!B23'  'Perfil de temperatura do combustor (adverso)' 'Hipótese; na classe 0,044 a 0,063 [51]; máximo 0,145 [52]'
+'t.perfil'    0.10    '-'       0.044  0.145  'PC3!B23'  'Perfil de temperatura do combustor (adverso)' 'Hipótese; na classe 0,044 a 0,063 [51]; máximo 0,145 [52]'
 't.erro_h'    0.25    '-'       0      0.25   'PC3!B24'  'Erro das correlações de convecção (adverso)'  'Incropera [53]: até 25 %'
 't.T_738'     1253    'K'       NaN    NaN    'PC3!B120'  'Limite do Inconel 738'                     'Wang et al. [55]'
 't.T_cmsx'    1323    'K'       NaN    NaN    'PC3!C120'  'Limite do CMSX-10'                         'Carvalho et al. [45]'

@@ -1,15 +1,12 @@
 \section{Restrição térmica e materiais}\label{sec:termica}
-\orientacao{\textbf{Critério do guião: integração térmica, materiais, massa e sistema (15~\%), com a secção~\ref{sec:resultados}.} Pretende-se uma restrição quantitativa com consequência na arquitetura; penaliza-se a lista de materiais sem consequência. \textbf{Espaço:} 1,5 páginas; cerca de 600 palavras. \textbf{Evidência:} PC3; caderno, D-06 a D-08.}
 \subsection{Balanço de calor na pá}
+A temperatura da pá móvel da turbina de alta pressão limita a TIT. A estimativa calcula uma temperatura média por pá, na descolagem, a condição mais exigente. O calor atravessa cinco resistências em série, do gás até ao ar que circula nos furos: convecção exterior, revestimento cerâmico, parede, convecção interior e aquecimento do ar. O fluxo de calor, a temperatura do metal e a eficácia de arrefecimento são:
 \begin{equation}
 Q=\frac{T_\text{rel}-T_c}{\sum R}\qquad\qquad T_m=T_\text{rel}-Q\left(R_\text{gás}+R_\text{TBC}\right)\qquad\qquad \varphi=\frac{\text{TIT}-T_m}{\text{TIT}-T_c}
 \end{equation}
-\escrever{\begin{enumerate}\item As cinco resistências, do gás até ao ar. A maior é a dos furos: 50~\% (quadro~\ref{tab:circuito}).
-\item Porque o gás que a pá sente está mais frio do que a TIT: 1297~K, face a 1450~K.
-\item Convecção: \cite{p53}, eqs. 7.38, 8.60 e 8.63.
-\item O que junta o caso adverso: erro de 25~\% nas correlações e perfil de temperatura de 0,10.
-\item Num dia de 35~\textdegree C, 1185~K: ainda cumpre.
-\end{enumerate}}
+Como a pá se move com o gás, a temperatura que recebe é de 1297~K, e não a TIT de 1450~K \cite{p47}. O ar sai do compressor a 748~K. A convecção segue as correlações de placa plana e de tubo curto (\cite{p53}, eqs.~7.38, 8.60 e 8.63), e a geometria resulta da escala de uma pá arrefecida da NASA \cite{p47}. A convecção nos furos representa 50~\% da resistência total e a parede apenas 3~\% (quadro~\ref{tab:circuito}). O arrefecimento depende, assim, dos furos e do caudal de ar; a liga define o limite admissível, mas quase não altera a temperatura.
+
+O critério de aceitação é o caso adverso, que junta um erro de 25~\% nas correlações \cite{p53} a um perfil de temperatura de 0,10, isto é, gás mais quente a meio da pá. Este perfil excede o publicado para um turbo-hélice pequeno, de 0,044 a 0,063 \cite{p51}.
 \begin{table}[htb]\centering\small
 \caption{Temperatura do metal da pá na descolagem (limite de projeto: 1200 K).}\label{tab:pa}
 \begin{tabular}{@{}lccc@{}}
@@ -19,17 +16,29 @@ Sem arrefecimento&1297&1360&Não cumpre\\
 Furos retos&1135&1233&Não cumpre no adverso\\
 Furos retos e revestimento cerâmico&1080&1171&Cumpre\\\bottomrule
 \end{tabular}\end{table}
+
+Sem arrefecimento, a pá não cumpre sequer no caso central (quadro~\ref{tab:pa}). Só os furos retos com revestimento cumprem no adverso, com 1171~K, ou 1185~K num dia de 35~\textdegree C. Neste caso adverso, a eficácia é de 0,45, para um mínimo de 0,41. Os furos retos são uma solução em serviço em motores desta dimensão \cite{p50}.
+
+O ar mínimo seria 3,4~\% do gás. Adotaram-se 4,5~\% (4,4~\% do ar do compressor) para cumprir também, em separado, com o perfil máximo publicado, de 0,145 \cite{p52}, que exige 4,1~\%, e com dois dos dez furos obstruídos, que exigem 4,4~\%. O valor é inferior aos 5~\% habituais num rotor \cite{p46}.
+
 \subsection{Escolha da TIT e do OPR}
+Foram comparadas 35 combinações, com TIT de 1350 a 1650~K e OPR de 15 a 35 (quadro~\ref{tab:varrimento}). Cada uma usa o ar mínimo que a pá exige no caso adverso e uma eficiência do compressor dependente da altura das pás \cite{p5}. Por isso, estes consumos não se comparam diretamente com os do quadro~\ref{tab:ciclo}.
 \begin{figure}[htb]\centering
 \begin{minipage}[t]{0.49\textwidth}\centering\includegraphics[width=\linewidth]{sensibilidade_TIT}\caption{Sensibilidade do consumo à TIT, com o ar mínimo que a pá exige.}\label{fig:tit}\end{minipage}\hfill
-\begin{minipage}[t]{0.49\textwidth}\centering\includegraphics[width=\linewidth]{sensibilidade_OPR}\caption{Sensibilidade do consumo ao OPR.}\label{fig:opr}\end{minipage}
+\begin{minipage}[t]{0.49\textwidth}\centering\includegraphics[width=\linewidth]{sensibilidade_OPR}\caption{Sensibilidade do consumo ao OPR, com menos iterações do que no quadro~\ref{tab:varrimento}.}\label{fig:opr}\end{minipage}
 \end{figure}
-\escrever{\begin{enumerate}\item O ponto escolhido não é o de menor consumo: gasta mais 2,2~\%, com menos 20~\% de ar no motor.
-\item Porque se aceitou esse compromisso, sabendo que a vantagem de tamanho não está contabilizada na massa.
-\end{enumerate}}
-\subsection{Consequência na arquitetura}
-\escrever{\begin{enumerate}\item Sem revestimento, a pá falha no caso adverso (1233~K).
-\item O arrefecimento limita a TIT: a 1550~K já exigiria 6,7~\% de ar.
-\item A TIT fica na gama dos motores da classe: 1369 a 1528~K \cite{p40}.
-\item Liga CMSX-10 \cite{p42,p45}: folga de 152~K até ao limite da liga.
-\end{enumerate}}
+
+A figura~\ref{fig:tit} mostra que, com arrefecimento, aumentar a TIT não reduz o consumo, porque o ar adicional anula o ganho. Com OPR de 20, o consumo sobe de 212,9 para 224,6~g/kWh entre 1350 e 1650~K, e sobe mais depressa sem revestimento. Na figura~\ref{fig:opr}, com eficiência fixa, o consumo diminuiria sempre com o OPR. Quando se considera a altura das pás, de cerca de 6,5~mm à saída do compressor, surge um mínimo perto de 25, apenas 0,5~\% abaixo do valor com OPR de 20.
+
+O menor consumo ocorre a 1350~K e OPR de 25 (210,7~g/kWh). Adotaram-se \textbf{1450~K e OPR de 20}, com 215,4~g/kWh: mais 2,2~\% de consumo, em troca de menos 20~\% de caudal de ar, ou seja, de um motor mais pequeno. A TIT fica na gama dos motores certificados da classe, de 1369 a 1528~K, e o OPR próximo da sua gama, de 10,6 a 16,9 \cite{p40}. O compromisso mantém-se em 16 hipóteses alternativas, com mais 1,7 a 3,2~\% de consumo e um caudal 19 a 28~\% inferior. A vantagem de dimensão não está, contudo, contabilizada na massa, que usa um motor existente.
+
+\subsection{Materiais e consequência na arquitetura}
+O limite de 1200~K foi fixado pela durabilidade. Está na gama de 1173 a 1223~K, indicada para a secção quente de turbinas industriais \cite{p42}, e é o valor usado num estudo de uma aeronave de 19 lugares \cite{p5}. Uma estimativa de Larson-Miller \cite{p58}, em ordem de grandeza, indica que mais 50~K reduzem a vida da pá em cerca de 90~\%. Selecionou-se a liga monocristalina CMSX-10, com um limite de 1323~K \cite{p45}, face a 1253~K do Inconel~738 \cite{p55}. No caso adverso, a folga até ao limite da liga é de 152~K, em vez de 82~K.
+
+A restrição térmica tem três consequências, comuns à SAF e ao \LHd{}, pelo que não altera a escolha entre as duas:
+\begin{itemize}
+\item \textbf{Revestimento obrigatório.} A 1450~K, a pá não cumpre no caso adverso sem ele (risco R-08).
+\item \textbf{TIT limitada.} A 1550~K, o mínimo indicado no Anexo, seriam necessários 6,7~\% de ar.
+\item \textbf{Consumo.} À mesma TIT, o arrefecimento aumenta o consumo do ciclo em 5,9~\%. Sem arrefecimento, a TIT desceria para 1294~K: o consumo mínimo (OPR de 25) seria 2,1~\% inferior, mas o motor precisaria de mais 40~\% de caudal de ar. Arrefecer permite reduzir o motor, não o consumo.
+\end{itemize}
+A análise não inclui tensões, fadiga nem pontos quentes (anexo~\ref{an:limitacoes}, L-01 e L-06), pelo que o cumprimento do limite térmico não demonstra, por si só, a vida da pá.

@@ -35,6 +35,7 @@ poe('W20:W28',[M.E_tot M.P_inst M.m_disp M.m_margem M.T M.p/1000 m.mach M.V m.np
 F = 'PC2';
 poe('B5',M.P_inst/1000); poe('B6',M.m_proj); poe('B7',m.V_lim); poe('B11',c.PCI); poe('B12',c.rho); poe('B16',A.f_V);
 poe('B29:H34',[M.P'/1000 M.t'/3600 A.psfc' A.comb_seg' A.P_el_h' A.P_tb_h' A.comb_h']);
+poe('B190:H191',A.baixa); poe('F192:H192',sum(A.baixa(:,5:7)));
 poe('C35',sum(M.t)/3600); poe('E35',A.comb(1)); poe('H35',A.comb(3));
 poe('B39:E54',[A.P_term; A.P_elet; A.P_bat; A.E_bat; A.comb; A.turb; A.inst; A.tanque; A.bat; A.mot; A.elet; ...
                A.total; A.folga; A.m_desc; A.volume; A.E_in]);

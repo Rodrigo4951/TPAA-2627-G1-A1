@@ -1,52 +1,62 @@
 \section{Missão e requisitos}\label{sec:missao}
-\orientacao{\textbf{Critério do guião: formulação da missão e requisitos (10~\%).} Pretende-se requisitos quantificados e com origem; penalizam-se requisitos vagos ou sem critério de aceitação. \textbf{Espaço:} 1,5 páginas; cerca de 450 palavras. \textbf{Evidência:} PC1; caderno, D-01 e D-02.}
 \subsection{Missão}
-\escrever{\begin{enumerate}\item A missão, por palavras vossas: quem voa, até onde, a que altitude e velocidade.
-\item O horizonte: decisão em 2026, operação cerca de 2040.
-\item O que torna esta missão exigente para a propulsão.
-\end{enumerate}}
+A missão consiste em transportar 19 passageiros, com uma carga útil de 1900~kg, ao longo de 450~km, a 4500~m de altitude e a Mach 0,42, com uma reserva de voo de 45~min (Anexo A1). A aeronave é do tipo \textit{commuter}. A decisão é tomada em 2026, para uma entrada em operação por volta de 2040.
+
+As restrições mais exigentes são a massa máxima à descolagem (MTOM), de 8800~kg, e o volume de armazenamento de energia, de 9~\mc{}. Descontadas a massa fixa da aeronave (4200~kg) e a carga útil, restam 2700~kg, ou 31~\% do MTOM, para motores, energia e respetivo armazenamento. A massa condiciona sobretudo as baterias, e o volume o hidrogénio líquido (secção~\ref{sec:selecao}).
+
 \subsection{Requisitos}
-\begin{table}[htb]\centering\small
+O Anexo A1 distingue dois tipos de dados. A missão, a reserva, o MTOM e o volume são restrições fixas, que a solução tem de cumprir. Os restantes são valores preliminares ou hipóteses para 2040, que devem ser fundamentados e sujeitos a análise de sensibilidade. Estes foram comparados com fontes publicadas e, quando se justificou, substituídos (anexo~\ref{an:dados}). O quadro~\ref{tab:requisitos} indica, para cada requisito, o critério de aceitação, a origem e a secção onde é demonstrado.
+\begin{table}[htb]\centering\small\setlength{\tabcolsep}{4.5pt}
 \caption{Requisitos do projeto.}\label{tab:requisitos}
-\begin{tabularx}{\textwidth}{@{}lYlll@{}}
+\begin{tabularx}{\textwidth}{@{}lYllll@{}}
 \toprule
-\textbf{ID}&\textbf{O sistema deve}&\textbf{Valor}&\textbf{Tipo}&\textbf{Origem}\\\midrule
-R1.1&Cumprir a missão&450 km; M 0,42; 4500 m&Rígido&Anexo A1\\
-R1.2&Manter a reserva de voo&45 min&Rígido&Anexo A1\\
-R2.1&Fornecer potência no veio na descolagem&$\geq$ 2,15 MW&Derivado&Secção~\ref{sec:potencia}\\
-R3.1&Conter propulsão e energia na massa de projeto&$\leq$ 2436 kg&Rígido&Anexo A1\\
-R3.2&Respeitar o volume de armazenamento&$\leq$ 9 \mc&Rígido&Anexo A1\\
-R4.1&Limitar a temperatura do metal da pá&$\leq$ 1200 K&Derivado&Secção~\ref{sec:termica}\\
-R5.1&Ter maturidade compatível com 2040&TRL avaliado&Desejável&Guião\\\bottomrule
+\textbf{ID}&\textbf{O sistema deve}&\textbf{Critério de aceitação}&\textbf{Tipo}&\textbf{Origem}&\textbf{Secção}\\\midrule
+R1.1&Cumprir a missão&450 km; M 0,42; 4500 m&Rígido&Anexo A1&\ref{sec:potencia}\\
+R1.2&Manter a reserva de voo&45 min&Rígido&Anexo A1&\ref{sec:potencia}\\
+R2.1&Fornecer a potência de descolagem&$\geq$ 2,15 MW no veio&Derivado&Cálculo&\ref{sec:potencia}\\
+R2.2&Fornecer a energia da missão&$\geq$ 8147 MJ no veio&Derivado&Cálculo&\ref{sec:potencia}, \ref{sec:resultados}\\
+R3.1&Respeitar a massa disponível&$\leq$ 2436 kg&Rígido&Anexo A1&\ref{sec:margem}, \ref{sec:resultados}\\
+R3.2&Respeitar o volume de armazenamento&$\leq$ 9 \mc&Rígido&Anexo A1&\ref{sec:resultados}\\
+R4.1&Limitar a temperatura da pá&$\leq$ 1200 K no metal&Derivado&Material&\ref{sec:termica}\\
+R5.1&Ter maturidade para 2040&TRL avaliado&Desejável&Guião&\ref{sec:risco}\\
+R5.2&Garantir segurança e manutenção&Avaliação qualitativa&Desejável&Guião&\ref{sec:risco}\\\bottomrule
 \end{tabularx}\end{table}
-\subsection{Limite de massa e margem de projeto}
+
+\subsection{Limite de massa e margem de projeto}\label{sec:margem}
+A massa vazia de uma aeronave tende a aumentar durante o desenvolvimento, pelo que a margem deve ser incluída logo na estimativa conceptual \cite[pp.~564 e 583]{p16}. Em quatro projetos analisados, o aumento médio entre o conceito e a entrada em serviço foi de 19~\% \cite{p81}. A base de cálculo da margem varia com a fonte: o Anexo A1 recomenda 3~\% do MTOM, e Raymer \cite{p16} indica 3 a 15~\% da massa vazia. Adotou-se o valor do Anexo:
 \begin{equation}
 m_\text{lim}=\text{MTOM}-m_\text{margem}=8800-0{,}03\cdot 8800=8536~\text{kg}
 \end{equation}
-\escrever{\begin{enumerate}\item O limite é definido com a margem de 3~\% do MTOM (Anexo A1, secção 8) e equivale a 2436~kg para propulsão e energia.
-\item Porque se reserva margem nesta fase: \cite{p16}, p.~564.
-\end{enumerate}}
+Descontadas a massa fixa e a carga útil, restam \textbf{2436~kg para propulsão e energia}. A margem de 264~kg equivale a 5,2~\% da massa vazia com motores a SAF (5120~kg), dentro da gama de Raymer. Por si só, não cobre um aumento de 19~\% (973~kg), que depende da folga de cada arquitetura (secção~\ref{sec:sensibilidade}). Todos os limites de massa deste relatório já incluem a margem.
+
 \subsection{Potência necessária}\label{sec:potencia}
+A 4500~m, com a atmosfera padrão (258,9~K; 57,7~kPa; 0,777~kg/\mc{}) e Mach 0,42, a velocidade é de 135,5~m/s. Em voo nivelado, a sustentação iguala o peso, considerado constante em 90~\% do MTOM (Anexo A1), e a tração iguala o arrasto. A potência no veio é:
 \begin{equation}
-P=\frac{q\,S\,\left(C_{D0}+k\,C_L^2\right)V}{\eta_p}\qquad\qquad P_\text{inst}=\left(\frac{P}{\text{MTOM}}\right)_\text{ref}\text{MTOM}
+P=\frac{D\,V}{\eta_p}=\frac{q\,S\,\left(C_{D0}+k\,C_L^2\right)V}{\eta_p}=\frac{8165\cdot 135{,}5}{0{,}84}\approx 1317~\text{kW}
 \end{equation}
-\begin{table}[htb]\centering\small
+O coeficiente de sustentação é 0,34 e o de arrasto 0,0358, dos quais 84~\% correspondem a $C_{D0}$: em cruzeiro, a potência depende mais deste coeficiente do que de $k$. A eficiência da hélice, de 0,84, é a do Anexo e situa-se entre os valores publicados, de 0,80 a 0,86 \cite{p1,p2,p16}.
+
+Para a potência instalada, o Anexo propõe, a título preliminar, 2,4 vezes a potência de cruzeiro, ou seja, 3161~kW. Este valor foi substituído pela potência específica do Beechcraft 1900D, uma aeronave certificada de 19 lugares, com 0,2441~kW/kg \cite{p3}:
+\begin{equation}
+P_\text{inst}=\left(\frac{P}{\text{MTOM}}\right)_\text{ref}\text{MTOM}=0{,}2441\cdot 8800\approx 2148~\text{kW}
+\end{equation}
+Admite-se que a potência é proporcional ao MTOM. O fator do Anexo daria um motor 47~\% mais potente e 434~kg mais pesado, sem que as verificações do quadro~\ref{tab:potencia} o exijam.
+
+No perfil da missão, o táxi e a reserva seguem os fatores do Anexo. A subida e a descida, que o Anexo permite refinar, foram calculadas em cinco troços de altitude, pela soma das potências necessárias para vencer o arrasto e para variar a altitude \cite{p16}, com as velocidades de \cite{p3}. As figuras~\ref{fig:potencia} e~\ref{fig:energia} mostram que a fase de maior potência não é a de maior energia. A descolagem exige a potência máxima, mas dura 1~min e representa apenas 2~\% dos 8147~MJ da missão. O cruzeiro representa 54~\% e a reserva 26~\%. Assim, a descolagem define a dimensão do motor, e o cruzeiro e a reserva definem a massa de combustível. A energia no veio é convertida em combustível com o consumo específico de cada fase (secção~\ref{sec:modelos}), e o resultado em cruzeiro é verificado com a equação de Breguet (secção~\ref{sec:credibilidade}).
+\begin{figure}[htb]\centering
+\begin{minipage}[t]{0.49\textwidth}\centering\includegraphics[width=\linewidth]{potencia_segmento}\caption{Potência no veio em cada segmento da missão (média na subida e na descida).}\label{fig:potencia}\end{minipage}\hfill
+\begin{minipage}[t]{0.49\textwidth}\centering\includegraphics[width=\linewidth]{energia_segmento}\caption{Energia no veio em cada segmento da missão.}\label{fig:energia}\end{minipage}
+\end{figure}
+
+O quadro~\ref{tab:potencia} verifica a potência instalada. Os valores a 4500~m estão convertidos na potência de descolagem equivalente, porque o motor só fornece, em contínuo e a essa altitude, cerca de 90~\% dessa potência \cite{p9,p37}.
+\begin{table}[!htb]\centering\small
 \caption{Verificação da potência instalada (2148 kW).}\label{tab:potencia}
 \begin{tabular}{@{}lcc@{}}
 \toprule
-\textbf{Condição}&\textbf{Exigida (kW)}&\textbf{Folga (\%)}\\\midrule
+\textbf{Condição}&\textbf{Potência exigida (kW)}&\textbf{Folga (\%)}\\\midrule
 Cruzeiro a 4500 m, em contínuo&1463&46,8\\
-Topo da subida, com a hélice a 0,73&1771&21,3\\
+Topo da subida, com eficiência da hélice de 0,73 \cite{p1}&1771&21,3\\
 Um motor inoperativo, 35~\textdegree C, no MTOM&2121&1,3\\\bottomrule
 \end{tabular}\end{table}
-\begin{figure}[htb]\centering
-\begin{minipage}[t]{0.49\textwidth}\centering\includegraphics[width=\linewidth]{potencia_segmento}\caption{Potência no veio em cada segmento da missão.}\label{fig:potencia}\end{minipage}\hfill
-\begin{minipage}[t]{0.49\textwidth}\centering\includegraphics[width=\linewidth]{energia_segmento}\caption{Energia no veio em cada segmento da missão.}\label{fig:energia}\end{minipage}
-\end{figure}
-\escrever{\begin{enumerate}\item A sequência: sustentação, arrasto (8165~N) e potência no veio em cruzeiro (1317~kW).
-\item Porque não se usou o fator 2,4 do Anexo: daria 3161~kW, mais 47~\% do que uma aeronave real da classe \cite{p3}.
-\item O que mostram as figuras~\ref{fig:potencia} e~\ref{fig:energia}: a descolagem define o motor, e o cruzeiro (54~\%) e a reserva (26~\%) definem o combustível.
-\item A verificação mais exigente: um motor inoperativo, a 35~\textdegree C (25.121 \cite{p8}).
-\item A potência contínua em altitude foi verificada: 906~kW por motor \cite{p9,p37}.
-\item Remeter para o anexo~\ref{an:dados}.
-\end{enumerate}}
+
+A condição mais exigente é a subida com um motor inoperativo, a 35~\textdegree C e no MTOM, com o gradiente mínimo de 2,4~\% da certificação \cite{p8}. A folga é de apenas 1,3~\%, mas aumenta para 15~\% com o peso previsto da solução a SAF (8071~kg, com margem). O resultado depende da sustentação máxima e do arrasto na descolagem, que o Anexo não define e para os quais se adotaram valores da classe \cite{p6,p16}. Com valores menos favoráveis, pode ser necessário limitar o peso em dias quentes (secção~\ref{sec:risco} e anexo~\ref{an:limitacoes}, L-02).

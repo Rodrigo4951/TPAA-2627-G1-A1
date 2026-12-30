@@ -1,5 +1,5 @@
 function B = pc3_varrimento(d, M)
-%PC3_VARRIMENTO  Que TIT, OPR e arrefecimento gastam menos? (folhas PC3_varrimento e PC3, secção 6)
+%PC3_VARRIMENTO  Que TIT, OPR e arrefecimento gastam menos? (folha PC3, secção 6, e PC3.1)
 %   Para cada TIT e OPR procura o ar mínimo que mantém o metal em T_lim no caso adverso
 %   e só depois compara consumos. A eficiência do compressor segue o tamanho das pás.
 %   Soluções: A sem arrefecimento · B.i furos retos · B.ii furos retos e TBC.

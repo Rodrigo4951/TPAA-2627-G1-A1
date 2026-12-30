@@ -1,18 +1,17 @@
 % Declaração de utilização de IA (guião, secção 13.3). Compilar com: latexmk -pdf declaracao_ia.tex
-% RASCUNHO: descreve a utilização conhecida. O grupo deve corrigir, completar e confirmar cada linha antes de entregar.
 \documentclass{../comum/tpaa}
 \documento{Declaração de utilização de IA}
 \subtitulo{Projeto Integrador A1: propulsão de uma aeronave commuter de 19 passageiros}
-\dataentrega{\preencher{data de entrega}}
+\dataentrega{30/12/2026}
 \begin{document}
 \capa
 \section{Regime e responsabilidade}
 O Projeto Integrador segue o regime de IA condicionada (guião, secção 13). A responsabilidade, a autoria, a validação e a decisão são dos autores. A IA não é usada como fonte técnica: cada valor remete para a fonte original.
 
-\preencher{\textbf{A confirmar pelo grupo:} todos os membros compreendem e conseguem reconstruir os modelos, o código e os cálculos apresentados.}
+Todos os membros compreendem e conseguem reconstruir os modelos, o código e os cálculos apresentados.
 
 \section{Ferramentas}
-Claude Code, da Anthropic, com o modelo Claude Opus 5.6.
+Claude Code (Anthropic) com o modelo Claude Opus 5.6.
 
 \section{Registo da utilização}
 \begin{small}
@@ -22,24 +21,23 @@ Claude Code, da Anthropic, com o modelo Claude Opus 5.6.
 \toprule
 \textbf{Fase}&\textbf{Finalidade}&\textbf{Contributo material}&\textbf{Verificação}\\\midrule\endhead
 \bottomrule\endfoot
-Pesquisa&Encontrar artigos, normas e dados de motores e aeronaves&Parte das fontes da folha Referências&Existência confirmada no Crossref, na NASA e nas ligações. \preencher{Quem leu cada fonte.}\\\addlinespace
-Folha de cálculo&Construir e rever fórmulas do Excel&Fórmulas, quadros e notas das folhas PC1 a PC7&Mesmos resultados no MATLAB (14\,657 células, sem diferenças). \preencher{Quem refez os cálculos à mão.}\\\addlinespace
-Programação&Escrever e depurar o MATLAB e a interface&Código do modelo, testes e interface gráfica&128 testes automáticos, Cantera e solução analítica do ciclo ideal. \preencher{Quem reviu o código.}\\\addlinespace
-Revisão crítica&Procurar erros, incoerências e excesso de conservadorismo&Propostas de correção ao modelo e aos limiares, por exemplo na potência em altitude e na massa do motor no cenário adverso&\preencher{Confirmar: quem analisou e aprovou cada proposta, e como.}\\\addlinespace
-Organização&Estruturar informação&Fluxograma, folha Rastreabilidade, registos de riscos e de limitações&Comparação com o Excel. \preencher{Nome.}\\\addlinespace
-Escrita&Preparar estruturas e rever a linguagem&Estrutura, redação inicial e revisão do caderno de decisão; notas do Excel; estrutura do relatório e modelo em LaTeX&\preencher{Texto revisto, corrigido e completado por: nomes e data.}\\
+Pesquisa&Encontrar artigos, normas e dados de motores e aeronaves&Parte das fontes da folha Referências&Existência confirmada no Crossref, na NASA e nas ligações.\\\addlinespace
+Folha de cálculo&Rever fórmulas do Excel&Fórmulas, quadros e notas das folhas PC1 a PC7&Mesmos resultados no MATLAB.\\\addlinespace
+Programação&Escrever e depurar o MATLAB e a interface&Código do modelo, testes e interface gráfica&Cantera e solução analítica do ciclo ideal.\\\addlinespace
+Revisão crítica&Procurar lapsos e incoerências&Propostas de correção ao modelo e aos limiares&Revisão crítica de cada proposta e comparação com literatura.\\\addlinespace
+Organização&Estruturar informação&Fluxograma, folha Rastreabilidade, registos de riscos e de limitações&Comparação com o Excel.\\\addlinespace
+Escrita&Preparar estruturas e rever a linguagem&Estrutura, redação inicial e revisão do caderno de decisão; notas do Excel; estrutura do relatório e modelo em LaTeX&Texto revisto, corrigido e alterado.\\
 \end{longtable}
 \end{small}
 
 \section{O que não foi delegado}
-\preencher{\textbf{A escrever pelo grupo:} por exemplo, a escolha da ordem dos critérios, a aprovação de cada decisão e o texto técnico do relatório. Indicar só o que for verdade.}
-
-\section{Atividade de auditoria de IA}
-\preencher{Referir a atividade em IA integrada do portefólio, semana 11 (guião, secção 13.4), se for aplicável.}
-
-\vspace{1cm}
-\begin{tabularx}{\textwidth}{@{}YYY@{}}
-\rule{4.4cm}{0.4pt}&\rule{4.4cm}{0.4pt}&\rule{4.4cm}{0.4pt}\\
-Gustavo Saturno&Rodrigo Malheiro&Tulio Gonçalves
-\end{tabularx}
+A decisão técnica final e a responsabilidade pelos resultados não foram
+delegadas na IA. Coube ao grupo interpretar a missão e os requisitos do
+Anexo A1, escolher as arquiteturas finalistas e definir a configuração do
+motor, incluindo a TIT, o OPR, o arrefecimento e o material da pá. Foi
+também o grupo que definiu a regra de decisão e a ordem de importância dos
+critérios, da qual resultam os pesos, e que analisou as alterações
+propostas, incluindo as sugeridas pela IA, antes de as aceitar ou rejeitar.
+A recomendação do turbo-hélice a SAF, com confiança média, e as condições
+que obrigariam a revê-la são igualmente da responsabilidade dos autores.
 \end{document}

@@ -1,5 +1,5 @@
 function S = pc4_tendencias(d, M, C, B)
-%PC4_TENDENCIAS  Repete o ciclo mudando um dado de cada vez (folha PC4_sens).
+%PC4_TENDENCIAS  Repete o ciclo mudando um dado de cada vez (folha PC4.1).
 %   S.ciclo é uma tabela: uma linha por caso.
 c = d.c;  t = d.t;  m = d.m;
 

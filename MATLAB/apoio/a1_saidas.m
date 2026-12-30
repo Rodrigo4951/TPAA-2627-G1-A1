@@ -12,7 +12,7 @@ L = {
 1 'Sustentação em cruzeiro, C_L'                 ''       3  0 NaN  M.CL
 1 'Arrasto em cruzeiro'                          'N'      0 -1 NaN  M.D
 1 'Folga de potência: cruzeiro'                  '%'      1  1 0    100*V.folga(1)
-1 'Folga de potência: topo da subida'            '%'      1  1 0    100*V.folga(2)
+1 'Folga de potência: topo da subida'            '%'      1  1 0    100*V.folga(3)
 1 'Folga de potência: um motor inoperativo'           '%'      1  1 0    100*V.folga(4)
 1 'Folga de potência: topo, a 300 ft/min'    '%'      1  1 0    100*V.topo(2,3)
 1 'Razão de subida máxima no topo'               'ft/min' 0  1 NaN  V.topo(3,1)

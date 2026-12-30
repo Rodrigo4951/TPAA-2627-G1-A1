@@ -101,6 +101,8 @@
 Aveiro, \tpaadata
 \end{titlepage}}
 
+% Linhas pouco cheias dentro das células dos quadros: sem efeito visível, não geram aviso
+\hbadness=10000 \vbadness=10000
 % Campo por preencher, texto a escrever pelo grupo e caixa de orientação
 \newsavebox{\caixapreencher}
 \newcommand{\preencher}[1]{\begingroup\setlength{\fboxsep}{1.5pt}\sbox{\caixapreencher}{#1}%

@@ -63,7 +63,7 @@ L('TIT',C,'B5',0,'K','Decisão','Ficha D-07'); L('OPR',C,'B6',0,'--','Decisão',
 L('Limite de temperatura do metal da pá',C,'B12',0,'K','Referência',r'\cite{p42,p5}'); X.append(['Ar de arrefecimento, em fração do gás',n(v(C,'B13'),1,100),r'\%','Decisão','Ficha D-06']); L('Espessura do revestimento cerâmico',C,'B16',2,'mm','Referência',r'\cite{p48}',1000)
 t=r'''\section{Dados de entrada}\label{an:dados}
 O quadro~\ref{tab:dados} reúne os dados que definem os resultados. A lista completa, com a gama e a fonte de cada dado, está nas folhas PC1 a PC7 de \texttt{A1\_Projeto.xlsx}. As fichas D-01 a D-14 são as do caderno de decisão. Nos dados do Anexo~A1, as referências são as fontes com que o valor foi comparado.
-'''+tab('Dados de entrada principais.','tab:dados',[.40,.10,.10,.15,.25],['Dado','Valor','Unidade','Tipo','Fonte'],X,mid=(m1,m2,m3,m4))
+'''+tab('Dados de entrada principais.','tab:dados',[.385,.10,.115,.15,.25],['Dado','Valor','Unidade','Tipo','Fonte'],X,mid=(m1,m2,m3,m4))
 grava('B_dados.tex',t)
 
 # ---------- C. ciclo
@@ -87,7 +87,7 @@ for r in (192,193,194,195,196): K.append([T(v(D,f'N{r}')),n(v(D,f'O{r}'),0),'Aju
 t=r'''\section{Ciclo do motor: equações e resultados}\label{an:ciclo}
 As equações são as de El-Sayed~\cite{p67} para um turbo-hélice de um só veio. Cada zona do motor usa o $c_p$ do ar da Tabela~A-17~\cite{p96} à sua temperatura.
 A coluna Origem indica a referência e a equação ou secção. Estações: 2, entrada do compressor; 3, saída do compressor; 4, entrada da turbina; 5, saída da turbina. $U$ e $U_e$ são as velocidades de voo e de escape. As eficiências são: $\eta_d$, admissão; $\eta_b$, combustão; $\eta_t$, turbina; $\eta_n$, tubeira; $\eta_{mt}$, mecânica; $\eta_{gb}$, caixa redutora.
-'''+'{\\renewcommand{\\arraystretch}{1.35}'+tab('Cálculo do ciclo, pela ordem do escoamento (TIT de 1450~K e OPR de 20).','tab:cicloeq',[.195,.355,.095,.13,.095,.13],['Grandeza','Equação','Cruzeiro','Descolagem','Unidade','Origem'],R)+'}\n'+tab('Combustível da missão com SAF: consumo adotado (PT6A-67D) e consumo do ciclo.','tab:segmentos',[.18,.14,.12,.16,.14,.14,.12],['Segmento','Potência (kW)','Tempo (min)','Adotado (g/kWh)','Massa (kg)','Ciclo (g/kWh)','Massa (kg)'],S,mid=(6,))+tab('Calibração do ciclo: desvio do consumo na descolagem face a cinco motores.','tab:calibracao',[.30,.18,.14,.19,.19],['Motor','Potência (kW)','Utilização',r'Sem calibração (\%)',r'Com calibração (\%)'],K)
+'''+'{\\renewcommand{\\arraystretch}{1.35}'+tab('Cálculo do ciclo, pela ordem do escoamento (TIT de 1450~K e OPR de 20).','tab:cicloeq',[.18,.327,.115,.14,.118,.12],['Grandeza','Equação','Cruzeiro','Descolagem','Unidade','Origem'],R)+'}\n'+tab('Combustível da missão com SAF: consumo adotado (PT6A-67D) e consumo do ciclo.','tab:segmentos',[.18,.14,.12,.16,.14,.14,.12],['Segmento','Potência (kW)','Tempo (min)','Adotado (g/kWh)','Massa (kg)','Ciclo (g/kWh)','Massa (kg)'],S,mid=(6,))+tab('Calibração do ciclo: desvio do consumo na descolagem face a cinco motores.','tab:calibracao',[.30,.18,.14,.19,.19],['Motor','Potência (kW)','Utilização',r'Sem calibração (\%)',r'Com calibração (\%)'],K)
 grava('C_ciclo.tex',t)
 
 # ---------- D. pá
@@ -108,7 +108,7 @@ grava('D_pa.tex',t)
 U=[[a,n(v(B,c),d,f),u] for a,c,d,u,f in ((r'Massa de \Hd{}','C43',0,'kg',1),('Volume líquido','B103',2,r'\mc{}',1),('Volume interno, com 97~\\% de enchimento','B104',2,r'\mc{}',1),('Diâmetro interno','B105',2,'m',1),('Comprimento da parte cilíndrica','B106',2,'m',1),('Diâmetro externo, com 100~mm de isolamento','B107',2,'m',1),(r'Volume externo','B108',2,r'\mc{}',1),('Massa do tanque','C46',0,'kg',1))]
 V=[]
 req={62:'R1.1',63:'R1.2',64:'R2.1',65:'R2.2',66:'R3.1',67:'R3.2',68:'R4.1',69:'R5.1',70:'R5.2'}
-for r in range(62,71): V.append([req[r],T(re.sub(r'^R\d\.\d ','',v(E,f'A{r}'))),T(v(E,f'B{r}')).replace(' (≤50','(≤50'),T(v(E,f'C{r}')),{'R3.1':r'Secção~\ref{sec:resultados}','R3.2':r'Quadro~\ref{tab:tanque}','R4.1':r'Secção~\ref{sec:termica}','R5.1':r'Secção~\ref{sec:risco}','R5.2':'Comparação qualitativa, no Excel (PC7)'}.get(req[r]) or T(v(E,f'E{r}'))])
+for r in range(62,71): V.append([req[r],T(re.sub(r'^R\d\.\d ','',v(E,f'A{r}'))),T(v(E,f'B{r}')).replace(' (≤50','(≤50'),T(v(E,f'C{r}')),{'R3.1':r'Secção~\ref{sec:resultados}','R3.2':r'Quadro~\ref{tab:tanque}','R4.1':r'Secção~\ref{sec:termica}','R5.1':r'Secção~\ref{sec:risco}','R5.2':r'Secção~\ref{sec:risco}, qualitativa'}.get(req[r]) or T(v(E,f'E{r}'))])
 I=[]
 for r in range(165,171): I.append([n(v(B,f'A{r}'),0),n(v(B,f'B{r}'),0),n(v(B,f'C{r}'),0),n(v(B,f'D{r}'),0),n(v(B,f'G{r}'),2),n(v(B,f'H{r}'),2)])
 t=r'''\section{Integração das finalistas}\label{an:integracao}
@@ -154,7 +154,7 @@ for r in range(5,19):
     Rr.append([r'\mbox{'+rs[f'A{r}'].value+'}',r'\textbf{'+T(rs[f'B{r}'].value)+'.} '+T(re.sub(r' ?\((PC\d|aula)[^)]*\)','',rs[f'C{r}'].value)),T(rs[f'D{r}'].value),f'{g}: {x}; limiar {y}',T(rs[f'H{r}'].value)+' / '+T(rs[f'I{r}'].value),T(re.split(r'\. (?=[A-Z])',rs[f'K{r}'].value)[0]),T(rs[f'L{r}'].value)])
 t=r'''\section{Registo de riscos}\label{an:riscos}
 Riscos da solução recomendada, por ordem de relevância. Cada um compara o valor publicado mais desfavorável com o limiar que o projeto admite. P/S: probabilidade e severidade, com as escalas da folha 7.1.
-'''+tab('Registo de riscos.','tab:registo',[.05,.235,.185,.16,.085,.15,.135],['ID','Risco e causa','Consequência','Valor e limiar','P/S','Mitigação','Falta saber'],Rr,'scriptsize')
+'''+tab('Registo de riscos.','tab:registo',[.065,.23,.18,.16,.085,.15,.13],['ID','Risco e causa','Consequência','Valor e limiar','P/S','Mitigação','Falta saber'],Rr,'scriptsize')
 grava('H_riscos.tex',t)
 
 # ---------- I. limitações
@@ -163,6 +163,6 @@ for r in range(5,27):
     Li.append([r'\mbox{'+ls[f'A{r}'].value+'}',ls[f'B{r}'].value]+[T(re.sub(r' ?\(PC\d[^)]*\)','',str(ls[f'{c}{r}'].value))) for c in 'CEJKL'])
 t=r'''\section{Limitações}\label{an:limitacoes}
 Sentido otimista: o valor real é menos favorável do que o calculado. A dimensão de cada efeito está na folha 7.2.
-'''+tab('Limitações do trabalho, por ordem de relevância.','tab:limitacoes',[.05,.06,.205,.135,.115,.25,.185],['ID','PC','Limitação','Sentido','Relevância','Consequência na seleção','Como a superar'],Li,'scriptsize')
+'''+tab('Limitações do trabalho, por ordem de relevância.','tab:limitacoes',[.065,.06,.2,.138,.125,.232,.18],['ID','PC','Limitação','Sentido','Relevância','Consequência na seleção','Como a superar'],Li,'scriptsize')
 grava('I_limitacoes.tex',t)
 print('ok',len(X),len(R),len(Rr),len(Li))

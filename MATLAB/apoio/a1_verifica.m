@@ -119,7 +119,7 @@ z = {"Peso do CO₂ (%)"                 p(4)             "≤ " 100*W.peso_troc
      "Eficiência da hélice, adverso"   d.u.np_adv       "≥ " c.np                +1 mg.np   3 "SAF não cumpre a massa ou a potência"
      "Aumento de consumo (%)"       100*(R.K.f_c(3)-1)                "≤ " 100*c.consumo       -1 10      1 "SAF não cumpre a massa"
      "Metal da pá, adverso (K)"        R.T.Tm_adv(3)    "≤ " d.t.T_lim           -1 mg.T    0 "Rever TIT ou ar"
-     "Potência instalada (kW)"         M.P_inst/1000    "≥ " max(R.V.exigida)    +1 mg.pot*max(R.V.exigida) 0 "Rever razão de subida"};
+     "Potência instalada (kW)"         M.P_inst/1000    "≥ " max(R.V.exigida)    +1 mg.pot*max(R.V.exigida) 0 "Limitar o peso ou rever a potência"};
 V.mar.cab = ["Grandeza" "Valor" "Limite" "Folga" "Estado" "Consequência"];
 for i = 1:size(z,1)
     fo = z{i,5}*(z{i,2} - z{i,4});  [e, t] = a1_estado(fo, z{i,6});  lim = z{i,3} + n(z{i,4}, z{i,7});

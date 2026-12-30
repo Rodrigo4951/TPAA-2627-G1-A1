@@ -32,7 +32,7 @@ L = {
 'Desempenho do ciclo termodinâmico e parâmetros dominantes'
 'potência (PC1) e ar de arrefecimento (PC3)'
 'consumo específico em cruzeiro e na descolagem, caudal de ar e temperaturas'
-'Análise de um ciclo de turbo-hélice por estações: admissão, compressor, câmara de combustão, turbina e tubeira. O resultado é validado com três motores reais da classe, e com um modelo que inclui a composição dos gases.'
+'Análise de um ciclo de turbo-hélice por estações: admissão, compressor, câmara de combustão, turbina e tubeira. O resultado é comparado com cinco motores reais e com um modelo que inclui a composição dos gases.'
 'O modelo subestima o consumo dos motores reais. Por esse motivo, o balanço de massa utiliza o consumo específico real do PT6A-67D.'
 'Ciclo passo a passo, com as equações; iterações da carga parcial e casos de tendência (folha 4.1); domínio de validade.'
 
@@ -57,7 +57,7 @@ L = {
 'massa e energia (PC5) e verificação no cenário adverso (PC6)'
 'arquitetura recomendada e condições de revisão da decisão'
 'A seleção tem três passos. Primeiro, os limites de massa e de volume no caso central definem as soluções admissíveis. Depois, a matriz ordena as admissíveis em massa, energia, TRL e CO₂, com pesos obtidos pelo método rank-sum a partir da ordem de importância definida pelo grupo. Por fim, a recomendação tem de cumprir também no cenário adverso.'
-'Uma pontuação superior não compensa o incumprimento de um limite. A recomendação é revista se o LH₂ cumprir o cenário adverso e a sua maturidade aumentar.'
+'Uma pontuação superior não compensa o incumprimento de um limite. A recomendação é revista se o LH₂ cumprir no cenário adverso e tiver a maior pontuação.'
 'Fundamentação de cada critério e fontes dos métodos; critérios de classificação dos riscos e das limitações (folhas 7.1 e 7.2).'};
 J = cell2struct(reshape(L, 7, []), {'aba','objetivo','recebe','passa','calculo','atencao','excel'}, 1);
 E = J;

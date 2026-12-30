@@ -1,45 +1,53 @@
 \section{Modelos físicos}\label{sec:modelos}
-\orientacao{\textbf{Critério do guião: qualidade dos modelos físicos (25~\%), o de maior peso.} Equações justificadas e interpretação física; penalizam-se modelos opacos. \textbf{Espaço:} 2,5 páginas; cerca de 1000 palavras. \textbf{Evidência:} PC2 e PC4; folha Rastreabilidade; caderno, D-03 e D-09. Cada equação deve ter: o que calcula, as hipóteses e a fonte.}
-\subsection{Balanço de massa}
+São utilizados dois modelos, com funções distintas. O balanço de massa verifica os limites, com dados de um motor real. O ciclo termodinâmico compara opções de projeto do motor e não entra no balanço de massa.
+
+\subsection{Balanço de massa}\label{sec:balanco}
+A massa de propulsão e energia soma os motores, a instalação, o combustível e o seu armazenamento. Os motores são proporcionais à potência instalada, com a massa específica do PT6A-67D (0,245~kg/kW \cite{p9}), e a instalação (hélices, nacelas e comandos) acrescenta 75~\% \cite{p15}. As restantes parcelas são:
 \begin{equation}
 m_\text{comb}=\sum_i P_i\,t_i\,c_i \qquad\qquad m_{\text{H}_2}=m_\text{SAF}\,\frac{PCI_\text{SAF}}{PCI_{\text{H}_2}}\,f_E \qquad\qquad m_\text{tanque}=m_{\text{H}_2}\left(\frac{1}{\eta_g}-1\right)
 \end{equation}
-\escrever{\begin{enumerate}\item O que significa cada parcela.
-\item Motor: 0,245~kg/kW \cite{p9}, com o fator de instalação de 1,75 \cite{p15}.
-\item Porque se usa o consumo publicado (324,9~g/kWh \cite{p3}) e não o do ciclo.
-\item \LHd{}: a mesma energia, menos 3,4~\%, porque os gases têm mais vapor de água.
-\end{enumerate}}
+Em cada segmento $i$, o combustível depende da potência no veio $P_i$, da duração $t_i$ e do consumo específico $c_i$. Em cruzeiro, $c_i$ é o do PT6A-67D (324,9~g/kWh \cite{p3}). Nas outras fases, segue a proporção publicada para o PW123 \cite{p4}, porque o consumo aumenta quando a potência diminui. A reserva usa o valor de cruzeiro, por falta de dados. Uma estimativa para a reserva e a descida indica mais 18~kg no total, ou 2,3~\% do combustível (anexo~\ref{an:limitacoes}, L-07).
+
+O \LHd{} fornece a mesma energia, corrigida por $f_E=0{,}966$: os gases de combustão têm mais vapor de água e produzem mais trabalho por quilograma. O índice gravimétrico $\eta_g$ é a fração de \Hd{} na massa do conjunto formado pelo tanque e pelo \Hd{}.
+
+O consumo do ciclo não é usado neste balanço. O modelo não inclui fugas, acessórios nem perdas de instalação e fica 17~\% abaixo de um motor real. Reduziria o combustível de 787 para 509~kg, um resultado favorável ao projeto sem fundamento num motor existente.
+
 \subsection{Ciclo do motor}
-Compressor e câmara de combustão \cite{p67}, eqs. 6.94 a 6.96, com o ar sangrado para a pá, $b$ (eq. 5.56):
+O ciclo segue o método de El-Sayed para um turbo-hélice de um só veio \cite{p67}, em regime permanente e por quilograma de ar. O anexo~\ref{an:ciclo} contém todas as equações e resultados.
+
+Na admissão, a velocidade de voo aquece e comprime o ar (em cruzeiro, de 258,9 para 267,7~K). O compressor aumenta a pressão 20 vezes. Uma fração $b$ do ar, de 4,4~\%, é então sangrada para arrefecer a pá e não participa na combustão. Na câmara de combustão, o combustível aquece o restante ar até à temperatura de entrada na turbina (TIT), de 1450~K, com uma perda de pressão de 4~\%. A temperatura à saída do compressor e a razão combustível/ar são (\cite{p67}, eqs.~5.56, 6.95 e 6.96):
 \begin{equation}
 T_{03}=T_{02}\,\text{OPR}^{\frac{\gamma_c-1}{\gamma_c\,\eta_{pc}}}\qquad\qquad
 f=(1-b)\,\frac{C_{pcc}T_{04}-C_{pc}T_{03}}{\eta_b\,PCI-C_{pcc}T_{04}}
 \end{equation}
-Trabalho no veio e consumo específico, por kg de ar \cite{p67}, secção 6.4.3.1:
+Na turbina, os gases expandem e produzem trabalho. A fração $\alpha$ da entalpia disponível que lhe cabe é a que maximiza o impulso total (\cite{p67}, eq.~6.101): 98~\% em cruzeiro, ficando 2~\% para acelerar o jato, e 100~\% na descolagem. O trabalho no veio é o da turbina, descontados as perdas mecânicas e o trabalho do compressor (\cite{p67}, secção 6.4.3.1):
 \begin{equation}
 W_t=(1+f-b)\,\eta_t\,\alpha\,\Delta h\qquad
 W_\text{veio}=\eta_{mt}W_t-\Delta h_c\qquad
 ESFC=\frac{f}{ESHP/\dot m_a}
 \end{equation}
-\escrever{\begin{enumerate}\item O caminho do ar: admissão, compressor, combustor, turbina e tubeira.
-\item Porque o $c_p$ muda com a temperatura \cite{p96}.
-\item Que hipóteses tornam o modelo simples: regime permanente, 0D, eficiências constantes, ar de arrefecimento sem trabalho.
-\item Remeter para o anexo~\ref{an:ciclo}, com as 16 equações e os valores.
-\end{enumerate}}
 \begin{table}[htb]\centering\small
 \caption{Resultados do ciclo no ponto de projeto (TIT de 1450 K, OPR de 20).}\label{tab:ciclo}
 \begin{tabular}{@{}lcc@{}}
 \toprule
 &\textbf{Cruzeiro}&\textbf{Descolagem}\\\midrule
-Consumo específico (g/kWh)&210,3&226,9\\
-Calibrado com motores reais (g/kWh)&264,8&275,2\\\bottomrule
+Temperatura à saída do compressor (K)&699&748\\
+Trabalho da turbina (kJ/kg de ar)&791&783\\
+Trabalho do compressor (kJ/kg de ar)&444&476\\
+Consumo específico do ciclo (g/kWh)&210,3&226,9\\
+Consumo calibrado (g/kWh), em cruzeiro com carga parcial&264,8&275,2\\\bottomrule
 \end{tabular}\end{table}
+
+O compressor absorve mais de metade do trabalho da turbina (quadro~\ref{tab:ciclo}), pelo que a sua eficiência tem um efeito direto no consumo. Este é menor em cruzeiro porque o ar entra mais frio e exige menos trabalho de compressão.
+
+O $c_p$ é o do ar à temperatura de cada zona \cite{p96}: em cruzeiro, 1030, 1087 e 1154~J/(kg$\cdot$K) no compressor, na combustão e na turbina. Com um valor único de ar frio, o consumo seria subestimado em mais 1,7~\%. Com a composição real dos gases, aumentaria 1,8~\% (L-21). As eficiências politrópicas são os mínimos do Anexo, adequados a um motor de pequena dimensão: 0,87 no compressor, confirmada por \cite{p41,p68}, e 0,89 na turbina. Esta última é otimista face aos valores publicados, de 0,85 a 0,885 \cite{p5,p68}; com 0,87, o consumo do ciclo aumentaria 3,7~\%.
+
 \subsection{Tanque de \LHd{}}
-\escrever{\begin{enumerate}\item Porque o volume que conta é o do tanque e não o do líquido (4,08 e 5,83~\mc{}).
-\item Índice de 0,35: hipótese para 2040; hoje, 0,15 a 0,20 \cite{p20}.
-\item Isolamento de 100~mm: mínimo da soma da espuma com o \Hd{} perdido (quadro~\ref{tab:isolamento}).
-\end{enumerate}}
+O volume a comparar com o limite é o externo, porque é esse o espaço que o tanque ocupa na aeronave. Os 272~kg de \Hd{} ocupam 4,08~\mc{} à pressão de 2,35~bar (66,8~kg/\mc{} \cite{p39}). Com 3~\% de espaço livre \cite{p14}, as paredes e o isolamento \cite{p13}, o volume externo é de 5,83~\mc{}.
+
+Em voo, o \Hd{} que evapora (5,7~kg/h) é inferior ao consumo mínimo do motor (45~kg/h) e é aproveitado. A perda ocorre no solo. O isolamento de 100~mm minimiza a soma da massa da espuma com o \Hd{} perdido em 10~h \cite{p38}: 106~kg, face a 131~kg com 50~mm e 169~kg com 250~mm (quadro~\ref{tab:isolamento}). Admite-se que o tanque é atestado antes da partida.
+
 \subsection{Domínio de validade}
-\escrever{\begin{enumerate}\item A calibração cumpre os 5~\% entre 1277 e 1734~kW; o motor do projeto tem 1074~kW.
-\item Porque isto não afeta a massa: o balanço não usa o ciclo.
-\end{enumerate}}
+O ciclo foi calculado em dois pontos: cruzeiro (4500~m, Mach 0,42) e descolagem ao nível do mar, ambos em atmosfera padrão. Não representa outras condições nem regimes transitórios. Em cruzeiro, o ciclo funciona a 82~\% da sua potência máxima, sem a reserva do motor real (quadro~\ref{tab:potencia}), o que aumenta o consumo em cerca de 3,8~\% \cite{p66}.
+
+Para estimar o consumo absoluto, o ciclo foi calibrado com um fator de 1,213, ajustado no CT7-5 \cite{p40} e testado em quatro motores \cite{p40,p111}. O erro é inferior a 5~\%, o critério ilustrativo da unidade curricular, em três deles, entre 1277 e 1734~kW (este último, uma especificação do fabricante e não uma medição), mas atinge 7,7~\% no de 779~kW. O motor do projeto, com 1074~kW, está fora do intervalo confirmado, e o seu consumo pode exceder o calibrado em até 8,3~\%. Esta incerteza não afeta o balanço de massa, que não usa o ciclo, nem a comparação entre valores de TIT e de OPR, em que o fator é comum a todas as opções.

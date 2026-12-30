@@ -1,7 +1,9 @@
 \section{Arquitetura integrada: resultados}\label{sec:resultados}
-\orientacao{\textbf{Critério do guião:} o mesmo da secção~\ref{sec:termica}. Os balanços têm de fechar. \textbf{Espaço:} 1 página; cerca de 350 palavras. \textbf{Evidência:} PC5; caderno, D-05 e D-14.}
+O quadro~\ref{tab:balanco} e a figura~\ref{fig:integrada} apresentam o balanço das finalistas no caso central. No \LHd{}, incluem os dois sistemas que a seleção preliminar não considerou: a alimentação (49~kg, estimados a 12~kg por \mc{} de \LHd{} \cite{p78}) e o permutador que aquece o \Hd{} de 20 para 300~K com os gases de escape (15~kg \cite{p79}).
 \begin{table}[htb]\centering\small
-\caption{Balanço de massa das finalistas, caso central (kg).}\label{tab:balanco}
+\begin{minipage}[c]{0.49\textwidth}\centering
+\captionof{table}{Balanço de massa das finalistas, caso central (kg).}\label{tab:balanco}
+\setlength{\tabcolsep}{3.5pt}\footnotesize
 \begin{tabular}{@{}lcc@{}}
 \toprule
 \textbf{Parcela}&\textbf{SAF}&\textbf{\LHd{}}\\\midrule
@@ -14,13 +16,18 @@ Alimentação e permutador&--&64\\\midrule
 Aeronave e carga útil&6100&6100\\
 \textbf{Massa à descolagem} (limite 8536)&\textbf{7807}&\textbf{7863}\\
 \textbf{Folga}&\textbf{729}&\textbf{673}\\\bottomrule
-\end{tabular}\end{table}
-\begin{figure}[htb]\centering
-\includegraphics[width=0.84\textwidth]{massa_integrada}
-\caption{Parcelas de massa das duas finalistas e limite de projeto.}\label{fig:integrada}
-\end{figure}
-\escrever{\begin{enumerate}\item O \LHd{} poupa 515~kg de combustível, mas o tanque, a alimentação e o permutador somam 570~kg.
-\item As duas cumprem no caso central, com folgas próximas.
-\item O tanque de 1,64~m não cabe na cabina de duas das três aeronaves de 19 lugares analisadas.
-\item Remeter para o anexo~\ref{an:integracao}.
-\end{enumerate}}
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.49\textwidth}\centering
+\includegraphics[width=\linewidth]{massa_integrada}
+\captionof{figure}{Parcelas de massa das duas finalistas e limites de projeto (com margem) e do MTOM (sem margem).}\label{fig:integrada}
+\end{minipage}
+\end{table}
+
+As duas soluções ficam abaixo do limite com margem e fora da faixa amarela, com folgas próximas. A figura mostra que a diferença está na composição: o \LHd{} poupa 515~kg de combustível, mas o tanque, a alimentação e o permutador somam 570~kg. Fica, por isso, 55~kg mais pesado, embora consuma menos 3,4~\% de energia (32\,698~MJ, face a 33\,849~MJ).
+
+O volume também é cumprido: 1,05~\mc{} na SAF e 5,83~\mc{} no \LHd{}, para um limite de 9~\mc{}. No \LHd{}, a limitação é geométrica. O tanque, com 1,64~m de diâmetro, só cabe na cabina de uma de três aeronaves de 19 lugares, o L~410~NG \cite{p36}. No Dornier 228 \cite{p35} e no Beechcraft 1900D \cite{p37}, teria de ser mais estreito e comprido. Em qualquer delas, ocuparia o espaço de quatro a seis filas de bancos. Seria necessária uma fuselagem maior, cuja massa não está contabilizada, o que favorece o \LHd{} nesta comparação (anexo~\ref{an:limitacoes}, L-22).
+
+A folga da SAF é plausível. Até ao MTOM, é de 993~kg, face a cerca de 211~kg estimados para o Beechcraft 1900D na mesma missão, com um MTOM de 7815~kg \cite{p3}. A diferença resulta sobretudo do MTOM mais elevado do Anexo, pois a massa vazia e o combustível são semelhantes. Esta folga é uma reserva para o crescimento do projeto: no caso central, cobre o aumento médio de 19~\% da massa vazia (973~kg) observado em projetos reais \cite{p81}.
+
+No caso central, as duas finalistas cumprem os requisitos de missão, potência, massa e volume (quadro~\ref{tab:cumprimento}). A temperatura da pá com \LHd{} não foi analisada, porque o guião não exige duplicar os modelos na segunda finalista. A posição dos tanques e o centro de gravidade também não foram avaliados (L-10).

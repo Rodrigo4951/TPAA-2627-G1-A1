@@ -1,14 +1,14 @@
 \section{Decisão e robustez}\label{sec:decisao}
-\orientacao{\textbf{Critério do guião: decisão multiobjetivo, robustez e risco (15~\%), com a secção~\ref{sec:risco}.} Pareto, pesos derivados da missão e robustez; penaliza-se a preferência sem admissibilidade. \textbf{Espaço:} 1,5 páginas; cerca de 650 palavras. \textbf{Evidência:} PC7; caderno, D-12 a D-14.}
 \subsection{Regra de decisão}
-\escrever{\begin{enumerate}\item Os três passos (aula S11, diapositivos 22 a 26): limites no central, Pareto e matriz, confirmação no adverso.
-\item Porque uma pontuação alta não compensa um limite que falha.
-\end{enumerate}}
+A decisão segue três passos. Primeiro, os limites de massa e de volume no caso central definem as soluções admissíveis. Depois, o Pareto e a matriz comparam essas soluções. Por fim, a solução com maior pontuação só é recomendada se cumprir também no cenário adverso. Uma pontuação elevada não compensa, assim, o incumprimento de um limite. São admissíveis a SAF, o \LHd{} e a híbrida (secção~\ref{sec:selecao}).
 \subsection{Pareto e matriz}
+Na figura~\ref{fig:pareto}, a SAF tem a menor massa e o \LHd{} a menor energia, pelo que nenhuma domina a outra. A híbrida é dominada pelo \LHd{}, que é melhor nos dois objetivos.
 \begin{figure}[htb]\centering
 \begin{minipage}[t]{0.49\textwidth}\centering\includegraphics[width=\linewidth]{pareto}\caption{Pareto: massa e energia. Massa com a margem de projeto (264 kg) incluída.}\label{fig:pareto}\end{minipage}\hfill
 \begin{minipage}[t]{0.49\textwidth}\centering\includegraphics[width=\linewidth]{sensibilidade_pesos}\caption{Sensibilidade da pontuação ao peso do \COd{}.}\label{fig:pesos}\end{minipage}
 \end{figure}
+
+Os critérios foram ordenados pelo seu efeito no projeto. A massa vem primeiro, por ser a restrição que exclui a elétrica e a mais condicionante no cenário adverso. Seguem-se, a par, a energia, que define o combustível a transportar, e a maturidade, que condiciona a entrada em serviço em 2040. A intensidade carbónica vem por último, porque depende da produção do combustível, que o projeto da aeronave não controla. A ordem foi convertida em pesos pelo método rank-sum \cite{p92}, um dos três, em oito, mais próximos dos pesos de decisores reais \cite{p91}. O método ROC, preferido em \cite{p93}, daria maior vantagem à SAF; o inverso das ordens e os pesos iguais favoreceriam o \LHd{} (quadro~\ref{tab:metpesos}). Cada nota é a razão face ao melhor valor \cite{p97}.
 \begin{table}[htb]\centering\small
 \caption{Matriz de decisão. Pesos pelo método rank-sum \cite{p92}.}\label{tab:matriz}
 \begin{tabular}{@{}lcccc@{}}
@@ -17,15 +17,19 @@
 Massa&40&1,000&0,993&0,973\\
 Energia&25&0,966&1,000&0,982\\
 Maturidade (TRL 7, 4 e 5)&25&1,000&0,571&0,714\\
-Intensidade carbónica&10&0,309&1,000&0,309\\\midrule
+Intensidade carbónica \cite{p19}&10&0,309&1,000&0,309\\\midrule
 \textbf{Pontuação}&&\textbf{0,922}&\textbf{0,890}&\textbf{0,844}\\\bottomrule
 \end{tabular}\end{table}
-\escrever{\begin{enumerate}\item A ordem dos critérios, justificada pela missão. É uma decisão vossa.
-\item Porquê o rank-sum: \cite{p91}, embora \cite{p93} recomende o ROC.
-\item O que decide: o TRL (57~\% da influência). A massa conta só 1,5~\%, porque as duas pesam quase o mesmo.
-\end{enumerate}}
-\subsection{Robustez dos pesos e horizonte}
-\escrever{\begin{enumerate}\item A SAF tem a maior pontuação em 7 de 8 cenários de pesos (quadro~\ref{tab:cenpesos}).
-\item Com os dados a variar em simultâneo, é escolhida em 500 de 512 casos.
-\item O caso que mais ameaça a decisão: tecnologia de 2040 em tudo. O \LHd{} passa a cumprir (75~kg) e, com TRL 5, teria a maior pontuação.
-\end{enumerate}}
+
+A SAF obtém a maior pontuação (quadro~\ref{tab:matriz}). A maturidade representa 57~\% da influência na diferença para o \LHd{} e a intensidade carbónica, que o favorece, 37~\%. A massa representa apenas 1,5~\%, apesar do maior peso, porque as duas soluções têm massas próximas. A sua importância está nos limites, e não na pontuação.
+
+\subsection{Robustez e condições de mudança}
+\textbf{Pesos.} A SAF mantém a maior pontuação em sete de oito cenários, incluindo a variação de $\pm$20~\% do peso dominante (quadro~\ref{tab:cenpesos}). A exceção é a prioridade à sustentabilidade. A figura~\ref{fig:pesos} mostra que o \LHd{} passa a liderar quando o peso do \COd{} excede 14~\%, face aos 10~\% adotados.
+
+\textbf{Dados.} Com os dados a variar em simultâneo, a SAF é escolhida em 500 de 512 casos. Nos restantes, em 8 não cumpre a massa e em 4 perde na pontuação, no máximo por 0,0005 pontos.
+
+\textbf{Maturidade do \LHd{}.} É o ponto mais sensível da pontuação. O TRL 4 corresponde ao sistema de alimentação de \LHd{} para turbina ensaiado em laboratório \cite{p25}, mas a IEA atribui 5 à aeronave regional a hidrogénio \cite{p112}. Com TRL 5, o \LHd{} teria a maior pontuação (0,926). A recomendação não mudaria, porque o \LHd{} continuaria a não cumprir a massa no cenário adverso.
+
+\textbf{Condição de mudança.} A decisão só se altera se o \LHd{} obtiver a maior pontuação e cumprir no adverso (secção~\ref{sec:risco}). Com tecnologia de 2040 também no motor, cumpriria com 75~kg de folga; faltaria confirmar a potência com um motor inoperativo.
+
+\textbf{Recomenda-se, assim, o turbo-hélice a SAF, com dois motores.}

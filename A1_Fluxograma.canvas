@@ -66,11 +66,11 @@
   {
    "id": "n000",
    "type": "text",
-   "text": "# Como foi feito o projeto A1\nLer da esquerda para a direita. Cada coluna é um PC; dentro dela, de cima para baixo.\n\n**Sequência:** missão → arquiteturas admissíveis → arrefecimento da pá, TIT e OPR → desempenho do ciclo → integração → incerteza → decisão.\n\nEm cada passo: **o que se calculou**, a **fórmula** (com o resultado), **de onde vem** e as **hipóteses**.\n\nCores: azul = objetivo do PC · sem cor = passo · verde = resultados transferidos para a etapa seguinte.\n\nValores da folha `A1 Project Mission.xlsx`. «Aulas, p. N» = número da página do PDF.",
+   "text": "# Como foi feito o projeto A1\nLer da esquerda para a direita. Cada coluna é uma PC; dentro dela, de cima para baixo.\n\n**Sequência:** missão → arquiteturas admissíveis → arrefecimento da pá, TIT e OPR → desempenho do ciclo → integração → incerteza → decisão.\n\nEm cada passo: **o que se calculou**, a **fórmula** (com o resultado), **de onde vem** e as **hipóteses**.\n\nCores: azul = objetivo da PC · sem cor = passo · verde = resultados transferidos para a etapa seguinte.\n\nValores da folha `A1_Projeto.xlsx`. «Aulas, p. N» = número da página do PDF.",
    "x": 68,
    "y": 68,
    "width": 640,
-   "height": 443,
+   "height": 418,
    "color": "6"
   },
   {
@@ -78,7 +78,7 @@
    "type": "text",
    "text": "# Três conclusões principais\n1. As **massas** baseiam-se em motores reais (PT6A-67D, de uma aeronave de 19 lugares). O **ciclo** é utilizado para analisar tendências.\n2. **Os limites precedem a pontuação.** Só a **SAF cumpre nos três cenários**, com motores existentes, exceto com a massa específica do motor do L 410 NG. O LH₂ cumpre no central, mas não no adverso, pelo que não pode ser recomendado.\n3. Na pontuação, o fator determinante é a **maturidade**. Com o TRL atual, a SAF é selecionada em 500 de 512 combinações. A seleção do LH₂ exigiria um índice do tanque ≥ 0,304, ou um motor de 2040, **e** um peso do CO₂ > 14 % ou um TRL > 4,9.",
    "x": 68,
-   "y": 563,
+   "y": 538,
    "width": 640,
    "height": 365,
    "color": "2"
@@ -177,7 +177,7 @@
   {
    "id": "n012",
    "type": "text",
-   "text": "# Resultado do PC1\n- Limite de massa: **2436 kg** · limite de volume: **9 m³**\n- Potência instalada: **2148 kW** (dimensiona o motor)\n- Energia no veio: **8147 MJ** (dimensiona o combustível)",
+   "text": "# Resultado da PC1\n- Limite de massa: **2436 kg** · limite de volume: **9 m³**\n- Potência instalada: **2148 kW** (dimensiona o motor)\n- Energia no veio: **8147 MJ** (dimensiona o combustível)",
    "x": 838,
    "y": 5228,
    "width": 640,
@@ -269,7 +269,7 @@
   {
    "id": "n022",
    "type": "text",
-   "text": "# Resultado do PC2\n- **Elétrica excluída** (exigiria 1341 Wh/kg).\n- **Híbrida** admissível, não finalista: mais 221 kg para reduzir 1,6 % da energia.\n- **Finalistas: SAF e LH₂.**\n- Ambas utilizam turbina → PC3: limite térmico da pá.",
+   "text": "# Resultado da PC2\n- **Elétrica excluída** (exigiria 1341 Wh/kg).\n- **Híbrida** admissível, não finalista: mais 221 kg para reduzir 1,6 % da energia.\n- **Finalistas: SAF e LH₂.**\n- Ambas utilizam turbina → PC3: limite térmico da pá.",
    "x": 1608,
    "y": 4129,
    "width": 640,
@@ -361,7 +361,7 @@
   {
    "id": "n032",
    "type": "text",
-   "text": "# Resultado do PC3\n- **Furos retos e TBC**, pá em **CMSX-10**.\n- **TIT 1450 K, OPR 20**, com 4,5 % de ar → entram no ciclo (PC4).\n- O ar de arrefecimento aumenta o consumo em 5,9 %.\n- Limitação: apenas a pá móvel, com temperatura média.",
+   "text": "# Resultado da PC3\n- **Furos retos e TBC**, pá em **CMSX-10**.\n- **TIT 1450 K, OPR 20**, com 4,5 % de ar → entram no ciclo (PC4).\n- O ar de arrefecimento aumenta o consumo em 5,9 %.\n- Limitação: apenas a pá móvel, com temperatura média.",
    "x": 2378,
    "y": 4206,
    "width": 640,
@@ -390,7 +390,7 @@
   {
    "id": "n035",
    "type": "text",
-   "text": "## 4.2 Compressor (2 → 3)\nOPR = 20 (selecionado no PC3). O $C_{pc}$ e o $\\gamma_c$ resultam de quatro passagens na Tabela A-17.\n\n$$C_{pc}=\\frac{h(T_{03})-h(T_{02})}{T_{03}-T_{02}}=1030\\ J/(kg\\,K)$$\n\n$$T_{03}=T_{02}\\,OPR^{\\frac{\\gamma_c-1}{\\gamma_c\\,\\eta_{pc}}}=699\\ K \\qquad P_{03}=1294\\ kPa$$\n\n$$\\Delta h_c=C_{pc}\\,(T_{03}-T_{02})=444\\ kJ/kg$$\n\n**Vem de:** El-Sayed, eqs. 6.94 e 6.95; politrópica: Dixon e Hall, eq. 1.53. $\\eta_{pc}$ = 0,87.",
+   "text": "## 4.2 Compressor (2 → 3)\nOPR = 20 (selecionado na PC3). O $C_{pc}$ e o $\\gamma_c$ resultam de quatro passagens na Tabela A-17.\n\n$$C_{pc}=\\frac{h(T_{03})-h(T_{02})}{T_{03}-T_{02}}=1030\\ J/(kg\\,K)$$\n\n$$T_{03}=T_{02}\\,OPR^{\\frac{\\gamma_c-1}{\\gamma_c\\,\\eta_{pc}}}=699\\ K \\qquad P_{03}=1294\\ kPa$$\n\n$$\\Delta h_c=C_{pc}\\,(T_{03}-T_{02})=444\\ kJ/kg$$\n\n**Vem de:** El-Sayed, eqs. 6.94 e 6.95; politrópica: Dixon e Hall, eq. 1.53. $\\eta_{pc}$ = 0,87.",
    "x": 3148,
    "y": 801,
    "width": 640,
@@ -408,7 +408,7 @@
   {
    "id": "n037",
    "type": "text",
-   "text": "## 4.4 Ar de arrefecimento\nNo PC3, ζ é relativo ao caudal de gás; aqui é convertido em fração do ar do compressor, $b$.\n\n$$b=\\frac{\\zeta\\,(1+f)}{1+\\zeta}=0{,}044$$\n\n**Hipóteses:**\n- Este ar não produz trabalho na turbina: o consumo calculado aumenta.\n- Apenas a pá de alta pressão; estatores e discos não são incluídos: o consumo calculado diminui.",
+   "text": "## 4.4 Ar de arrefecimento\nNa PC3, ζ é relativo ao caudal de gás; aqui é convertido em fração do ar do compressor, $b$.\n\n$$b=\\frac{\\zeta\\,(1+f)}{1+\\zeta}=0{,}044$$\n\n**Hipóteses:**\n- Este ar não produz trabalho na turbina: o consumo calculado aumenta.\n- Apenas a pá de alta pressão; estatores e discos não são incluídos: o consumo calculado diminui.",
    "x": 3148,
    "y": 1623,
    "width": 640,
@@ -507,7 +507,7 @@
   {
    "id": "n048",
    "type": "text",
-   "text": "# Resultado do PC4\n- OPR **20**, TIT **1450 K**: c = **210,3 g/kWh**, η_th = 39 %.\n- O ciclo é utilizado para **analisar tendências**.\n- O balanço de massa utiliza o consumo real do **PT6A-67D (787 kg)**.",
+   "text": "# Resultado da PC4\n- OPR **20**, TIT **1450 K**: c = **210,3 g/kWh**, η_th = 39 %.\n- O ciclo é utilizado para **analisar tendências**.\n- O balanço de massa utiliza o consumo real do **PT6A-67D (787 kg)**.",
    "x": 3148,
    "y": 7171,
    "width": 640,
@@ -581,7 +581,7 @@
   {
    "id": "n056",
    "type": "text",
-   "text": "# Resultado do PC5\n- Ambas **cumprem** no caso central. SAF: folga de 729 kg (7807 kg à descolagem). LH₂: 673 kg (7863 kg). Limite: 8536 kg.\n- O tanque (+506 kg) compensa quase toda a redução de combustível do LH₂ (−515 kg).\n- No LH₂, a limitação é o **espaço na fuselagem** (PC2), não o limite de 9 m³.",
+   "text": "# Resultado da PC5\n- Ambas **cumprem** no caso central. SAF: folga de 729 kg (7807 kg à descolagem). LH₂: 673 kg (7863 kg). Limite: 8536 kg.\n- O tanque (+506 kg) compensa quase toda a redução de combustível do LH₂ (−515 kg).\n- No LH₂, a limitação é o **espaço na fuselagem** (PC2), não o limite de 9 m³.",
    "x": 3918,
    "y": 3097,
    "width": 640,
@@ -682,7 +682,7 @@
   {
    "id": "n067",
    "type": "text",
-   "text": "# Resultado do PC6\n- **SAF** cumpre nos três cenários: 232 kg de folga no adverso (8304 de 8536 kg à descolagem). Não cumpre em 1 de 64 combinações.\n- **LH₂** cumpre no central, mas não no adverso: 8801 kg à descolagem, para um limite de 8536 kg.\n- Na pontuação, o parâmetro mais crítico é o **TRL do LH₂**.",
+   "text": "# Resultado da PC6\n- **SAF** cumpre nos três cenários: 232 kg de folga no adverso (8304 de 8536 kg à descolagem). Não cumpre em 1 de 64 combinações.\n- **LH₂** cumpre no central, mas não no adverso: 8801 kg à descolagem, para um limite de 8536 kg.\n- Na pontuação, o parâmetro mais crítico é o **TRL do LH₂**.",
    "x": 4688,
    "y": 4967,
    "width": 640,
@@ -774,7 +774,7 @@
   {
    "id": "n077",
    "type": "text",
-   "text": "# Recomendação\n## Turbo-hélice a SAF, dois motores\n2148 kW · OPR 20 · TIT 1450 K · furos retos e TBC · 1707 kg · 1,05 m³\n\n**Confiança:** média.\n\n**Massa à descolagem:** 7807 kg no central (folga de 729 kg) e 8304 kg no adverso (folga de 232 kg). Limite, com a margem de projeto: 8536 kg.\n\n**Fundamento:** única arquitetura que cumpre massa e volume nos cenários central e adverso; tem também a maior pontuação.\n\n**Condições de revisão:** LH₂, se índice do tanque ≥ 0,304, ou motor de 2040, **e** (peso do CO₂ > 14 % ou TRL > 4,9) · SAF, se η_p < 0,641 · consumo +38 % (adverso) · bateria ≥ 1341 Wh/kg (elétrica).",
+   "text": "# Recomendação\n## Turbo-hélice a SAF, dois motores\n2148 kW · OPR 20 · TIT 1450 K · furos retos e TBC · 1707 kg · 1,05 m³\n\n**Confiança:** média.\n\n**Massa à descolagem:** 7807 kg no central (folga de 729 kg) e 8304 kg no adverso (folga de 232 kg). Limite, com a margem de projeto: 8536 kg.\n\n**Fundamento:** única arquitetura que cumpre massa e volume nos cenários central e adverso; tem também a maior pontuação.\n\n**Condições de revisão:** LH₂, se índice do tanque ≥ 0,304, ou motor de 2040, **e** (peso do CO₂ > 14 % ou TRL > 4,9) · SAF, se η_p < 0,641 · consumo +38 % ou massa específica do motor +25 % (adverso) · bateria ≥ 1341 Wh/kg (elétrica).",
    "x": 5458,
    "y": 4698,
    "width": 640,

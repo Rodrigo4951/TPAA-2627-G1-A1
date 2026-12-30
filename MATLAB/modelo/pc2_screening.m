@@ -14,6 +14,14 @@ A.P_el_h   = [0 P_ass P_ass 0 0 0];
 A.P_tb_h   = P - A.P_el_h;
 A.comb_h   = A.P_tb_h.*t.*A.psfc;
 
+%% 14. Reserva e descida: consumo com o motor a baixa potência (não entra no balanço de massa)
+i  = [6 5];  pw = [100 86; 1775 507];                                       % PW123: táxi e descolagem, kW e kg/h (Lammen et al. [4], tabela 4)
+f  = P(i)/Pinst;  Pq = f*pw(2,1);
+q  = pw(1,2) + diff(pw(:,2))/diff(pw(:,1))*(Pq - pw(1,1));                  % caudal interpolado, kg/h
+kq = q./Pq*1000/a.c_pw;                                                     % consumo face ao cruzeiro
+mq = P(i).*t(i)*a.c_cr.*kq;                                                 % kg
+A.baixa = [f; Pq; q; kq; mq; A.comb_seg(i); mq - A.comb_seg(i)]';
+
 %% 3. Massa, volume e energia
 A.P_term = [Pinst Pinst max(A.P_tb_h) 0];                                   % kW
 A.P_elet = [0 0 P_ass Pinst];

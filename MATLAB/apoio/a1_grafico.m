@@ -56,7 +56,7 @@ switch n
         x = [S.fq(1,13) C.to.c S.fq(4,13) d.c.c_real];
         b = barh(ax, 1:4, x, 0.6, 'FaceColor', 'flat', 'EdgeColor', bo);  b.CData = [cor.motor_c; cor.motor; cor.motor_cc; cor.real];
         ax.YDir = 'reverse';  yticks(ax, 1:4);  yticklabels(ax, {'Ar frio','Tabela A-17 (adotada)','Modelo com dados do CT7-5','CT7-5 real'});
-        text(ax, x+3, 1:4, strrep(compose("%.1f", x), '.', ','), 'FontSize', 11, 'Color', tinta);  xlabel(ax, 'Consumo na descolagem (g/kWh)');  xlim(ax, [0 1.15*max(x)]);
+        text(ax, x+3, 1:4, strrep(compose("%.1f", x), '.', ','), 'FontSize', 11, 'Color', tinta);  xlabel(ax, 'Consumo na descolagem (g/kWh)');  xlim(ax, [0 1.3*max(x)]);
         L = "Consumo do ciclo " + f0(-100*C.d_real) + " % inferior ao do CT7-5 real.|Com os dados do CT7-5, a diferença é de " + f0(-100*S.d_ref) + " % e corresponde ao erro do modelo.";
     case 7
         g = U.reta;  xx = [450 1600];
@@ -123,9 +123,9 @@ switch n
         xlabel(ax, 'Peso do CO₂ na decisão (%)');  ylabel(ax, 'Pontuação');  ylim(ax, [min(0.5, min(s(:))) 1.02]);
         legend(ax, h, {'SAF','LH₂','Híbrida','Peso usado'}, 'Location', 'northoutside', 'Orientation', 'horizontal', 'Box', 'on', 'Color', 'w', 'EdgeColor', [.7 .7 .7]);
         L = "Pontuações iguais de SAF e LH₂ para um peso do CO₂ de " + f0(100*w0) + " %.|Peso adotado: " + f0(100*p(4)) + " %. Acima da igualdade, o LH₂ tem maior pontuação.";
-    case 13, tornado(U.oat_saf, U.oat_saf_nome, 'Variação da folga (kg)', true);   L = "Maior efeito: " + maior(U.oat_saf, U.oat_saf_nome) + ".|Valores negativos: perda de folga.";
-    case 14, tornado(U.oat_lh2, U.oat_lh2_nome, 'Variação da folga (kg)', true);   L = "Maior efeito: " + maior(U.oat_lh2, U.oat_lh2_nome) + ".|Valores negativos: perda de folga.";
-    case 15, tornado(U.oat_ciclo, U.oat_ciclo_nome, 'Variação do combustível (kg)', false); L = "Maior efeito: " + maior(U.oat_ciclo, U.oat_ciclo_nome) + ".|Valores positivos: maior consumo.";
+    case 13, tornado(U.oat_saf, U.oat_saf_nome, 'Variação da folga (kg)');   L = "Maior efeito: " + maior(U.oat_saf, U.oat_saf_nome) + ".|Valores negativos: perda de folga.";
+    case 14, tornado(U.oat_lh2, U.oat_lh2_nome, 'Variação da folga (kg)');   L = "Maior efeito: " + maior(U.oat_lh2, U.oat_lh2_nome) + ".|Valores negativos: perda de folga.";
+    case 15, tornado(U.oat_ciclo, U.oat_ciclo_nome, 'Variação do combustível (kg)'); L = "Maior efeito: " + maior(U.oat_ciclo, U.oat_ciclo_nome) + ".|Valores positivos: maior consumo.";
     case {16, 17}
         cv = [cor.cd0; cor.helice; cor.real];  mk = 'os^';  k = n - 14;  nm = ["C_D0" "η da hélice" "kg/kW da turbina"];
         for i = 1:3, h(i) = linha(100*U.varr{i}(:,4), U.varr{i}(:,k), cv(i,:), mk(i)); end
@@ -282,7 +282,7 @@ info.num = I(n).num;  info.titulo = string(I(n).titulo);  info.resultado = p(1);
     function h = linha(x, y, c, q)                      % q: símbolo
         h = plot(ax, x, y, ['-' q], 'Color', c, 'LineWidth', 1.5, 'MarkerFaceColor', c, 'MarkerEdgeColor', bo, 'MarkerSize', 7);
     end
-    function tornado(X, nm, eixo, maisEmelhor)
+    function tornado(X, nm, eixo)
         [~, k] = sort(max(X,[],2) - min(X,[],2));  k = k';           % a de maior efeito fica no topo
         h1 = barh(ax, 1:numel(k), X(k,1), 0.7, 'FaceColor', cor.escuro, 'EdgeColor', bo);
         h2 = barh(ax, 1:numel(k), X(k,2), 0.7, 'FaceColor', cor.claro, 'EdgeColor', bo);
@@ -295,9 +295,8 @@ info.num = I(n).num;  info.titulo = string(I(n).titulo);  info.resultado = p(1);
             end
         end
         yticks(ax, 1:numel(k));  yticklabels(ax, strrep(nm(k), '_', '\_'));  xlabel(ax, eixo);
-        xlim(ax, 1.2*max(abs(X(:)))*[-1 1]);  xline(ax, 0, 'Color', tinta);
-        lc = 'southeast';  if ~maisEmelhor, lc = 'southwest'; end
-        legend(ax, [h1 h2], {'Valor desfavorável','Valor favorável'}, 'Location', lc, 'Box', 'on', 'Color', 'w', 'EdgeColor', [.7 .7 .7]);
+        xlim(ax, 1.4*max(abs(X(:)))*[-1 1]);  xline(ax, 0, 'Color', tinta);
+        legend(ax, [h1 h2], {'Valor desfavorável','Valor favorável'}, 'Location', 'northoutside', 'Orientation', 'horizontal', 'Box', 'on', 'Color', 'w', 'EdgeColor', [.7 .7 .7]);
     end
     function faixas(lim, sentido, margem)
         % Fundo verde, amarelo e vermelho: sentido +1 se o valor tem de ficar acima do limite, -1 se abaixo

@@ -138,6 +138,6 @@ No ponto de projeto, a interface dá os valores do Excel. Fora dele, a alteraç�
 - **Ciclo otimista:** o consumo calculado é 17 % inferior ao de um motor real comparável. Por isso, o balanço de massa utiliza o consumo publicado do PT6A-67D.
 - **Pá:** uma temperatura média, sem pontos quentes nem análise de tensões.
 - **Não incluído:** combustível não utilizável, posição dos tanques e centro de gravidade.
-- **Textos:** os números do MATLAB são sempre calculados. Os textos das folhas em `dados/` são cópias de 29/12/2026 e não acompanham alterações posteriores do Excel.
+- **Textos:** os números do MATLAB são sempre calculados. Os textos das folhas em `dados/` são cópias de 30/12/2026 e não acompanham alterações posteriores do Excel.
 
 O registo completo, com efeito, limiar e forma de superar cada limitação, está na folha 7.2.

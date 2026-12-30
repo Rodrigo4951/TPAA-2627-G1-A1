@@ -1,11 +1,8 @@
-% Uma página, obrigatória. Escrever no fim, quando o resto estiver fechado.
+% Uma página, obrigatória.
 \section*{Memorando de decisão}\addcontentsline{toc}{section}{Memorando de decisão}
-\orientacao{\textbf{Uma página, para quem decide.} Deve ler-se sem o resto do relatório. Responde ao desafio do guião, secção 1: que arquitetura, com que configuração, com que desempenho, com que limitações e com que confiança. O argumento completo fica no corpo. Cerca de 200 palavras.}
+\textbf{Decisão.} Recomenda-se equipar a aeronave de 19 passageiros com um \textbf{turbo-hélice a SAF, com dois motores}, para entrada em operação por volta de 2040. A confiança na recomendação é \textbf{média}.
 
-\textbf{Decisão.} \escrever{\begin{enumerate}\item A arquitetura recomendada e o número de motores, numa frase.
-\end{enumerate}}
-
-\textbf{Configuração e desempenho.}
+\textbf{Configuração e desempenho.} Os valores referem-se à missão de 450~km, com 1900~kg de carga útil e 45~min de reserva.
 \begin{center}\small
 \begin{tabular}{@{}lll@{}}
 \toprule
@@ -17,19 +14,21 @@ Massa à descolagem, cenário adverso&8304 kg (folga de 232 kg)&8536 kg, com a m
 Volume de combustível&1,05 \mc&9 \mc\\\bottomrule
 \end{tabular}\end{center}
 
-\textbf{Porquê.} \escrever{\begin{enumerate}\item A SAF é a única que cumpre também no cenário adverso.
-\item Tem a maior pontuação: 0,922, face a 0,890 do \LHd{} e 0,844 da híbrida.
-\item A massa e o consumo são os de um motor certificado, da classe de 19 lugares.
-\end{enumerate}}
+\textbf{Porquê.} A SAF é a única das quatro arquiteturas que cumpre os limites de massa e de volume nos três cenários. A elétrica excede o limite de massa já no caso central; o \LHd{} e a híbrida excedem-no no adverso, em 265 e 79~kg. A SAF tem também a maior pontuação: 0,922, face a 0,890 do \LHd{} e 0,844 da híbrida. A massa e o consumo são os publicados de um motor certificado, o PT6A-67D \cite{p3,p9}, enquanto as alternativas dependem de tanques e baterias ainda por demonstrar.
 
-\textbf{Limitações.} \escrever{\begin{enumerate}\item As duas limitações de relevância elevada: pá sem análise de tensões (L-01) e descolagem com valores da classe (L-02).
-\item SAF a 100~\% ainda não aprovada: hoje, misturas até 50~\%.
-\end{enumerate}}
+\textbf{Limitações.}
+\begin{itemize}
+\item A pá cumpre o limite de temperatura, mas as tensões e a fadiga não foram analisadas (L-01).
+\item A potência de descolagem baseia-se em valores aerodinâmicos da classe (L-02). No MTOM, a 35~\textdegree C e com um motor inoperativo, a folga de potência é de apenas 1,3~\%.
+\item A SAF está aprovada em misturas até 50~\% \cite{p18}. Sem aprovação a 100~\%, a aeronave cumpre a missão, mas com menor redução de \COd{}.
+\item O custo, o ruído e os efeitos climáticos além do \COd{} não foram avaliados (L-11).
+\end{itemize}
 
-\textbf{Confiança.} \escrever{\begin{enumerate}\item Média. Porquê, e que informação a faria subir (a primeira é a massa garantida do motor).
-\end{enumerate}}
+\textbf{Confiança: média.} Não é baixa, porque a SAF é escolhida em 500 dos 512 casos testados, e os valores de consumo e de eficiência da hélice que a inviabilizariam estão fora dos intervalos publicados. Não é alta, porque existe um motor certificado da classe, o GE H85 \cite{p36}, com uma massa específica 30~\% superior à adotada, e o cenário adverso só admite mais 25~\%. A informação que mais aumentaria a confiança é a massa do motor instalado, garantida pelo fabricante.
 
-\textbf{Condição quantitativa de revisão.} \escrever{\begin{enumerate}\item SAF: massa específica do motor +25~\%, ou consumo +38~\%.
-\item \LHd{}: índice do tanque de 0,304 no adverso e, em simultâneo, TRL acima de 4,9 ou peso do \COd{} acima de 14~\%.
-\end{enumerate}}
+\textbf{Condição quantitativa de revisão.} A recomendação deve ser revista se, no cenário adverso, a massa específica do motor exceder 0,306~kg/kW (+25~\%), o consumo aumentar mais de 38~\%, ou a eficiência da hélice for inferior a 0,641. O \LHd{} passaria a ser recomendado se, em simultâneo:
+\begin{itemize}
+\item cumprisse a massa no cenário adverso, com um índice do tanque de pelo menos 0,304 ou com um motor também de 2040;
+\item tivesse a maior pontuação, com um TRL superior a 4,9 ou um peso do \COd{} superior a 14~\%.
+\end{itemize}
 \clearpage

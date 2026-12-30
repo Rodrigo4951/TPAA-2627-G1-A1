@@ -1,18 +1,20 @@
 \section{Sensibilidade e incerteza}\label{sec:sensibilidade}
-\orientacao{\textbf{Critério do guião: sensibilidade e incerteza (10~\%).} Penaliza-se a \emph{sensibilidade confundida com incerteza}: manter as duas subsecções separadas. \textbf{Sensibilidade:} se a entrada mudar, quanto muda o resultado. \textbf{Incerteza:} que valores são plausíveis e como se propagam (aula S11, diapositivo 3). \textbf{Espaço:} 2 páginas; cerca de 700 palavras. \textbf{Evidência:} PC6; caderno, D-10 e D-11.}
+A sensibilidade mede quanto muda o resultado quando um dado varia. A incerteza avalia que valores são plausíveis para os dados e como se propagam até ao resultado.
 \subsection{Sensibilidade: que parâmetros controlam o resultado}
-\begin{equation}
-S^*=\frac{x_0}{y_0}\,\frac{\Delta y}{\Delta x}
-\end{equation}
+As figuras~\ref{fig:sensSAF} e~\ref{fig:sensLH2} mostram a variação da folga quando cada dado passa do valor central para os extremos do seu intervalo, com os restantes fixos. Na SAF, dominam a massa específica do motor ($-$272 a +151~kg) e a massa da aeronave ($\pm$210~kg). No \LHd{}, o maior efeito é o do índice do tanque ($-$311 a +173~kg), uma tecnologia por demonstrar e de que a SAF não depende. A barra da potência instalada não representa uma incerteza: os $-$434~kg correspondem ao fator 2,4 do Anexo, um método substituído na secção~\ref{sec:potencia}.
 \begin{figure}[htb]\centering
 \begin{minipage}[t]{0.49\textwidth}\centering\includegraphics[width=\linewidth]{sensibilidade_SAF}\caption{Sensibilidade da folga da SAF, um parâmetro de cada vez.}\label{fig:sensSAF}\end{minipage}\hfill
 \begin{minipage}[t]{0.49\textwidth}\centering\includegraphics[width=\linewidth]{sensibilidade_LH2}\caption{Sensibilidade da folga do \LHd{}, um parâmetro de cada vez.}\label{fig:sensLH2}\end{minipage}
 \end{figure}
-\escrever{\begin{enumerate}\item SAF: dominam a massa específica do motor e a massa da aeronave.
-\item \LHd{}: domina o índice do tanque.
-\item O significado de $S^*$ com um exemplo: 0,54 na massa específica do motor quer dizer que +1~\% no dado dá +0,54~\% na massa.
-\end{enumerate}}
+
+Para comparar dados com unidades diferentes, usa-se a sensibilidade normalizada:
+\begin{equation}
+S^*=\frac{x_0}{y_0}\,\frac{\Delta y}{\Delta x}
+\end{equation}
+Na massa de propulsão e energia da SAF, $S^*$ é de 0,54 para a massa específica do motor e de 0,46 para o consumo: mais 1~\% no primeiro aumenta a massa em 0,54~\%. O valor de $S^*$ não mede, por si só, a importância de um dado, que depende também do seu intervalo. Por isso, o consumo tem um $S^*$ próximo do motor, mas menos efeito na folga.
+
 \subsection{Incerteza: intervalos e cenários}
+Sem dados para definir distribuições de probabilidade, usam-se intervalos plausíveis, como prevê o guião (quadro~\ref{tab:intervalos}). Em cada cenário, todos os dados tomam em simultâneo o valor do mesmo sentido; a missão e a potência instalada não mudam. A massa específica do motor não entra nos cenários, porque os seus limites pertencem a outros motores, com outro consumo. É avaliada nas combinações e pelo valor crítico.
 \begin{table}[htb]\centering\small
 \caption{Intervalos dos dados incertos.}\label{tab:intervalos}
 \begin{tabular}{@{}lcccl@{}}
@@ -26,26 +28,30 @@ Consumo, face ao central&0,86&1,00&1,13&Publicado: \cite{p2,p82}\\
 Índice do tanque de \LHd{}&0,45&0,35&0,25&Anexo A1; \cite{p5,p19,p20}\\\bottomrule
 \end{tabular}\end{table}
 \begin{table}[htb]\centering\small
-\caption{Folga até ao limite, em kg, e massa à descolagem entre parênteses. Limite: 8536 kg.}\label{tab:cenarios}
+\begin{minipage}[c]{0.49\textwidth}\centering
+\captionof{table}{Folga até ao limite, em kg, e massa à descolagem entre parênteses. Limite: 8536 kg.}\label{tab:cenarios}
+\setlength{\tabcolsep}{4pt}\footnotesize
 \begin{tabular}{@{}lccc@{}}
 \toprule
 &\textbf{Favorável}&\textbf{Central}&\textbf{Adverso}\\\midrule
 SAF&1163 (7373)&729 (7807)&232 (8304)\\
 \LHd{}&1245 (7291)&673 (7863)&$-$265 (8801)\\
 Híbrida&1034 (7502)&508 (8028)&$-$79 (8615)\\\bottomrule
-\end{tabular}\end{table}
-\begin{figure}[htb]\centering
-\includegraphics[width=0.8\textwidth]{folga_cenarios}
-\caption{Folga de massa em cada cenário.}\label{fig:cenarios}
-\end{figure}
-\escrever{\begin{enumerate}\item Porque se usam intervalos e não probabilidades (guião, secção 11).
-\item O que muda entre cenários: só os dados incertos. A aeronave, a missão e a potência são as mesmas.
-\item Só a SAF cumpre no adverso.
-\item Das 64 combinações dos extremos falha uma, por 40~kg: junta tudo no pior valor e o motor mais pesado da classe.
-\item Os efeitos somam-se: interações de 0,2~\% na SAF.
-\end{enumerate}}
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.49\textwidth}\centering
+\includegraphics[width=\linewidth]{folga_cenarios}
+\captionof{figure}{Folga de massa em cada cenário.}\label{fig:cenarios}
+\end{minipage}
+\end{table}
+
+As três arquiteturas cumprem nos cenários favorável e central, mas \textbf{só a SAF cumpre no adverso} (quadro~\ref{tab:cenarios} e figura~\ref{fig:cenarios}). O \LHd{} é o que mais varia: tem a maior folga no favorável e a menor no adverso, em que ultrapassa também o MTOM. A razão é o tanque, cuja massa cresce com o \Hd{} necessário e com a redução do índice.
+
+Foram ainda testadas todas as combinações dos extremos, já com os motores mais leve e mais pesado da classe. A SAF não cumpre em 1 de 64, por 40~kg: a que junta todos os dados no pior valor. O \LHd{} não cumpre em 15 de 128, e o pior caso excede o limite em 537~kg. As interações explicam apenas 0,2~\% da variação da folga na SAF e 1,2~\% no \LHd{}. Os efeitos somam-se, o que valida a análise de um dado de cada vez.
+
 \subsection{Valores críticos}
-\escrever{\begin{enumerate}\item SAF, no adverso: +25~\% de massa específica do motor, +38~\% de consumo ou eficiência da hélice de 0,641.
-\item \LHd{}, no adverso: índice do tanque de 0,304.
-\item Que valores destes são plausíveis e quais não.
-\end{enumerate}}
+No cenário adverso, a SAF deixaria de cumprir com mais 38~\% de consumo ou com uma eficiência da hélice inferior a 0,641. Ambos estão fora dos intervalos publicados (+13~\% e 0,78). O limite para a massa específica do motor, de +25~\%, é plausível: o GE H85, do L~410~NG, excede a adotada em 30~\% \cite{p36}. É este o principal risco da SAF (R-01), e obriga a selecionar um motor até cerca de 0,306~kg/kW.
+
+O \LHd{} só cumpriria com um índice do tanque de pelo menos 0,304. O valor está no intervalo previsto para 2040, mas acima dos tanques atuais, de 0,15 a 0,20 \cite{p20}.
+
+O aumento médio de 19~\% da massa vazia (secção~\ref{sec:margem}) é coberto no caso central, até ao MTOM. No adverso, a massa vazia só poderia aumentar 8,6~\% até ao limite com margem, ou 14~\% até ao MTOM (R-02).

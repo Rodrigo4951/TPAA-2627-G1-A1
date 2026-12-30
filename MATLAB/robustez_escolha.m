@@ -49,5 +49,15 @@ end
 fprintf('\nConsumo em cruzeiro com cada motor à carga pedida (g/kWh), B.ii\n');
 disp(array2table(round(c,1), 'VariableNames', "OPR " + R.B.OPR, 'RowNames', R.B.TIT + " K"));
 fprintf('Melhor ponto: %.0f K e OPR %.0f, com %.1f g/kWh. Sem arrefecimento: +%.1f %%.\n', R.B.TIT(i), R.B.OPR(j), cm, 100*(cA/cm-1));
+
+%% A escolha da TIT e do OPR muda com a composição real dos gases? (mesmo ar e mesma eficiência em cada ponto)
+B = R.B.Bii;  y = zeros(size(B.TIT));
+for i = 1:numel(y)
+    e = entradas_ciclo(d0, M, "cruzeiro");  e.TIT = B.TIT(i);  e.OPR = B.OPR(i);  e.npc = B.npc(i);
+    y(i) = ciclo_cp_variavel(e, "SAF", @(T3) B.zeta(i)).c;
+end
+[ym, k] = min(y);  p = R.B.base20;
+fprintf('\nGases reais: melhor ponto a %.0f K e OPR %.0f, com %.1f g/kWh. Ponto do projeto: %.1f g/kWh (%+.1f %%).\n', B.TIT(k), B.OPR(k), ym, y(p), 100*(y(p)/ym-1));
+fprintf('Diferença entre o ciclo adotado e o dos gases reais nas %d combinações: %.1f a %.1f %%.\n', numel(y), 100*min(B.c./y-1), 100*max(B.c./y-1));
 if nargout == 0, clear T, end
 end

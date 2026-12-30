@@ -1,23 +1,31 @@
 \section{Risco, maturidade e condições de revisão}\label{sec:risco}
-\orientacao{\textbf{Critério do guião:} o mesmo da secção~\ref{sec:decisao}. São precisos pelo menos cinco riscos com causa, consequência, probabilidade, severidade, mitigação e informação em falta (guião, secção 12). \textbf{Espaço:} 1 página; cerca de 450 palavras. \textbf{Evidência:} folhas 7.1 e 7.2; PC7, secções 6 e 8. O registo completo fica no anexo~\ref{an:riscos}.}
-\begin{table}[htb]\centering\small
+\subsection{Riscos}
+Foram identificados 14 riscos, com causa, consequência, mitigação e evidência necessária (anexo~\ref{an:riscos}). A probabilidade é qualitativa e resulta da comparação do pior valor documentado com o limiar do projeto: é média quando o ultrapassa e alta quando a condição já se verifica. O quadro~\ref{tab:riscos} apresenta os prioritários.
+\begin{table}[htb]\centering\small\setlength{\tabcolsep}{4.5pt}
 \caption{Riscos prioritários da solução recomendada.}\label{tab:riscos}
-\begin{tabularx}{\textwidth}{@{}lYllY@{}}
+\begin{tabularx}{\textwidth}{@{}lYlllY@{}}
 \toprule
-\textbf{ID}&\textbf{Risco}&\textbf{Prob.}&\textbf{Sever.}&\textbf{Mitigação}\\\midrule
-R-01&Motor mais pesado do que o adotado&Média&Alta&Selecionar um motor até +25~\% de massa específica\\
-R-02&Crescimento da massa vazia&Média&Alta&Controlo de massa em cada fase e margem de projeto\\
-R-03&SAF a 100~\% não aprovada em 2040&Alta&Média&Operar com a mistura aprovada\\
-R-04&Disponibilidade e custo da SAF&Alta&Média&Contratos de longo prazo e operação com mistura\\
-R-05&Temperatura local da pá superior à média&Baixa&Alta&Mais ar de arrefecimento ou TIT inferior\\
-R-06&Potência insuficiente com um motor inoperativo&Média&Média&Limitar o peso à descolagem em dia quente \cite{p8}\\\bottomrule
+\textbf{ID}&\textbf{Risco}&\textbf{Pior valor; limiar}&\textbf{Prob.}&\textbf{Sever.}&\textbf{Mitigação}\\\midrule
+R-01&Motor mais pesado&+30~\%; +25~\%&Média&Alta&Motor até 0,306 kg/kW\\
+R-02&Aumento da massa vazia&+19~\%; +8,6~\%&Média&Alta&Controlo de massa por fase\\
+R-03&SAF a 100~\% não aprovada&50~\%; 100~\%&Alta&Média&Operar com mistura\\
+R-04&Oferta e custo da SAF&34~\%; 100~\%&Alta&Média&Contratos de longo prazo\\
+R-05&Pontos quentes na pá&0,145; 0,167 (perfil)&Baixa&Alta&Mais ar ou TIT inferior\\
+R-06&Um motor inoperativo&$-$8,5~\%; 0 (folga)&Média&Média&Limitar o peso\\\bottomrule
 \end{tabularx}\end{table}
+
+O risco mais grave é o R-01, porque o limiar é ultrapassado por um motor certificado da classe, o GE H85 \cite{p36}. Com o R-02 \cite{p81}, ameaça o limite de massa e, portanto, a viabilidade da aeronave, em qualquer das arquiteturas com turbina. Os riscos R-03 e R-04 são próprios da SAF e afetam apenas o objetivo de \COd{}. A norma permite hoje misturas até 50~\% \cite{p18}, e a quota europeia para 2040 é de 34~\% \cite{p100}. Sem aprovação ou oferta suficiente, a aeronave opera com mistura, sem efeito relevante na massa e no volume. O R-06 é uma limitação de operação: no cenário adverso, a 35~\textdegree C e com um motor inoperativo, seria necessário reduzir 97~kg à descolagem, uma limitação prevista na norma \cite{p8}.
+
 \subsection{Maturidade}
-\escrever{\begin{enumerate}\item Classificar cada tecnologia: disponível, demonstrada, em desenvolvimento ou plausível para 2040 (guião, secção 5).
-\item Separar o demonstrado da meta: SAF a 100~\% voou em 2022 \cite{p24}; o \LHd{} para turbina está em TRL 4 \cite{p25}.
-\end{enumerate}}
+A SAF está \textbf{disponível} em misturas até 50~\% e foi \textbf{demonstrada} em voo a 100~\%, em 2022 \cite{p24}, embora não esteja aprovada. As pás com furos retos estão em serviço, com TIT de 1528~K \cite{p40}; a deste projeto existe apenas como modelo numérico. A turbina a \LHd{} e a propulsão híbrida estão \textbf{em desenvolvimento}. Da primeira, foi ensaiado em laboratório o sistema de alimentação \cite{p25}; da segunda, foi iniciado em 2026 um ensaio em terra \cite{p28}. O índice do tanque de 0,35 e a bateria de 400~Wh/kg são hipóteses para 2040, e não desempenho demonstrado. A SAF não depende, assim, de nova tecnologia para cumprir a massa, mas apenas de aprovação e de oferta para atingir a redução de \COd{} prevista.
+
+A segurança, a manutenção e a operação foram comparadas qualitativamente e não entram na matriz. A SAF mantém os procedimentos e, até 50~\% de mistura, a infraestrutura atuais \cite{p24}. O \LHd{} exige abastecimento próprio em cada aeroporto e inspeção de sistemas criogénicos \cite{p19}. A híbrida acrescenta alta tensão e a substituição da bateria, cerca de uma vez por ano \cite{p89}.
+
+A vida útil da aeronave não foi definida, porque o guião não a especifica. Um critério de durabilidade com 10~\% do peso, mesmo atribuindo ao \LHd{} a nota máxima, igual à da SAF, não altera a ordenação da matriz (0,930, face a 0,901).
+
 \subsection{Condição quantitativa de revisão}
-\escrever{\begin{enumerate}\item Que valor de um parâmetro crítico mudaria a decisão, e quem o pode confirmar.
-\item O limite de operação: no adverso, a 35~\textdegree C e com um motor inoperativo, seria preciso reduzir 97~kg.
-\item Remeter para os anexos~\ref{an:riscos} e~\ref{an:limitacoes}.
-\end{enumerate}}
+A recomendação da SAF deve ser revista se, no cenário adverso, a massa específica do motor exceder a adotada em 25~\%, o consumo em 38~\%, ou a eficiência da hélice for inferior a 0,641. O \LHd{} passaria a ser recomendado se ocorressem duas condições em simultâneo:
+\begin{itemize}
+\item \textbf{cumprir no cenário adverso}, com um índice do tanque de pelo menos 0,304 ou com um motor também de 2040;
+\item \textbf{ter a maior pontuação}, com um TRL superior a 4,9 ou um peso do \COd{} superior a 14~\%.
+\end{itemize}

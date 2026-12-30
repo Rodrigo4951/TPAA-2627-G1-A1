@@ -561,7 +561,7 @@
 "T||W",
 "T||Cálculo",
 "T||P_inst,mín = máx. dos segmentos",
-"T||Fixada pela descolagem. É potência no veio da hélice; a conversão para potência do gás é do PC4. Verificada nas linhas 82 a 89",
+"T||Fixada pela descolagem. É potência no veio da hélice; a conversão para potência do gás é da PC4. Verificada nas linhas 82 a 89",
 "V||",
 "V||"
 ],
@@ -1602,7 +1602,7 @@
 ],
 [
 "T||Um PSFC por fase: cruzeiro do PT6A-67D, com a proporção entre fases do PW123",
-"T||Screening; o consumo do motor é calculado no PC4",
+"T||Valores publicados: o ciclo da PC4 só compara opções",
 "T||Cai et al. [3]; Lammen et al. [4]"
 ],
 [
@@ -1913,7 +1913,7 @@
 "C|#,##0|PC2!F34",
 "C|#,##0|PC2!G34",
 "C|0.0|PC2!H34",
-"T||Sem valor na tabela: adota-se o de cruzeiro"
+"T||Sem valor na fonte: adota-se o de cruzeiro. Efeito na secção 14"
 ],
 [
 "T||Total perfil + reserva",
@@ -2118,7 +2118,7 @@
 "T||Cumpre",
 "T||Cumpre",
 "T||PC1",
-"T||Todas dimensionadas para a potência e a energia do PC1"
+"T||Todas dimensionadas para a potência e a energia da PC1"
 ],
 [
 "T||R3.1 Massa",
@@ -3019,7 +3019,7 @@
 ],
 [
 "T||Leitura",
-"E||PC2!B174§junta(\"A soma é mínima com \",v(\"PC2!B173\"),\" mm (\",fixo(minimo(v(\"PC2!D165:D170\")),0),\" kg): menor espessura aumenta a perda de H₂ e maior espessura aumenta a massa. Adota-se \",v(\"PC2!B101\"),\" mm. Em voo todas são adequadas, porque o consumo mínimo do motor é \",fixo(v(\"PC2!B141\"),0),\" kg/h. \",\"Os 250 mm de Tzoumakis destinam-se a uma pilha de combustível, com um consumo de apenas 3,5 kg/h\")",
+"E||PC2!B174§junta(\"A soma é mínima com \",v(\"PC2!B173\"),\" mm (\",fixo(minimo(v(\"PC2!D165:D170\")),0),\" kg): menor espessura aumenta a perda de H₂ e maior espessura aumenta a massa. Adota-se \",v(\"PC2!B101\"),\" mm. Em voo todas são adequadas, porque o consumo mínimo do motor é \",fixo(v(\"PC2!B141\"),0),\" kg/h. \",\"Os 250 mm de Tzoumakis destinam-se a uma pilha de combustível, com um consumo de apenas 3,5 kg/h\",\". Admite-se o tanque atestado antes da partida. Sem esse atesto, seriam precisos mais \",fixo(v(\"PC2!G145\"),0),\" kg de H₂ (\",fixo(v(\"PC2!G145\")./v(\"PC2!B15\"),0),\" kg com o tanque) e o volume no adverso subiria para \",fixo(pi_().*(((v(\"PC6!D26\")+v(\"PC2!G145\"))./v(\"PC2!B14\")./v(\"PC2!B98\")./(pi_().*(v(\"PC2!B99\")./4+1./6))).^(1./3)+2.*(v(\"PC2!B100\")+v(\"PC2!B101\")+v(\"PC2!B102\"))./1000).^2./4.*v(\"PC2!B99\").*((v(\"PC6!D26\")+v(\"PC2!G145\"))./v(\"PC2!B14\")./v(\"PC2!B98\")./(pi_().*(v(\"PC2!B99\")./4+1./6))).^(1./3)+pi_().*(((v(\"PC6!D26\")+v(\"PC2!G145\"))./v(\"PC2!B14\")./v(\"PC2!B98\")./(pi_().*(v(\"PC2!B99\")./4+1./6))).^(1./3)+2.*(v(\"PC2!B100\")+v(\"PC2!B101\")+v(\"PC2!B102\"))./1000).^3./6,1),\" m³\")",
 "V||",
 "V||",
 "V||",
@@ -3127,6 +3127,83 @@
 [
 "T||Leitura",
 "E||PC2!B186§junta(\"De 1 atm para \",fixo(v(\"PC2!B183\"),2),\" bar o líquido dilata \",fixo(100.*(v(\"PC2!C178\")./v(\"PC2!B184\")-1),0),\"%, mais do que os \",fixo(100.*(1-v(\"PC2!B98\")),0),\"% de espaço livre. Com a densidade a 1 atm o tanque enchia por completo. Fonte: NIST Chemistry WebBook [39], para-H₂ saturado. Verificado com o Cantera (H₂ normal): diferença abaixo de 0,1%\")",
+"V||",
+"V||",
+"V||",
+"V||",
+"V||",
+"V||"
+]
+]
+},
+{
+"folha": "PC2",
+"titulo": "14. Reserva e descida: consumo com o motor a baixa potência",
+"gama": "A189:H195",
+"linhas": [
+[
+"T||Fase",
+"T||Potência / instalada",
+"T||Equivalente no PW123 (kW)",
+"T||Caudal interpolado (kg/h)",
+"T||Consumo específico / cruzeiro",
+"T||Combustível estimado (kg)",
+"T||Combustível adotado (kg)",
+"T||Diferença (kg)"
+],
+[
+"E||PC2!A190§v(\"PC2!A34\")",
+"C|0.00|PC2!B190",
+"C|0|PC2!C190",
+"C|0|PC2!D190",
+"C|0.00|PC2!E190",
+"C|0.0|PC2!F190",
+"C|0.0|PC2!G190",
+"C|0.0|PC2!H190"
+],
+[
+"E||PC2!A191§v(\"PC2!A33\")",
+"C|0.00|PC2!B191",
+"C|0|PC2!C191",
+"C|0|PC2!D191",
+"C|0.00|PC2!E191",
+"C|0.0|PC2!F191",
+"C|0.0|PC2!G191",
+"C|0.0|PC2!H191"
+],
+[
+"T||Soma",
+"V||",
+"V||",
+"V||",
+"V||",
+"C|0.0|PC2!F192",
+"C|0.0|PC2!G192",
+"C|0.0|PC2!H192"
+],
+[
+"T||PW123 em táxi: potência (kW) e caudal (kg/h)",
+"T||100",
+"T||86",
+"T||Lammen et al. [4], tabela 4: um motor, ao nível do mar",
+"V||",
+"V||",
+"V||",
+"V||"
+],
+[
+"T||PW123 na descolagem: potência (kW) e caudal (kg/h)",
+"T||1775",
+"T||507",
+"T||Interpolação linear do caudal entre os dois pontos publicados",
+"V||",
+"V||",
+"V||",
+"V||"
+],
+[
+"T||Leitura",
+"E||PC2!B195§junta(\"A fonte não dá consumo para a reserva: adota-se o de cruzeiro. Com o motor a baixa potência, a reserva gastaria mais \",fixo(v(\"PC2!H190\"),0),\" kg e a descida menos \",fixo(-v(\"PC2!H191\"),0),\" kg. A diferença é de \",fixo(v(\"PC2!H192\"),0),\" kg, \",fixo(100.*v(\"PC2!H192\")./v(\"PC2!E35\"),1),\" % do combustível, inferior aos \",fixo((v(\"PC6!D11\")-1).*(v(\"PC2!E35\")-v(\"PC2!E32\")),0),\" kg que o cenário adverso acrescenta a estas fases. A massa do projeto não se altera\")",
 "V||",
 "V||",
 "V||",
@@ -14115,7 +14192,7 @@
 [
 "T||Consumo em cruzeiro, SAF",
 "T||g/kWh",
-"T||Gases reais: coeficientes da NASA (McBride et al. [74]) e composição da combustão da SAF. O ciclo adotado fica ligeiramente abaixo: é otimista",
+"T||Gases reais: coeficientes da NASA (McBride et al. [74]) e composição da combustão da SAF. O ciclo adotado fica ligeiramente abaixo: é otimista. A escolha da TIT e do OPR mantém-se com gases reais: o mínimo continua a 1350 K e OPR 25 e o ponto adotado fica 2,2 % acima (robustez_escolha.m)",
 "C|0.0|PC4!Q127",
 "C|0.0|PC4!R127",
 "C|0.0%|PC4!S127"
@@ -14327,7 +14404,7 @@
 [
 "T||Motor (kW no veio)",
 "T||Descolagem, com a potência específica do Beechcraft 1900D",
-"T||PC1, linhas 85 a 89 e 117 a 119. A menor folga é a do topo da subida: 1 % com a exigência do projeto (1055 ft/min) e 41 % com os 300 ft/min habituais. Segue-se a da subida com um motor inoperativo",
+"T||PC1, linhas 85 a 89 e 117 a 119. A menor folga é a da subida com um motor inoperativo, a 35 °C e no MTOM: 1,3 %. No topo da subida é de 21 % com a exigência do projeto (1055 ft/min) e de 69 % com os 300 ft/min habituais",
 "C|0|PC4!Q162",
 "C|0.0%|PC4!R162"
 ],
@@ -14376,7 +14453,7 @@
 [
 "T||Potência no veio / disponível",
 "T||-",
-"T||Q151. A 100 % é o topo da subida; em cruzeiro o piloto reduz. Motores publicados: 78 a 87 % (quadro seguinte)",
+"T||Q151. 100 %: potência máxima do ciclo a 4500 m, sem a reserva de potência do PT6A-67D (PC1, linha 69). Motores publicados: 78 a 87 % (quadro seguinte)",
 "C|0.0%|PC4!Q170",
 "C|0.0%|PC4!R170"
 ],
@@ -17729,7 +17806,7 @@
 "T||Potência disponível em altitude",
 "C|General|PC5!B78",
 "V||",
-"T||PC1, linhas 85 e 86: cruzeiro e topo da subida a 4500 m, com a fração de potência do ciclo (PC4)"
+"T||PC1, linhas 85 e 86: cruzeiro e topo da subida a 4500 m, com a fração de potência da linha 69 (ciclo da PC4 e reserva do PT6A-67D)"
 ],
 [
 "T||Combustível não utilizável",
@@ -19258,7 +19335,7 @@
 "V||",
 "V||",
 "V||",
-"E||PC6!E230§junta(\"Com o TRL atual, a SAF é selecionada em \",soma(v(\"PC6!B226:B229\")),\" de 512 casos\",se(soma(v(\"PC6!B226:B229\"))<512,\" (nos restantes não cumpre a massa)\",\"\"),\". No caso mais desfavorável (CO₂ máximo na SAF e mínimo no LH₂), a diferença é de \",fixo(minimo(v(\"PC6!D226:D229\")),4),\" pontos. \",\"Com mais um nível de TRL do LH₂, a SAF é selecionada em \",soma(v(\"PC6!C226:C229\")),\": a maturidade é o fator determinante. Parâmetros: os 7 da secção 14, mais o CO₂e e o TRL. Pesos na PC7, secção 9\")"
+"E||PC6!E230§junta(\"Com o TRL atual, a SAF é selecionada em \",soma(v(\"PC6!B226:B229\")),\" de 512 casos\",se(soma(v(\"PC6!B226:B229\"))<512,junta(\". Nos restantes, em \",4.*conta(v(\"PC6_fatorial!J5:J132\"),\"<0\"),\" não cumpre a massa e em \",(512-soma(v(\"PC6!B226:B229\"))-4.*conta(v(\"PC6_fatorial!J5:J132\"),\"<0\")),\" o LH₂ obtém uma pontuação superior\"),\"\"),\". No caso mais desfavorável (CO₂ máximo na SAF e mínimo no LH₂), a diferença é de \",fixo(minimo(v(\"PC6!D226:D229\")),4),\" pontos. \",\"Com mais um nível de TRL do LH₂, a SAF é selecionada em \",soma(v(\"PC6!C226:C229\")),\": a maturidade é o fator determinante. Parâmetros: os 7 da secção 14, mais o CO₂e e o TRL. Pesos na PC7, secção 9\")"
 ]
 ]
 },
@@ -24561,7 +24638,7 @@
 "T||Modelo 0D para comparar opções. Não é utilizado no balanço de massa",
 "C|General|PC7_limites!E7",
 "C|General|PC7_limites!F7",
-"T||Maior desvio do consumo face a três motores reais",
+"T||Maior desvio do consumo face aos motores reais analisados",
 "C|0.0%|PC7_limites!H7",
 "C|0.0%|PC7_limites!I7",
 "C|General|PC7_limites!J7",
@@ -24621,7 +24698,7 @@
 [
 "T||L-07",
 "T||PC2",
-"T||Consumo fora do cruzeiro estimado pela proporção entre fases do PW123",
+"T||Consumo fora do cruzeiro estimado pela proporção entre fases do PW123; na reserva, adotado o de cruzeiro",
 "T||Só está publicado o consumo do PT6A-67D em cruzeiro, obtido por um modelo calibrado com o Beechcraft 1900D",
 "C|General|PC7_limites!E11",
 "C|General|PC7_limites!F11",
@@ -24629,9 +24706,9 @@
 "C|0.0%|PC7_limites!H11",
 "C|0.0%|PC7_limites!I11",
 "C|General|PC7_limites!J11",
-"T||Sem alteração: a mesma proporção é aplicada às três arquiteturas com turbina",
+"E||PC7_limites!K11§junta(\"Sem alteração: aplica-se às três arquiteturas com turbina. Com o motor a baixa potência, a reserva gastaria mais \",fixo(v(\"PC2!H190\"),0),\" kg e a descida menos \",fixo(-v(\"PC2!H191\"),0),\" kg\")",
 "T||Mapa de consumo do motor por regime",
-"T||Lammen et al. [4]. Acréscimo igual ao máximo publicado em cruzeiro (Pham et al. [82])",
+"T||PC2, secção 14. Lammen et al. [4]. Acréscimo igual ao máximo publicado em cruzeiro (Pham et al. [82])",
 "T||Incerteza: consumo específico na PC6"
 ],
 [
@@ -24853,7 +24930,7 @@
 "C|0.0%|PC7_limites!H25",
 "C|0.0%|PC7_limites!I25",
 "C|General|PC7_limites!J25",
-"T||Sem alteração: a massa e o combustível utilizam o consumo real do PT6A-67D",
+"T||Sem alteração: a massa e o combustível utilizam o consumo real do PT6A-67D. A escolha da TIT e do OPR mantém-se com gases reais",
 "T||Utilizar o ciclo com a composição real dos gases (ciclo_cp_variavel.m)",
 "T||PC4, linhas 125 a 130",
 "T||Efeito estimado: ciclo com a composição real dos gases"
@@ -24934,7 +25011,7 @@
 ],
 [
 "T||Trabalho prioritário",
-"T||Análise 2D da pá com tensões e fluência; polar de descolagem da aeronave"
+"T||Por ordem: massa e consumo do motor garantidos pelo fabricante (R-01); polar de descolagem e mapa da hélice (L-02); análise da pá com tensões e fluência (L-01)"
 ]
 ]
 },
@@ -24964,220 +25041,228 @@
 ],
 "textos": [
 {
-"k": "PC1!C13",
-"x": "min"
-},
-{
-"k": "PC7_riscos!K7",
-"x": "Operar com a mistura aprovada; vedantes compatíveis com 100 % de SAF"
-},
-{
-"k": "PC1!C21",
+"k": "PC1!C41",
 "x": "-"
-},
-{
-"k": "PC1!C6",
-"x": "-"
-},
-{
-"k": "PC7_riscos!K5",
-"x": "Selecionar um motor até ao limiar indicado; controlo de massa por fase"
-},
-{
-"k": "PC1!C45",
-"x": "W"
-},
-{
-"k": "PC1!C28",
-"x": "min"
-},
-{
-"k": "PC1!C51",
-"x": "W"
-},
-{
-"k": "PC4!O196",
-"x": 1734
-},
-{
-"k": "PC6!A124",
-"x": "SAF. PT6A-67D com a projeção 2035+"
-},
-{
-"k": "PC7_riscos!C8",
-"x": "Produção inferior a 1 % do consumo e custo duas a três vezes superior ao do combustível convencional (aula de 22/10, diapositivos 10 e 26)"
-},
-{
-"k": "PC7_riscos!L7",
-"x": "Revisão da norma e ensaios de compatibilidade de vedantes"
-},
-{
-"k": "PC1!C16",
-"x": "kPa"
-},
-{
-"k": "PC7_riscos!B8",
-"x": "Disponibilidade e custo da SAF"
-},
-{
-"k": "PC1!C30",
-"x": "min"
-},
-{
-"k": "PC1!C15",
-"x": "K"
-},
-{
-"k": "PC6!A121",
-"x": "SAF. Base do projeto: PT6A-67D"
-},
-{
-"k": "PC7_riscos!B7",
-"x": "SAF a 100 % não aprovada em 2040"
-},
-{
-"k": "PC1!C46",
-"x": "s"
-},
-{
-"k": "PC1!C58",
-"x": "W"
-},
-{
-"k": "PC7_riscos!K6",
-"x": "Controlo de massa em todas as fases (acréscimo de cerca de 5 % por fase, com controlo forte); margem de projeto de 3 % do MTOM"
-},
-{
-"k": "PC7_riscos!L8",
-"x": "Capacidade de produção e preço previstos para 2040"
-},
-{
-"k": "PC7_riscos!C9",
-"x": "Perfil de temperatura não uniforme à saída da câmara de combustão. O modelo calcula uma temperatura média por pá"
-},
-{
-"k": "PC1!C24",
-"x": "min"
-},
-{
-"k": "PC1!C34",
-"x": "kg"
-},
-{
-"k": "PC7_riscos!L9",
-"x": "Análise térmica 2D ou 3D da pá e ensaio da câmara de combustão"
-},
-{
-"k": "PC7_riscos!L5",
-"x": "Massa seca e massa instalada do motor, garantidas pelo fabricante"
-},
-{
-"k": "PC1!C49",
-"x": "W"
-},
-{
-"k": "PC1!C38",
-"x": "m/s"
-},
-{
-"k": "PC1!C47",
-"x": "W"
-},
-{
-"k": "PC1!C42",
-"x": "-"
-},
-{
-"k": "PC7_riscos!C5",
-"x": "Motor da classe mais pesado do que o PT6A-67D. Dos cinco motores certificados analisados, só o GE H85 ultrapassa o limiar (PC6, secção 10)"
-},
-{
-"k": "PC7_riscos!B5",
-"x": "Massa específica do motor superior à adotada"
-},
-{
-"k": "PC7_riscos!K9",
-"x": "Aumentar o ar de arrefecimento ou reduzir a TIT; liga com limite de 1323 K"
-},
-{
-"k": "PC7_riscos!L6",
-"x": "Balanço de massa por componente"
-},
-{
-"k": "PC1!C59",
-"x": "MJ"
 },
 {
 "k": "PC1!C50",
 "x": "W"
 },
 {
-"k": "PC1!C44",
+"k": "PC1!C51",
 "x": "W"
 },
 {
-"k": "PC1!C41",
-"x": "-"
-},
-{
-"k": "PC7_riscos!C7",
-"x": "A norma permite misturas até 50 % e exige um teor mínimo de aromáticos de 8 %. O HEFA não contém aromáticos, com efeito nos vedantes de nitrilo"
-},
-{
-"k": "PC6!A123",
-"x": "SAF. PT6A-67D com perdas de instalação"
-},
-{
-"k": "PC7_riscos!D8",
-"x": "Objetivo de CO₂: utilização parcial de SAF. Sem efeito na massa e no volume"
-},
-{
-"k": "PC7_riscos!C6",
-"x": "Estimativa de massa em fase conceptual. O acréscimo médio publicado em quatro projetos, até à entrada em serviço, é 19 %"
-},
-{
-"k": "PC1!C43",
-"x": "N"
-},
-{
-"k": "PC7_riscos!K8",
-"x": "Contratos de fornecimento de longo prazo; operação com mistura"
-},
-{
-"k": "PC1!C26",
-"x": "min"
+"k": "PC7_riscos!C9",
+"x": "Perfil de temperatura não uniforme à saída da câmara de combustão. O modelo calcula uma temperatura média por pá"
 },
 {
 "k": "PC6!A122",
 "x": "SAF. CT7-5A2, versão atual"
 },
 {
-"k": "PC7_riscos!D9",
-"x": "R4.1: metal acima de 1200 K, com redução da vida da pá"
-},
-{
-"k": "PC7_riscos!D5",
-"x": "R3.1: a SAF deixa de cumprir o limite de massa no cenário adverso"
-},
-{
-"k": "PC7_riscos!B6",
-"x": "Crescimento da massa vazia durante o projeto"
+"k": "PC1!C34",
+"x": "kg"
 },
 {
 "k": "PC1!C33",
 "x": "kg"
 },
 {
-"k": "PC7_riscos!B9",
-"x": "Temperatura local da pá superior à temperatura média calculada"
+"k": "PC7_riscos!K5",
+"x": "Selecionar um motor até ao limiar indicado; controlo de massa por fase"
+},
+{
+"k": "PC1!C43",
+"x": "N"
+},
+{
+"k": "PC7_riscos!L5",
+"x": "Massa seca e massa instalada do motor, garantidas pelo fabricante"
+},
+{
+"k": "PC7_riscos!K7",
+"x": "Operar com a mistura aprovada; vedantes compatíveis com 100 % de SAF"
+},
+{
+"k": "PC7_riscos!C6",
+"x": "Estimativa de massa em fase conceptual. O acréscimo médio publicado em quatro projetos, até à entrada em serviço, é 19 %"
+},
+{
+"k": "PC7_riscos!C7",
+"x": "A norma permite misturas até 50 % e exige um teor mínimo de aromáticos de 8 %. O HEFA não contém aromáticos, com efeito nos vedantes de nitrilo"
+},
+{
+"k": "PC1!C44",
+"x": "W"
+},
+{
+"k": "PC1!C58",
+"x": "W"
+},
+{
+"k": "PC1!C6",
+"x": "-"
+},
+{
+"k": "PC1!C15",
+"x": "K"
+},
+{
+"k": "PC1!C38",
+"x": "m/s"
+},
+{
+"k": "PC7_riscos!B6",
+"x": "Crescimento da massa vazia durante o projeto"
+},
+{
+"k": "PC6!A123",
+"x": "SAF. PT6A-67D com perdas de instalação"
+},
+{
+"k": "PC7_riscos!K9",
+"x": "Aumentar o ar de arrefecimento ou reduzir a TIT; liga com limite de 1323 K"
+},
+{
+"k": "PC7_riscos!B7",
+"x": "SAF a 100 % não aprovada em 2040"
+},
+{
+"k": "PC7_riscos!D9",
+"x": "R4.1: metal acima de 1200 K, com redução da vida da pá"
+},
+{
+"k": "PC7_riscos!D7",
+"x": "Objetivo de CO₂: operação limitada a misturas. Sem efeito na massa e no volume"
+},
+{
+"k": "PC7_riscos!L6",
+"x": "Balanço de massa por componente"
+},
+{
+"k": "PC1!C45",
+"x": "W"
+},
+{
+"k": "PC1!C24",
+"x": "min"
+},
+{
+"k": "PC2!A33",
+"x": "Descida"
+},
+{
+"k": "PC1!C26",
+"x": "min"
+},
+{
+"k": "PC1!C30",
+"x": "min"
+},
+{
+"k": "PC7_riscos!D8",
+"x": "Objetivo de CO₂: utilização parcial de SAF. Sem efeito na massa e no volume"
 },
 {
 "k": "PC1!C48",
 "x": "W"
 },
 {
-"k": "PC7_riscos!D7",
-"x": "Objetivo de CO₂: operação limitada a misturas. Sem efeito na massa e no volume"
+"k": "PC7_riscos!D5",
+"x": "R3.1: a SAF deixa de cumprir o limite de massa no cenário adverso"
+},
+{
+"k": "PC4!O196",
+"x": 1734
+},
+{
+"k": "PC7_riscos!C5",
+"x": "Motor da classe mais pesado do que o PT6A-67D. Dos cinco motores certificados analisados, só o GE H85 ultrapassa o limiar (PC6, secção 10)"
+},
+{
+"k": "PC7_riscos!C8",
+"x": "Produção inferior a 1 % do consumo e custo duas a três vezes superior ao do combustível convencional (aula de 22/10, diapositivos 10 e 26)"
+},
+{
+"k": "PC7_riscos!B5",
+"x": "Massa específica do motor superior à adotada"
+},
+{
+"k": "PC1!C28",
+"x": "min"
+},
+{
+"k": "PC1!C16",
+"x": "kPa"
+},
+{
+"k": "PC7_riscos!K8",
+"x": "Contratos de fornecimento de longo prazo; operação com mistura"
+},
+{
+"k": "PC7_riscos!B9",
+"x": "Temperatura local da pá superior à temperatura média calculada"
+},
+{
+"k": "PC1!C42",
+"x": "-"
+},
+{
+"k": "PC2!A34",
+"x": "Reserva"
+},
+{
+"k": "PC7_riscos!L8",
+"x": "Capacidade de produção e preço previstos para 2040"
+},
+{
+"k": "PC7_riscos!L7",
+"x": "Revisão da norma e ensaios de compatibilidade de vedantes"
+},
+{
+"k": "PC1!C13",
+"x": "min"
+},
+{
+"k": "PC1!C46",
+"x": "s"
+},
+{
+"k": "PC1!C47",
+"x": "W"
+},
+{
+"k": "PC7_riscos!B8",
+"x": "Disponibilidade e custo da SAF"
+},
+{
+"k": "PC7_riscos!K6",
+"x": "Controlo de massa em todas as fases (acréscimo de cerca de 5 % por fase, com controlo forte); margem de projeto de 3 % do MTOM"
+},
+{
+"k": "PC6!A124",
+"x": "SAF. PT6A-67D com a projeção 2035+"
+},
+{
+"k": "PC1!C59",
+"x": "MJ"
+},
+{
+"k": "PC7_riscos!L9",
+"x": "Análise térmica 2D ou 3D da pá e ensaio da câmara de combustão"
+},
+{
+"k": "PC1!C49",
+"x": "W"
+},
+{
+"k": "PC6!A121",
+"x": "SAF. Base do projeto: PT6A-67D"
+},
+{
+"k": "PC1!C21",
+"x": "-"
 }
 ]
 }
