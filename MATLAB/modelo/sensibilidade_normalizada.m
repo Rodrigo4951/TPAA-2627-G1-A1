@@ -9,7 +9,7 @@ f = {@(x) ti + cb*(m.CD0*x + m.k*M.CL^2)/M.CD                  % mesma relação
      @(x) ti*x + cb
      @(x) ti + cb*x
      @(x) ti + cb/x};
-N.massa_nome = ["C_D0" "k (polar)" "Eficiência da hélice" "Massa específica do motor" "Consumo específico" "PCI do SAF"];
+N.massa_nome = ["C_D0" "k (polar)" "Eficiência da hélice" "Massa específica do motor" "Consumo específico" "PCI da SAF"];
 for i = 1:6, N.massa(i,1:2) = arrayfun(@(p) (f{i}(1+p) - f{i}(1-p))/(2*p*y0), h); end
 c = R.S.X(41:68,22);  c0 = R.S.X(1,22);                          % g/kWh, ciclo repetido com cada dado alterado
 N.ciclo_nome = ["TIT" "OPR" "ηpc" "ηpt" "ΔP" "PCI" "ζ"];

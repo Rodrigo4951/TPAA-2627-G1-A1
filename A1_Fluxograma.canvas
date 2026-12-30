@@ -747,7 +747,7 @@
   {
    "id": "n074",
    "type": "text",
-   "text": "## 7.6 Riscos prioritários\n14 riscos registados (folha 7.1), ordenados por relevância. Os cinco primeiros:\n\n| risco | valor desfavorável | limiar | mitigação |\n|---|---|---|---|\n| massa específica do motor | 1,30 | 1,25 | motor até ao limiar |\n| massa vazia | +19 % | +9 % | controlo de massa |\n| SAF a 100 % não aprovado | mistura de 50 % | 100 % | operar com mistura |\n| oferta e custo do SAF | quota de 34 % em 2040 | 100 % | contratos, mistura |\n| temperatura local da pá (RTDF) | 0,145 | 0,167 | mais ar ou TIT inferior |",
+   "text": "## 7.6 Riscos prioritários\n14 riscos registados (folha 7.1), ordenados por relevância. Os cinco primeiros:\n\n| risco | valor desfavorável | limiar | mitigação |\n|---|---|---|---|\n| massa específica do motor | 1,30 | 1,25 | motor até ao limiar |\n| massa vazia | +19 % | +9 % | controlo de massa |\n| SAF a 100 % não aprovada | mistura de 50 % | 100 % | operar com mistura |\n| oferta e custo da SAF | quota de 34 % em 2040 | 100 % | contratos, mistura |\n| temperatura local da pá (RTDF) | 0,145 | 0,167 | mais ar ou TIT inferior |",
    "x": 5458,
    "y": 3362,
    "width": 640,

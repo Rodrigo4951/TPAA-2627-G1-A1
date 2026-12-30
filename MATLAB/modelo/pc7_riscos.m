@@ -28,7 +28,7 @@ X = [K.f_m(3)          1 + U.crit.kgkW                          % massa específ
      0.34              1                                        % quota mínima de SAF em 2040
      p_max             p_lim                                    % perfil de temperatura do gás
      f16               0                                        % folga de potência, um motor inoperativo
-     W.co2_int(2,1)    W.co2_int(1,1)                           % CO₂e do SAF
+     W.co2_int(2,1)    W.co2_int(1,1)                           % CO₂e da SAF
      tbc.Tm            t.T_lim
      furos.Tm          t.T_lim
      K.f_c(3)          1 + U.crit.consumo                       % consumo específico

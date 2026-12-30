@@ -51,7 +51,7 @@ comum = @(j) [-K.d_aer([3 1]); [-(Pfat-1) (1-Pmin)]*eq(j); -fCD(K.CD0([3 1]), K.
 k2 = @(j) -fCD(K.CD0(2), K.k([3 1]))*me(j);
 U.oat_saf = [comum(1); -(K.f_c([3 1])-1)*A.comb(1); -A.comb(1)*(c.PCI/41-1), A.comb(1)*(1-c.PCI/44); k2(1)];
 U.oat_saf_nome = ["Massa da aeronave ±5 %" "Potência instalada" "C_D0 ±10 %" "kg/kW da turbina" ...
-                  "η da hélice" "Consumo específico" "PCI do SAF" "k 0,042 a 0,061"];
+                  "η da hélice" "Consumo específico" "PCI da SAF" "k 0,042 a 0,061"];
 U.oat_lh2 = [Hc(2)/K.ig(2) - Hc(2)./K.ig([3 1]); comum(2); -(K.f_c([3 1])-1)*H2t; k2(2)];
 U.oat_lh2_nome = ["Índice do tanque" U.oat_saf_nome(1:6) "k 0,042 a 0,061"];
 

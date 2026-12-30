@@ -1469,7 +1469,7 @@
 "T||Hélices, óleo, sistema de combustível, comandos, nacelas e pilares. O motor instalado tem 1,3 a 1,4 vezes a massa do motor seco (Raymer [16], tabela 15.2); a diferença corresponde às hélices e às nacelas"
 ],
 [
-"T||PCI do SAF (Q_R)",
+"T||PCI da SAF (Q_R)",
 "C|0|PC2!B11",
 "T||MJ/kg",
 "T||Screening",
@@ -1477,7 +1477,7 @@
 "T||Conservador: o HEFA puro tem cerca de 2 % mais energia por kg"
 ],
 [
-"T||Densidade do SAF",
+"T||Densidade da SAF",
 "C|0|PC2!B12",
 "T||kg/m³",
 "T||Referência",
@@ -12785,7 +12785,7 @@
 "V||"
 ],
 [
-"T||PCI do SAF (Q_R)",
+"T||PCI da SAF (Q_R)",
 "C|General|PC4!B5",
 "T||MJ/kg",
 "T||Screening",
@@ -12795,7 +12795,7 @@
 "T||PC2"
 ],
 [
-"T||Densidade do SAF",
+"T||Densidade da SAF",
 "C|General|PC4!B6",
 "T||kg/m³",
 "T||Referência",
@@ -14115,7 +14115,7 @@
 [
 "T||Consumo em cruzeiro, SAF",
 "T||g/kWh",
-"T||Gases reais: coeficientes da NASA (McBride et al. [74]) e composição da combustão do SAF. O ciclo adotado fica ligeiramente abaixo: é otimista",
+"T||Gases reais: coeficientes da NASA (McBride et al. [74]) e composição da combustão da SAF. O ciclo adotado fica ligeiramente abaixo: é otimista",
 "C|0.0|PC4!Q127",
 "C|0.0|PC4!R127",
 "C|0.0%|PC4!S127"
@@ -17325,7 +17325,7 @@
 "T||Não se aplica",
 "C|0.0000|PC5!C12",
 "T||kg/s",
-"T||P no veio × PSFC do SAF × PCI_SAF / PCI_H₂ × fator de energia (PC4, B17)"
+"T||P no veio × PSFC da SAF × PCI_SAF / PCI_H₂ × fator de energia (PC4, B17)"
 ],
 [
 "T||Variação de entalpia, 20 K (líquido) a 300 K (gás)",
@@ -17381,7 +17381,7 @@
 "C|0|PC5!B21",
 "C|0|PC5!C21",
 "T||kg",
-"T||PC2, fator 1,75. No SAF inclui tanques e sistema de combustível"
+"T||PC2, fator 1,75. Na SAF inclui tanques e sistema de combustível"
 ],
 [
 "T||Combustível (perfil + reserva)",
@@ -18176,7 +18176,7 @@
 "T||Secção 10; limiar na secção 3"
 ],
 [
-"T||PCI do SAF 41 a 44 MJ/kg",
+"T||PCI da SAF 41 a 44 MJ/kg",
 "C|\\+0;\\-0;0|PC6!B59",
 "C|\\+0;\\-0;0|PC6!C59",
 "C|0|PC6!D59",
@@ -18321,14 +18321,14 @@
 "T||Notas"
 ],
 [
-"T||Densidade do SAF 730 a 770 kg/m³",
+"T||Densidade da SAF 730 a 770 kg/m³",
 "C|0.00|PC6!B86",
 "C|0.00|PC6!C86",
 "C|0.00|PC6!D86",
 "T||HEFA puro, ASTM D7566 [18] (PC2). Afeta apenas o volume; limite 9 m³"
 ],
 [
-"T||PCI do SAF 41 a 44 MJ/kg",
+"T||PCI da SAF 41 a 44 MJ/kg",
 "C|0.00|PC6!B87",
 "C|0.00|PC6!C87",
 "C|0.00|PC6!D87",
@@ -19373,7 +19373,7 @@
 "T||Igual à fração do combustível na massa total"
 ],
 [
-"T||PCI do SAF (Q_R)",
+"T||PCI da SAF (Q_R)",
 "C|0.000|PC6!B249",
 "C|0.000|PC6!C249",
 "C|0.000|PC6!D249",
@@ -24231,7 +24231,7 @@
 ],
 [
 "T||R-03",
-"T||SAF a 100 % não aprovado em 2040",
+"T||SAF a 100 % não aprovada em 2040",
 "T||A norma permite misturas até 50 % e exige um teor mínimo de aromáticos de 8 %. O HEFA não contém aromáticos, com efeito nos vedantes de nitrilo",
 "T||Objetivo de CO₂: operação limitada a misturas. Sem efeito na massa e no volume",
 "T||Fração de SAF permitida",
@@ -24246,7 +24246,7 @@
 ],
 [
 "T||R-04",
-"T||Disponibilidade e custo do SAF",
+"T||Disponibilidade e custo da SAF",
 "T||Produção inferior a 1 % do consumo e custo duas a três vezes superior ao do combustível convencional (aula de 22/10, diapositivos 10 e 26)",
 "T||Objetivo de CO₂: utilização parcial de SAF. Sem efeito na massa e no volume",
 "T||Quota mínima de SAF em 2040",
@@ -24291,7 +24291,7 @@
 ],
 [
 "T||R-07",
-"T||Intensidade carbónica do SAF superior à adotada",
+"T||Intensidade carbónica da SAF superior à adotada",
 "T||Dependência da matéria-prima e do processo de produção",
 "T||Objetivo de CO₂: emissões de ciclo de vida superiores às previstas",
 "T||CO₂e de ciclo de vida (g/MJ)",
@@ -24964,163 +24964,27 @@
 ],
 "textos": [
 {
-"k": "PC1!C58",
-"x": "W"
-},
-{
-"k": "PC1!C26",
+"k": "PC1!C13",
 "x": "min"
-},
-{
-"k": "PC7_riscos!K5",
-"x": "Selecionar um motor até ao limiar indicado; controlo de massa por fase"
-},
-{
-"k": "PC7_riscos!B7",
-"x": "SAF a 100 % não aprovado em 2040"
-},
-{
-"k": "PC1!C43",
-"x": "N"
-},
-{
-"k": "PC7_riscos!L6",
-"x": "Balanço de massa por componente"
-},
-{
-"k": "PC1!C50",
-"x": "W"
-},
-{
-"k": "PC1!C47",
-"x": "W"
-},
-{
-"k": "PC7_riscos!C7",
-"x": "A norma permite misturas até 50 % e exige um teor mínimo de aromáticos de 8 %. O HEFA não contém aromáticos, com efeito nos vedantes de nitrilo"
-},
-{
-"k": "PC1!C42",
-"x": "-"
-},
-{
-"k": "PC6!A121",
-"x": "SAF. Base do projeto: PT6A-67D"
-},
-{
-"k": "PC1!C24",
-"x": "min"
-},
-{
-"k": "PC7_riscos!K8",
-"x": "Contratos de fornecimento de longo prazo; operação com mistura"
-},
-{
-"k": "PC1!C38",
-"x": "m/s"
-},
-{
-"k": "PC7_riscos!B6",
-"x": "Crescimento da massa vazia durante o projeto"
-},
-{
-"k": "PC7_riscos!B5",
-"x": "Massa específica do motor superior à adotada"
-},
-{
-"k": "PC6!A122",
-"x": "SAF. CT7-5A2, versão atual"
-},
-{
-"k": "PC1!C33",
-"x": "kg"
-},
-{
-"k": "PC1!C46",
-"x": "s"
-},
-{
-"k": "PC1!C51",
-"x": "W"
-},
-{
-"k": "PC1!C30",
-"x": "min"
-},
-{
-"k": "PC7_riscos!D7",
-"x": "Objetivo de CO₂: operação limitada a misturas. Sem efeito na massa e no volume"
-},
-{
-"k": "PC4!O196",
-"x": 1734
-},
-{
-"k": "PC7_riscos!C9",
-"x": "Perfil de temperatura não uniforme à saída da câmara de combustão. O modelo calcula uma temperatura média por pá"
-},
-{
-"k": "PC1!C59",
-"x": "MJ"
 },
 {
 "k": "PC7_riscos!K7",
 "x": "Operar com a mistura aprovada; vedantes compatíveis com 100 % de SAF"
 },
 {
-"k": "PC1!C13",
-"x": "min"
-},
-{
-"k": "PC6!A124",
-"x": "SAF. PT6A-67D com a projeção 2035+"
-},
-{
-"k": "PC7_riscos!K6",
-"x": "Controlo de massa em todas as fases (acréscimo de cerca de 5 % por fase, com controlo forte); margem de projeto de 3 % do MTOM"
-},
-{
-"k": "PC1!C41",
-"x": "-"
-},
-{
-"k": "PC7_riscos!L8",
-"x": "Capacidade de produção e preço previstos para 2040"
-},
-{
-"k": "PC7_riscos!B8",
-"x": "Disponibilidade e custo do SAF"
-},
-{
-"k": "PC7_riscos!C5",
-"x": "Motor da classe mais pesado do que o PT6A-67D. Dos cinco motores certificados analisados, só o GE H85 ultrapassa o limiar (PC6, secção 10)"
-},
-{
-"k": "PC1!C44",
-"x": "W"
-},
-{
-"k": "PC7_riscos!B9",
-"x": "Temperatura local da pá superior à temperatura média calculada"
-},
-{
-"k": "PC1!C16",
-"x": "kPa"
-},
-{
-"k": "PC7_riscos!L9",
-"x": "Análise térmica 2D ou 3D da pá e ensaio da câmara de combustão"
-},
-{
-"k": "PC1!C34",
-"x": "kg"
-},
-{
 "k": "PC1!C21",
 "x": "-"
 },
 {
-"k": "PC1!C48",
+"k": "PC1!C6",
+"x": "-"
+},
+{
+"k": "PC7_riscos!K5",
+"x": "Selecionar um motor até ao limiar indicado; controlo de massa por fase"
+},
+{
+"k": "PC1!C45",
 "x": "W"
 },
 {
@@ -25128,56 +24992,192 @@
 "x": "min"
 },
 {
-"k": "PC7_riscos!D8",
-"x": "Objetivo de CO₂: utilização parcial de SAF. Sem efeito na massa e no volume"
+"k": "PC1!C51",
+"x": "W"
 },
 {
-"k": "PC7_riscos!L5",
-"x": "Massa seca e massa instalada do motor, garantidas pelo fabricante"
+"k": "PC4!O196",
+"x": 1734
 },
 {
-"k": "PC7_riscos!K9",
-"x": "Aumentar o ar de arrefecimento ou reduzir a TIT; liga com limite de 1323 K"
+"k": "PC6!A124",
+"x": "SAF. PT6A-67D com a projeção 2035+"
 },
 {
 "k": "PC7_riscos!C8",
 "x": "Produção inferior a 1 % do consumo e custo duas a três vezes superior ao do combustível convencional (aula de 22/10, diapositivos 10 e 26)"
 },
 {
-"k": "PC7_riscos!D9",
-"x": "R4.1: metal acima de 1200 K, com redução da vida da pá"
+"k": "PC7_riscos!L7",
+"x": "Revisão da norma e ensaios de compatibilidade de vedantes"
 },
 {
-"k": "PC1!C45",
-"x": "W"
+"k": "PC1!C16",
+"x": "kPa"
 },
 {
-"k": "PC1!C49",
-"x": "W"
+"k": "PC7_riscos!B8",
+"x": "Disponibilidade e custo da SAF"
+},
+{
+"k": "PC1!C30",
+"x": "min"
 },
 {
 "k": "PC1!C15",
 "x": "K"
 },
 {
-"k": "PC1!C6",
+"k": "PC6!A121",
+"x": "SAF. Base do projeto: PT6A-67D"
+},
+{
+"k": "PC7_riscos!B7",
+"x": "SAF a 100 % não aprovada em 2040"
+},
+{
+"k": "PC1!C46",
+"x": "s"
+},
+{
+"k": "PC1!C58",
+"x": "W"
+},
+{
+"k": "PC7_riscos!K6",
+"x": "Controlo de massa em todas as fases (acréscimo de cerca de 5 % por fase, com controlo forte); margem de projeto de 3 % do MTOM"
+},
+{
+"k": "PC7_riscos!L8",
+"x": "Capacidade de produção e preço previstos para 2040"
+},
+{
+"k": "PC7_riscos!C9",
+"x": "Perfil de temperatura não uniforme à saída da câmara de combustão. O modelo calcula uma temperatura média por pá"
+},
+{
+"k": "PC1!C24",
+"x": "min"
+},
+{
+"k": "PC1!C34",
+"x": "kg"
+},
+{
+"k": "PC7_riscos!L9",
+"x": "Análise térmica 2D ou 3D da pá e ensaio da câmara de combustão"
+},
+{
+"k": "PC7_riscos!L5",
+"x": "Massa seca e massa instalada do motor, garantidas pelo fabricante"
+},
+{
+"k": "PC1!C49",
+"x": "W"
+},
+{
+"k": "PC1!C38",
+"x": "m/s"
+},
+{
+"k": "PC1!C47",
+"x": "W"
+},
+{
+"k": "PC1!C42",
 "x": "-"
 },
 {
-"k": "PC7_riscos!C6",
-"x": "Estimativa de massa em fase conceptual. O acréscimo médio publicado em quatro projetos, até à entrada em serviço, é 19 %"
+"k": "PC7_riscos!C5",
+"x": "Motor da classe mais pesado do que o PT6A-67D. Dos cinco motores certificados analisados, só o GE H85 ultrapassa o limiar (PC6, secção 10)"
 },
 {
-"k": "PC7_riscos!L7",
-"x": "Revisão da norma e ensaios de compatibilidade de vedantes"
+"k": "PC7_riscos!B5",
+"x": "Massa específica do motor superior à adotada"
+},
+{
+"k": "PC7_riscos!K9",
+"x": "Aumentar o ar de arrefecimento ou reduzir a TIT; liga com limite de 1323 K"
+},
+{
+"k": "PC7_riscos!L6",
+"x": "Balanço de massa por componente"
+},
+{
+"k": "PC1!C59",
+"x": "MJ"
+},
+{
+"k": "PC1!C50",
+"x": "W"
+},
+{
+"k": "PC1!C44",
+"x": "W"
+},
+{
+"k": "PC1!C41",
+"x": "-"
+},
+{
+"k": "PC7_riscos!C7",
+"x": "A norma permite misturas até 50 % e exige um teor mínimo de aromáticos de 8 %. O HEFA não contém aromáticos, com efeito nos vedantes de nitrilo"
 },
 {
 "k": "PC6!A123",
 "x": "SAF. PT6A-67D com perdas de instalação"
 },
 {
+"k": "PC7_riscos!D8",
+"x": "Objetivo de CO₂: utilização parcial de SAF. Sem efeito na massa e no volume"
+},
+{
+"k": "PC7_riscos!C6",
+"x": "Estimativa de massa em fase conceptual. O acréscimo médio publicado em quatro projetos, até à entrada em serviço, é 19 %"
+},
+{
+"k": "PC1!C43",
+"x": "N"
+},
+{
+"k": "PC7_riscos!K8",
+"x": "Contratos de fornecimento de longo prazo; operação com mistura"
+},
+{
+"k": "PC1!C26",
+"x": "min"
+},
+{
+"k": "PC6!A122",
+"x": "SAF. CT7-5A2, versão atual"
+},
+{
+"k": "PC7_riscos!D9",
+"x": "R4.1: metal acima de 1200 K, com redução da vida da pá"
+},
+{
 "k": "PC7_riscos!D5",
 "x": "R3.1: a SAF deixa de cumprir o limite de massa no cenário adverso"
+},
+{
+"k": "PC7_riscos!B6",
+"x": "Crescimento da massa vazia durante o projeto"
+},
+{
+"k": "PC1!C33",
+"x": "kg"
+},
+{
+"k": "PC7_riscos!B9",
+"x": "Temperatura local da pá superior à temperatura média calculada"
+},
+{
+"k": "PC1!C48",
+"x": "W"
+},
+{
+"k": "PC7_riscos!D7",
+"x": "Objetivo de CO₂: operação limitada a misturas. Sem efeito na massa e no volume"
 }
 ]
 }

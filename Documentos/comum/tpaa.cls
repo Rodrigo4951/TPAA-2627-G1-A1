@@ -69,6 +69,9 @@
 \newcommand{\tpaasubtitulo}{}\newcommand{\subtitulo}[1]{\renewcommand{\tpaasubtitulo}{#1}}
 \newcommand{\tpaadata}{}\newcommand{\dataentrega}[1]{\renewcommand{\tpaadata}{#1}}
 
+% Repositório na capa: só aparece se o documento usar \repositorio{endereço}
+\newcommand{\tpaarepositorio}{}\newcommand{\repositorio}[1]{\renewcommand{\tpaarepositorio}{\\[8pt]\textbf{Repositório}&\url{#1}}}
+
 % Capa
 \newcommand{\capa}{%
 \begin{titlepage}
@@ -92,7 +95,7 @@
 &Tulio Gonçalves, 112879\\[8pt]
 \textbf{Docentes}&Mónica Oliveira\\
 &Fernando Neto\\
-&João Serras Dias\\
+&João Serras Dias\tpaarepositorio\\
 \end{tabular}\par
 \vspace{1.4cm}
 Aveiro, \tpaadata
