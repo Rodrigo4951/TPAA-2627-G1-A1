@@ -1,5 +1,5 @@
 \section{Sensibilidade e incerteza}\label{sec:sensibilidade}
-\orientacao{\textbf{Critério do guião: sensibilidade e incerteza (10~\%).} Penaliza-se a \emph{sensibilidade confundida com incerteza}: manter as duas subsecções separadas. \textbf{Sensibilidade:} se a entrada mudar, quanto muda o resultado. \textbf{Incerteza:} que valores são plausíveis e como se propagam (aula S11, diapositivo 3). \textbf{Espaço:} 2 páginas. \textbf{Evidência:} PC6; caderno, D-10 e D-11.}
+\orientacao{\textbf{Critério do guião: sensibilidade e incerteza (10~\%).} Penaliza-se a \emph{sensibilidade confundida com incerteza}: manter as duas subsecções separadas. \textbf{Sensibilidade:} se a entrada mudar, quanto muda o resultado. \textbf{Incerteza:} que valores são plausíveis e como se propagam (aula S11, diapositivo 3). \textbf{Espaço:} 2 páginas; cerca de 700 palavras. \textbf{Evidência:} PC6; caderno, D-10 e D-11.}
 \subsection{Sensibilidade: que parâmetros controlam o resultado}
 \begin{equation}
 S^*=\frac{x_0}{y_0}\,\frac{\Delta y}{\Delta x}
@@ -8,19 +8,22 @@ S^*=\frac{x_0}{y_0}\,\frac{\Delta y}{\Delta x}
 \begin{minipage}[t]{0.49\textwidth}\centering\includegraphics[width=\linewidth]{sensibilidade_SAF}\caption{Sensibilidade da folga da SAF, um parâmetro de cada vez.}\label{fig:sensSAF}\end{minipage}\hfill
 \begin{minipage}[t]{0.49\textwidth}\centering\includegraphics[width=\linewidth]{sensibilidade_LH2}\caption{Sensibilidade da folga do \LHd{}, um parâmetro de cada vez.}\label{fig:sensLH2}\end{minipage}
 \end{figure}
-\escrever{Indicar os parâmetros dominantes: na SAF, a massa específica do motor e a massa da aeronave; no \LHd{}, o índice do tanque. Dar um ou dois valores de $S^*$ e o seu significado: por exemplo, 0,54 para a massa específica do motor.}
+\escrever{\begin{enumerate}\item SAF: dominam a massa específica do motor e a massa da aeronave.
+\item \LHd{}: domina o índice do tanque.
+\item O significado de $S^*$ com um exemplo: 0,54 na massa específica do motor quer dizer que +1~\% no dado dá +0,54~\% na massa.
+\end{enumerate}}
 \subsection{Incerteza: intervalos e cenários}
 \begin{table}[htb]\centering\small
 \caption{Intervalos dos dados incertos.}\label{tab:intervalos}
 \begin{tabular}{@{}lcccl@{}}
 \toprule
-\textbf{Dado}&\textbf{Favorável}&\textbf{Central}&\textbf{Adverso}&\textbf{Base}\\\midrule
-Massa da aeronave (kg)&3990&4200&4410&Anexo A1, $\pm$5~\%\\
-$C_{D0}$&0,027&0,030&0,033&Anexo A1, $\pm$10~\%\\
-$k$&0,042&0,050&0,061&\cite{p16}; \cite{p72}\\
-Eficiência da hélice&0,90&0,84&0,78&Anexo A1\\
-Consumo, face ao central&0,86&1,00&1,13&\cite{p2}; \cite{p82}\\
-Índice do tanque de \LHd{}&0,45&0,35&0,25&Anexo A1\\\bottomrule
+\textbf{Dado}&\textbf{Favorável}&\textbf{Central}&\textbf{Adverso}&\textbf{Origem do intervalo; comparação}\\\midrule
+Massa da aeronave (kg)&3990&4200&4410&Anexo A1, $\pm$5~\%; \cite{p81}\\
+$C_{D0}$&0,027&0,030&0,033&Anexo A1, $\pm$10~\%; \cite{p72}\\
+$k$&0,042&0,050&0,061&Publicado: \cite{p16,p72}\\
+Eficiência da hélice&0,90&0,84&0,78&Anexo A1; \cite{p1,p2,p16}\\
+Consumo, face ao central&0,86&1,00&1,13&Publicado: \cite{p2,p82}\\
+Índice do tanque de \LHd{}&0,45&0,35&0,25&Anexo A1; \cite{p5,p19,p20}\\\bottomrule
 \end{tabular}\end{table}
 \begin{table}[htb]\centering\small
 \caption{Folga até ao limite, em kg, e massa à descolagem entre parênteses. Limite: 8536 kg.}\label{tab:cenarios}
@@ -35,6 +38,14 @@ Híbrida&1034 (7502)&508 (8028)&$-$79 (8615)\\\bottomrule
 \includegraphics[width=0.8\textwidth]{folga_cenarios}
 \caption{Folga de massa em cada cenário.}\label{fig:cenarios}
 \end{figure}
-\escrever{Só a SAF cumpre no cenário adverso. As 64 combinações dos extremos confirmam-no: falha uma, que junta todos os dados desfavoráveis e o motor mais pesado da classe. Os efeitos somam-se (interações de 0,2~\%).}
+\escrever{\begin{enumerate}\item Porque se usam intervalos e não probabilidades (guião, secção 11).
+\item O que muda entre cenários: só os dados incertos. A aeronave, a missão e a potência são as mesmas.
+\item Só a SAF cumpre no adverso.
+\item Das 64 combinações dos extremos falha uma, por 40~kg: junta tudo no pior valor e o motor mais pesado da classe.
+\item Os efeitos somam-se: interações de 0,2~\% na SAF.
+\end{enumerate}}
 \subsection{Valores críticos}
-\escrever{Os valores que anulam a folga da SAF no cenário adverso: +25~\% de massa específica do motor, +38~\% de consumo, eficiência da hélice de 0,641. Para o \LHd{}: índice do tanque de 0,304.}
+\escrever{\begin{enumerate}\item SAF, no adverso: +25~\% de massa específica do motor, +38~\% de consumo ou eficiência da hélice de 0,641.
+\item \LHd{}, no adverso: índice do tanque de 0,304.
+\item Que valores destes são plausíveis e quais não.
+\end{enumerate}}

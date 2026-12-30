@@ -10,12 +10,16 @@
 % Na versão final, trocar por \orientacoesfalse: desaparecem todos de uma vez.
 \orientacoestrue
 
+\usepackage{etoolbox}
+\makeatletter\patchcmd{\l@section}{1.0em}{0.3em}{}{}\makeatother
+
 \begin{document}
 \capa
 \pagenumbering{roman}
 \setcounter{tocdepth}{1}
 \tableofcontents
 \orientacao{\textbf{Controlo do limite.} O corpo principal termina na página \pageref{fimcorpo} de 15. Só conta com as orientações desligadas (\texttt{\textbackslash orientacoesfalse}) e com o texto escrito.}
+\input{seccoes/simbolos}
 \clearpage
 \pagenumbering{arabic}
 
@@ -36,5 +40,16 @@
 \printbibliography[prenote=consulta,title={Referências}]
 \clearpage
 \appendix
-\input{seccoes/A_anexos}
+% Anexos (guião, secção 17): não contam para as 15 páginas
+\input{anexos/A_documentos}
+\input{anexos/B_dados}
+\input{anexos/C_ciclo}
+\input{anexos/D_pa}
+\input{anexos/E_integracao}
+\input{anexos/F_incerteza}
+\input{anexos/G_decisao}
+\input{anexos/H_riscos}
+\input{anexos/I_limitacoes}
+\input{anexos/J_execucao}
+\input{anexos/K_declaracao}
 \end{document}

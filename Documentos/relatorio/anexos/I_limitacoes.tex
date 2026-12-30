@@ -1,0 +1,39 @@
+% Gerado a partir de A1_Projeto.xlsx (gerar_anexos.py). Não editar os números à mão.
+\section{Limitações}\label{an:limitacoes}
+Sentido otimista: o valor real é menos favorável do que o calculado. A dimensão de cada efeito está na folha 7.2.
+{\scriptsize
+\begin{longtable}{@{}L{\dimexpr 0.0500\linewidth-1.7143\tabcolsep}L{\dimexpr 0.0600\linewidth-1.7143\tabcolsep}L{\dimexpr 0.2050\linewidth-1.7143\tabcolsep}L{\dimexpr 0.1350\linewidth-1.7143\tabcolsep}L{\dimexpr 0.1150\linewidth-1.7143\tabcolsep}L{\dimexpr 0.2500\linewidth-1.7143\tabcolsep}L{\dimexpr 0.1850\linewidth-1.7143\tabcolsep}@{}}
+\caption{Limitações do trabalho, por ordem de relevância.}\label{tab:limitacoes}\\
+\toprule
+\textbf{ID} & \textbf{PC} & \textbf{Limitação} & \textbf{Sentido} & \textbf{Relevância} & \textbf{Consequência na seleção} & \textbf{Como a superar} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{ID} & \textbf{PC} & \textbf{Limitação} & \textbf{Sentido} & \textbf{Relevância} & \textbf{Consequência na seleção} & \textbf{Como a superar} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+\mbox{L-01} & PC3 & Sem análise de tensões, fadiga e vibrações da pá & Indeterminado & Elevada & Sem alteração: afeta de igual modo a SAF e o \LHd{} & Análise por elementos finitos e dados de fluência do CMSX-10 \\
+\mbox{L-02} & PC1 & Sustentação máxima, arrasto e eficiência da hélice na descolagem com valores da classe & Indeterminado & Elevada & Sem alteração: a potência é igual nas arquiteturas com turbina. Em dia quente pode limitar o peso à descolagem a 8292~kg, acima do peso previsto da SAF & Polar de descolagem e mapa da hélice \\
+\mbox{L-03} & PC4 & Ciclo sem sangria para a cabine, acessórios e arrefecimento de estatores e discos & Otimista & Moderada & Sem alteração: a massa e o combustível utilizam o consumo real do PT6A-67D & Calibração com um motor de ajuste e quatro de teste: ver PC4, linha 190. Faltam dados medidos de um motor com OPR próximo de 20 \\
+\mbox{L-04} & PC5 & Massa adicional do arrefecimento da pá não contabilizada & Otimista & Moderada & Sem alteração: com a massa e o consumo do CT7-5A2, a SAF cumpre no adverso & Massa da turbina arrefecida por componente \\
+\mbox{L-05} & PC2 & Massa do motor proporcional à potência & Otimista & Moderada & Sem alteração na seleção: é igual nas arquiteturas com turbina. Com esse valor, a folga da SAF no adverso seria 187~kg com margem e 451~kg sem margem & Massa garantida pelo fabricante para a potência do projeto \\
+\mbox{L-06} & PC3 & Temperatura média por pá, sem pontos quentes & Otimista & Moderada & Sem alteração. Pode exigir mais ar de arrefecimento ou uma TIT inferior. O limite da liga (1323~K) não é atingido & Análise térmica 2D ou 3D da pá \\
+\mbox{L-07} & PC2 & Consumo fora do cruzeiro estimado pela proporção entre fases do PW123 & Indeterminado & Moderada & Sem alteração: a mesma proporção é aplicada às três arquiteturas com turbina & Mapa de consumo do motor por regime \\
+\mbox{L-08} & PC3 & Radiação do gás para a pá desprezada & Otimista & Moderada & Sem alteração: inferior ao acréscimo de 25~\% do lado do gás incluído no caso adverso & Incluir a emissividade dos gases e do revestimento \\
+\mbox{L-09} & PC1 & Aeródromo alternante não incluído na reserva & Otimista & Moderada & Sem alteração na seleção. Condiciona as rotas em que a carga útil completa é possível & Definir a rede de aeródromos da operação \\
+\mbox{L-10} & PC5 & Posição dos tanques, centro de gravidade e estrutura não avaliados & Indeterminado & Moderada & Sem alteração: a SAF utiliza tanques convencionais. No \LHd{} a limitação é mais relevante & Modelo de configuração e balanço de momentos \\
+\mbox{L-11} & PC7 & Efeitos climáticos não associados ao \COd{}, ruído e custo não avaliados & Indeterminado & Moderada & Sem alteração: só a SAF cumpre a massa no cenário adverso. Pode alterar a pontuação & Modelo de NOx e de rastos de condensação a 4500~m \\
+\mbox{L-12} & PC6 & Intervalos sem distribuição de probabilidade & Indeterminado & Moderada & Sem alteração. Não é possível indicar uma probabilidade de incumprimento & Dados estatísticos de massa e consumo da classe \\
+\mbox{L-13} & PC7 & Pontuação dependente dos pesos e do TRL atribuídos pelo grupo & Indeterminado & Moderada & Sem alteração: a pontuação só ordena soluções admissíveis, e a recomendação exige o cumprimento no cenário adverso & Pesos definidos por vários decisores \\
+\mbox{L-14} & PC4 & Funcionamento calculado em dois pontos; carga parcial estimada & Otimista & Moderada & Sem alteração: o consumo adotado é o médio em cruzeiro do Beechcraft 1900D & Mapas do compressor e da turbina \\
+\mbox{L-15} & PC3 & Convecção calculada com correlações de placa plana e de tubo curto liso & Indeterminado & Moderada & Sem alteração: afeta de igual modo a SAF e o \LHd{}. O erro já está incluído no caso adverso & Ensaio ou simulação da pá em rotação \\
+\mbox{L-16} & PC3 & Geometria da pá obtida por escala de uma pá arrefecida da NASA & Indeterminado & Moderada & Sem alteração: afeta de igual modo a SAF e o \LHd{} & Projeto aerodinâmico da pá para este motor \\
+\mbox{L-17} & PC2 & Verificação do tanque de \LHd{} baseada num único estudo de projeto & Indeterminado & Moderada & Sem alteração: afeta apenas o \LHd{}, que não cumpre no cenário adverso. No central, continua a cumprir com o índice mais baixo & Projeto do tanque para esta aeronave, ou dados de um tanque construído \\
+\mbox{L-18} & PC5 & Combustível não utilizável não incluído & Otimista & Reduzida & Sem alteração & Geometria dos depósitos \\
+\mbox{L-19} & PC1 & Os 450~km são percorridos integralmente em cruzeiro & Conservador & Reduzida & Sem alteração: sobrestima o combustível & Descontar a distância de subida e de descida \\
+\mbox{L-20} & PC1 & Massa constante em cruzeiro, a 90~\% do MTOM & Conservador & Reduzida & Sem alteração & Integrar o cruzeiro com a variação de massa \\
+\mbox{L-21} & PC4 & Gases tratados como ar, com um cp por zona & Otimista & Reduzida & Sem alteração: a massa e o combustível utilizam o consumo real do PT6A-67D & Utilizar o ciclo com a composição real dos gases (ciclo\_cp\_variavel.m) \\
+\mbox{L-22} & PC2 & Hipóteses de 2040 para o tanque, a bateria e as máquinas elétricas; fuselagem adicional do \LHd{} não contabilizada & Conservador & Reduzida & Sem alteração: com a tecnologia atual, só a SAF cumpre no cenário adverso. Com a de 2040 cumprem também as alternativas, e a SAF tem a maior pontuação & Dados medidos de tanques e baterias aeronáuticos \\
+\end{longtable}}

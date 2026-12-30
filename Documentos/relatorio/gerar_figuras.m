@@ -6,6 +6,8 @@ addpath(mat, fullfile(mat,'modelo'), fullfile(mat,'apoio'));
 R = a1_modelo();  I = a1_info();  num = string({I.num});
 % figura do projeto, ficheiro, largura e altura (cm)
 F = [ ...
+     "1.1" "potencia_segmento"   "8"   "6"
+     "1.2" "energia_segmento"    "8"   "6"
      "2.1" "massa_arquitetura"   "15"  "7"
      "3.2" "sensibilidade_TIT"   "8"   "6"
      "4.1" "sensibilidade_OPR"   "8"   "6"

@@ -23,7 +23,7 @@ Foram registadas as escolhas em que havia mais do que um caminho defensável e e
 
 Cada ficha segue os seis campos do guião, secção 14, e indica onde está a prova: a folha e a secção do Excel e a figura, com os mesmos números na interface. A referência [n] é a da folha Referências; as usadas neste caderno estão no fim. Os riscos citados (R-01 a R-14) estão descritos na folha 7.1 e as limitações do projeto na folha 7.2. Os valores são os da folha \texttt{A1\_Projeto.xlsx}, em 29/12/2026.
 
-\textbf{Os limites de massa são definidos com uma margem de projeto} de 3~\% do MTOM (264~kg), como recomendam o Anexo A1, secção 8, e Raymer~\cite{p16}, p. 564. O limite é de 8536~kg para a aeronave completa à descolagem, ou de 2436~kg para propulsão e energia. A folga é a distância a esse limite. Só quando se indica \textbf{sem margem} a comparação é feita com o MTOM.
+Os limites de massa são definidos com uma margem de projeto de 3~\% do MTOM (264~kg), como recomendam o Anexo A1, secção 8, e Raymer~\cite{p16}, p. 564. O limite é de 8536~kg para a aeronave completa à descolagem, ou de 2436~kg para propulsão e energia. A folga é a distância a esse limite. Só quando se indica sem margem a comparação é feita com o MTOM.
 
 \section{Resumo das decisões}
 
@@ -60,6 +60,7 @@ D-14 & Arquitetura recomendada & SAF, escolha provisória (P2 e P3). SAF recomen
 \end{longtable}
 \end{small}
 
+\newpage
 \section{Decisões}
 
 % ---------------------------------------------------------------- D-01
@@ -99,7 +100,7 @@ D-14 & Arquitetura recomendada & SAF, escolha provisória (P2 e P3). SAF recomen
 \begin{ficha}{D-04}{Seleção preliminar das arquiteturas}
 \campo{Decisão}{Excluir a arquitetura elétrica, manter a híbrida como admissível e não finalista, e selecionar SAF e \LHd{} como finalistas.}
 \campo{Evidência}{Massa de propulsão e energia: SAF 1707~kg, \LHd{} 1699~kg (1763~kg com a alimentação e o permutador, na PC5), híbrida 1928~kg e elétrica 7173~kg, para um limite de 2436~kg.\par Volume de armazenamento: SAF 1,05~\mc{}, \LHd{} 5,83~\mc{}, híbrida 1,19~\mc{} e elétrica 3,86~\mc{}, para um limite de 9~\mc{}.\par \textbf{Mudança desde o Pitch 2:} o \LHd{} não tinha prioridade por falhar no cenário adverso, que funcionava como filtro inicial. Esse cenário passou a ser a última verificação (D-12). Na seleção preliminar aplicam-se só os limites no caso central, que o \LHd{} cumpre.\par Localização: PC2, secções 3 a 5; PC6, secções 2 e 24; Fig. 2.1.}
-\campo{Hipóteses}{Mesma missão, potência e reserva para as quatro arquiteturas. Bateria de 400~Wh/kg e índice gravimétrico do tanque de 0,35, assinalados como hipóteses para 2040.}
+\campo{Hipóteses}{Mesma missão, potência e reserva para as quatro arquiteturas. Bateria de 400~Wh/kg e índice gravimétrico do tanque de 0,35, assinalados como hipóteses para 2040. São valores do Anexo, comparados com fontes publicadas: bateria~\cite{p1,p2} e tanque~\cite{p5,p19,p20}. Os das máquinas elétricas foram comparados com~\cite{p2,p21}.}
 \campo{Alternativas}{\textbf{Híbrida como finalista:} mais 221~kg do que a SAF, para uma redução de energia de 1,6~\%. Não cumpre no cenário adverso: excede o limite de massa em 79~kg.\par \textbf{Elétrica com a melhor bateria do Anexo (600~Wh/kg):} insuficiente, porque seriam necessários 1341~Wh/kg.}
 \campo{Incerteza}{Falta a demonstração, em sistemas aeronáuticos, da bateria de 400~Wh/kg e do índice do tanque de 0,35. As duas hipóteses favorecem as alternativas à SAF. Ainda assim, com um motor atual, só a SAF cumpre no cenário adverso.}
 \campo{Revisão}{Reabrir a elétrica com baterias de 1341~Wh/kg ou mais. Aprofundar a híbrida só se justificaria acima de 1710~Wh/kg, valor que iguala a massa da SAF.}
@@ -154,24 +155,26 @@ D-14 & Arquitetura recomendada & SAF, escolha provisória (P2 e P3). SAF recomen
 \begin{ficha}{D-09}{Método e papel do modelo do ciclo}
 \campo{Decisão}{Calcular o ciclo pelo método de El-Sayed~\cite{p67}, com o cp do ar da Tabela A-17~\cite{p96} às temperaturas de cada zona. Utilizar o ciclo para selecionar a TIT e o OPR e para analisar tendências. O balanço de massa utiliza o consumo publicado do PT6A-67D.}
 \campo{Evidência}{O ciclo prevê 210,3~g/kWh em cruzeiro e 226,9~g/kWh na descolagem. O CT7-5 real consome 274,3~g/kWh na descolagem~\cite{p40}: o ciclo fica 17,3~\% abaixo.\par Com a composição real dos gases, o consumo em cruzeiro é 214,0~g/kWh: o ciclo adotado subestima-o em 1,8~\%. O Cantera confirma o cálculo com uma diferença máxima de 0,4~\%.\par Calibração pelo método da aula 10: um fator (1,213), ajustado no CT7-5 e verificado em quatro motores. O erro não excede 3,7~\% em três deles. No TPE331-11, de menor potência, é de $-$7,7~\%, acima da tolerância de 5~\%.\par Localização: PC4, linhas 6 a 40, 62, 127 e 190 a 209; Rastreabilidade; Fig. 4.2 e 4.3.}
-\campo{Hipóteses}{Gases tratados como ar, eficiências constantes e ar de arrefecimento sem trabalho na turbina. O ar sangrado para a pá não recebe combustível (El-Sayed~\cite{p67}, eq. 5.56). O modelo não inclui fugas nem acessórios.}
+\campo{Hipóteses}{Gases tratados como ar, eficiências constantes e ar de arrefecimento sem trabalho na turbina. O ar sangrado para a pá não recebe combustível (El-Sayed~\cite{p67}, eq. 5.56). O modelo não inclui fugas nem acessórios.\par Perda de pressão no combustor de 4~\%, do Anexo, confirmada por~\cite{p69,p70}. Eficiência da turbina de 0,89, o mínimo do Anexo, otimista face à publicada (0,85 a 0,885~\cite{p5,p68}): com 0,87, o combustível do ciclo aumentaria 3,7~\%, sem efeito no balanço de massa.}
 \campo{Alternativas}{\textbf{Um só cp para o ar frio e outro para os gases quentes:} mais simples, mas os valores não acompanham a temperatura. Com o cp do ar frio em todo o motor, o consumo seria 206,6~g/kWh.\par \textbf{Consumo do ciclo no balanço de massa:} reduziria o combustível de 787 para 509~kg, valor inferior ao que um motor real consome.\par \textbf{Ciclo calibrado:} 630~kg. O fator foi obtido na descolagem, o motor do projeto tem potência inferior à do motor de ajuste, e o único motor com OPR próximo de 20 não é um valor medido.}
 \campo{Incerteza}{Faltam dados medidos e publicados de um motor desta classe com OPR próximo de 20.}
 \campo{Revisão}{Rever se o consumo medido de um motor com OPR próximo de 20, na descolagem, diferir mais de 5~\% dos 275,2~g/kWh do ciclo calibrado. A tolerância de 5~\% é a da aula 10.}
 \campo{Registo}{Etapa: PC4. Data da decisão: \preencher{data}. Autoria e verificação: secção~\ref{sec:autoria}.}
 \end{ficha}
 
+\newpage
 % ---------------------------------------------------------------- D-10
 \begin{ficha}{D-10}{Método de análise da sensibilidade e da incerteza}
 \campo{Decisão}{Separar duas análises. \textbf{Sensibilidade:} quanto reage a folga de massa quando uma entrada muda. Mede-se variando um parâmetro de cada vez. \textbf{Incerteza:} dispersão da folga por as entradas não serem conhecidas com exatidão. Avalia-se propagando os intervalos plausíveis em três cenários (favorável, central e adverso) e em todas as combinações dos extremos.}
 \campo{Evidência}{\textbf{Resultado da verificação:} as combinações mostram que os efeitos se somam. As interações explicam 0,2~\% da variação da folga na SAF e 1,2~\% no \LHd{}. A análise de um parâmetro de cada vez é, por isso, suficiente.\par \textbf{Dados que mais pesam na variação da folga:} na SAF, a massa específica do motor (41~\%), a massa da aeronave (40~\%) e o consumo (11~\%). No \LHd{}, o índice gravimétrico do tanque (34~\%).\par As duas definições são as da aula S11, diapositivo 3. O guião, secção 11, recomenda intervalos plausíveis quando não há dados para uma distribuição de probabilidade.\par Localização: PC6, secções 1, 2, 4, 5, 14 e 19; Fig. 6.2 a 6.5, 6.8 e 6.9.}
-\campo{Hipóteses}{\textbf{Dados a que se aplica (PC6, secções 1, 4, 5 e 14):} massa da aeronave, $C_{D0}$, $k$, eficiência da hélice, consumo e massa específica do motor. No \LHd{}, também o índice gravimétrico do tanque.\par \textbf{Intervalos:} do Anexo A1 ou publicados. O cenário adverso junta massa da aeronave +5~\%, $C_{D0}$ +10~\%, $k$ de 0,061, eficiência da hélice de 0,78, índice do tanque de 0,25 e consumo +13~\%.\par \textbf{Critério de entrada nos cenários:} entram os dados que podem ocorrer em conjunto na mesma aeronave. Os dois limites do consumo são do PT6A-67D: projeção 2035+~\cite{p2} e perdas de instalação~\cite{p82}. A massa específica do motor não entra, porque os seus limites são de outros motores, com outro consumo. É avaliada com motores reais, nas combinações e pelo valor crítico.}
+\campo{Hipóteses}{\textbf{Dados a que se aplica (PC6, secções 1, 4, 5 e 14):} massa da aeronave, $C_{D0}$, $k$, eficiência da hélice, consumo e massa específica do motor. No \LHd{}, também o índice gravimétrico do tanque.\par \textbf{Intervalos:} do Anexo A1 ou publicados. O cenário adverso junta massa da aeronave +5~\%, $C_{D0}$ +10~\%, $k$ de 0,061, eficiência da hélice de 0,78, índice do tanque de 0,25 e consumo +13~\%.\par \textbf{Comparação dos intervalos do Anexo com fontes publicadas:} $C_{D0}$~\cite{p72} e eficiência da hélice~\cite{p1,p2,p16}, confirmados. Massa da aeronave, confirmada em parte: o crescimento médio até à entrada em serviço é superior a 5~\%~\cite{p81} (risco R-02). Índice do tanque, coerente com os valores publicados para a classe e para 2040~\cite{p5,p19,p20}, mas superior aos tanques atuais. O intervalo de $k$ foi substituído (D-02).\par \textbf{Critério de entrada nos cenários:} entram os dados que podem ocorrer em conjunto na mesma aeronave. Os dois limites do consumo são do PT6A-67D: projeção 2035+~\cite{p2} e perdas de instalação~\cite{p82}. A massa específica do motor não entra, porque os seus limites são de outros motores, com outro consumo. É avaliada com motores reais, nas combinações e pelo valor crítico.}
 \campo{Alternativas}{\textbf{Só um parâmetro de cada vez:} mais simples, mas não mostra se os efeitos se somam.\par \textbf{Simulação com distribuições de probabilidade:} daria uma probabilidade de incumprimento, mas exigiria distribuições sem fonte.}
 \campo{Incerteza}{Falta informação estatística sobre a massa e o consumo da classe, pelo que não é possível indicar uma probabilidade. Em 1 de 64 combinações, a SAF não cumpre o limite com margem. É a que junta todos os dados desfavoráveis e o motor mais pesado da classe. Mesmo assim, fica 224~kg abaixo do MTOM.}
 \campo{Revisão}{Analisar em conjunto, e não um de cada vez, os dados que interajam entre si. É o caso da TIT e do OPR: com eles, as interações no ciclo sobem de 1,7 para 6,4~\%, pelo que foram varridos em conjunto (D-07).}
 \campo{Registo}{Etapa: PC6. Data da decisão: \preencher{data}. Autoria e verificação: secção~\ref{sec:autoria}.}
 \end{ficha}
 
+\newpage
 % ---------------------------------------------------------------- D-11
 \begin{ficha}{D-11}{Critério de escolha dos dados e aplicabilidade à classe}
 \campo{Decisão}{Escolher cada dado por esta ordem: documentos da unidade curricular; valor de uma aeronave de 19 lugares ou de um motor de potência semelhante; valor de aeronaves maiores, só quando não depende da dimensão ou quando é ajustado. Os outros valores publicados entram nos cenários ou nos riscos. \textbf{Horizonte:} a decisão é de 2026, para operar cerca de 2040 (guião, secção 5). A tecnologia que já existe entra com o valor atual, demonstrado; a que ainda não existe com este desempenho entra com o valor previsto na literatura para 2040, assinalado como hipótese.}
@@ -183,6 +186,7 @@ D-14 & Arquitetura recomendada & SAF, escolha provisória (P2 e P3). SAF recomen
 \campo{Registo}{Etapa: PC1 a PC7. Data da decisão: \preencher{data}. Autoria e verificação: secção~\ref{sec:autoria}.}
 \end{ficha}
 
+\newpage
 % ---------------------------------------------------------------- D-12
 \begin{ficha}{D-12}{Regra de decisão, critérios e pesos}
 \campo{Decisão}{Decidir em três passos: (1) os limites de massa e de volume no caso central definem as soluções admissíveis; (2) o Pareto e a matriz comparam as admissíveis; (3) a solução recomendada tem de cumprir também no cenário adverso. Pesos: massa 40~\%, energia 25~\%, TRL 25~\% e \COd{} 10~\%.}
@@ -194,6 +198,7 @@ D-14 & Arquitetura recomendada & SAF, escolha provisória (P2 e P3). SAF recomen
 \campo{Registo}{Etapa: PC7. Data da decisão: \preencher{data}. Autoria e verificação: secção~\ref{sec:autoria}.}
 \end{ficha}
 
+\newpage
 % ---------------------------------------------------------------- D-13
 \begin{ficha}{D-13}{Maturidade e intensidade carbónica}
 \campo{Decisão}{Atribuir TRL 4 ao \LHd{}, TRL 7 à SAF a 100~\% e TRL 5 à híbrida. Utilizar, na pontuação, o valor mínimo publicado de \COd{}e de cada combustível: 13,9 g/MJ na SAF e 4,3 g/MJ no \LHd{}.}
@@ -216,6 +221,7 @@ D-14 & Arquitetura recomendada & SAF, escolha provisória (P2 e P3). SAF recomen
 \campo{Registo}{Etapa: PC7. Data da decisão: \preencher{data}. Autoria e verificação: secção~\ref{sec:autoria}.}
 \end{ficha}
 
+\newpage
 \section{Alterações face aos marcos entregues}
 
 O quadro compara os valores apresentados no Pitch 2 (P2, 12/11/2026), no Pitch 3 (P3, 03/12/2026) e na revisão final (17/12/2026) com os atuais. As folgas são medidas até ao limite com margem de projeto.
@@ -272,6 +278,7 @@ Peso do \COd{} que dá vantagem ao \LHd{} & Não apresentado & 39~\% & 14,0~\% &
 \end{longtable}
 \end{footnotesize}
 
+\newpage
 \section{Autoria e verificação}\label{sec:autoria}
 
 O guião, secção 16, pede o registo da tarefa concreta, do resultado produzido, da autoria e da verificação por outro estudante. As responsabilidades devem rodar pelo menos uma vez depois da PC4.
@@ -301,5 +308,6 @@ Implementação & Folha de cálculo, código e interface & \preencher{nome} & \p
 
 \textbf{Rotação depois da PC4:} \preencher{indicar que responsabilidades mudaram, de quem para quem}.
 
+\newpage
 \printbibliography[prenote=consulta,title={Fontes citadas}]
 \end{document}

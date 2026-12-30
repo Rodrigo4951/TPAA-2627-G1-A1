@@ -31,6 +31,9 @@
 \newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
 \renewcommand{\arraystretch}{1.18}
+\setlength{\LTcapwidth}{\textwidth}
+% Legenda dos quadros longos sem o aviso "Overfull" do pacote caption
+\def\LT@makecaption#1#2#3{\LT@mcol\LT@cols c{\hbox to\z@{\hss\parbox[t]\LTcapwidth{\centering\small\textbf{#2.} #3\par\vskip5pt}\hss}}}
 \setlength{\LTleft}{0pt}\setlength{\LTright}{0pt}
 \setlist{nosep,leftmargin=1.4em,topsep=2pt}
 
@@ -103,7 +106,8 @@ Aveiro, \tpaadata
 \newif\iforientacoes\orientacoestrue
 \newtcolorbox{caixaorientacao}{breakable,colback=tpaaclaro,colframe=tpaaazul,boxrule=0pt,leftrule=2.5pt,arc=0pt,left=6pt,right=6pt,top=4pt,bottom=4pt,fontupper=\small,before skip=6pt,after skip=6pt}
 \newcommand{\orientacao}[1]{\iforientacoes\begin{caixaorientacao}#1\end{caixaorientacao}\fi}
-\newcommand{\escrever}[1]{\iforientacoes\par{\small\preencher{\parbox{\dimexpr\linewidth-3pt}{\textbf{Texto do grupo.} #1}}\par}\fi}
+\newtcolorbox{caixaescrever}{breakable,colback=tpaaamarelo,colframe=tpaaamarelo,boxrule=0pt,arc=0pt,left=6pt,right=6pt,top=3pt,bottom=3pt,fontupper=\small,before skip=5pt,after skip=5pt}
+\newcommand{\escrever}[1]{\iforientacoes\begin{caixaescrever}\textbf{Texto do grupo.} #1\end{caixaescrever}\fi}
 
 % Símbolos usados em todo o trabalho
 \newcommand{\LHd}{\texorpdfstring{LH\textsubscript{2}}{LH2}}

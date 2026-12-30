@@ -1,0 +1,70 @@
+% Gerado a partir de A1_Projeto.xlsx (gerar_anexos.py). Não editar os números à mão.
+\section{Arrefecimento da pá}\label{an:pa}
+A temperatura do metal resulta de um circuito de resistências em série, na descolagem. O varrimento usa, para cada par de TIT e OPR, o ar mínimo que mantém a pá em 1200~K no caso adverso.
+{\footnotesize
+\begin{longtable}{@{}L{\dimexpr 0.4600\linewidth-1.5000\tabcolsep}L{\dimexpr 0.2400\linewidth-1.5000\tabcolsep}L{\dimexpr 0.1400\linewidth-1.5000\tabcolsep}L{\dimexpr 0.1600\linewidth-1.5000\tabcolsep}@{}}
+\caption{Circuito térmico da pá com furos retos e revestimento, valores centrais.}\label{tab:circuito}\\
+\toprule
+\textbf{Camada, do gás para o ar} & \textbf{Resistência (10\textsuperscript{$-$4}~m\textsuperscript{2}K/W)} & \textbf{Parte (\%)} & \textbf{Queda (K)} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Camada, do gás para o ar} & \textbf{Resistência (10\textsuperscript{$-$4}~m\textsuperscript{2}K/W)} & \textbf{Parte (\%)} & \textbf{Queda (K)} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+Gás quente: convecção exterior & 2,66 & 25 & 139 \\
+Revestimento cerâmico (TBC) & 1,50 & 14 & 78 \\
+Parede de metal & 0,30 & 3 & 16 \\
+Furos: convecção interior & 5,25 & 50 & 274 \\
+Aquecimento do ar ao longo do furo & 0,82 & 8 & 43 \\
+\midrule
+\textbf{Total} & 10,53 & 100 & 549 \\
+\end{longtable}}
+{\footnotesize
+\begin{longtable}{@{}L{\dimexpr 0.5600\linewidth-1.3333\tabcolsep}L{\dimexpr 0.2400\linewidth-1.3333\tabcolsep}L{\dimexpr 0.2000\linewidth-1.3333\tabcolsep}@{}}
+\caption{Temperatura do metal com um dado alterado de cada vez. Limite: 1200~K.}\label{tab:sensPa}\\
+\toprule
+\textbf{Caso} & \textbf{Metal (K)} & \textbf{Resultado} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Caso} & \textbf{Metal (K)} & \textbf{Resultado} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+Valores centrais & 1080 & Cumpre \\
+Gás aquece mais 25~\% & 1098 & Cumpre \\
+Furos arrefecem menos 25~\% & 1111 & Cumpre \\
+Gás mais quente a meio da pá (perfil de 0,10) & 1118 & Cumpre \\
+Os três juntos: caso adverso & 1171 & Cumpre \\
+Dia quente, 35~\textdegree{}C & 1101 & Cumpre \\
+Dia quente e caso adverso & 1185 & Cumpre \\
+Menos ar (3,0~\%) & 1119 & Cumpre \\
+Mais ar (6,0~\%) & 1051 & Cumpre \\
+Revestimento perdido & 1135 & Cumpre \\
+Revestimento perdido e caso adverso & 1233 & Não cumpre \\
+\end{longtable}}
+{\footnotesize
+\begin{longtable}{@{}L{\dimexpr 0.1500\linewidth-1.6667\tabcolsep}L{\dimexpr 0.1700\linewidth-1.6667\tabcolsep}L{\dimexpr 0.1700\linewidth-1.6667\tabcolsep}L{\dimexpr 0.1700\linewidth-1.6667\tabcolsep}L{\dimexpr 0.1700\linewidth-1.6667\tabcolsep}L{\dimexpr 0.1700\linewidth-1.6667\tabcolsep}@{}}
+\caption{Consumo em cruzeiro (g/kWh) e, entre parênteses, ar mínimo de arrefecimento (\% do gás). A negrito: ponto do projeto.}\label{tab:varrimento}\\
+\toprule
+\textbf{TIT (K)} & \textbf{OPR 15} & \textbf{OPR 20} & \textbf{OPR 25} & \textbf{OPR 30} & \textbf{OPR 35} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{TIT (K)} & \textbf{OPR 15} & \textbf{OPR 20} & \textbf{OPR 25} & \textbf{OPR 30} & \textbf{OPR 35} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+1350 & 219,4 (0,9) & 212,9 (0,9) & 210,7 (0,9) & 210,9 (0,9) & 212,7 (0,9) \\
+1400 & 220,1 (1,9) & 213,9 (2,0) & 212,0 (2,2) & 212,6 (2,3) & 214,9 (2,4) \\
+1450 & 221,2 (3,1) & \textbf{215,4 (3,4)} & 214,1 (3,7) & 215,4 (4,0) & 218,5 (4,4) \\
+1500 & 222,5 (4,4) & 217,3 (5,0) & 216,7 (5,5) & 219,0 (6,1) & 223,3 (6,7) \\
+1550 & 224,1 (5,9) & 219,5 (6,7) & 219,8 (7,5) & 223,2 (8,4) & 229,0 (9,3) \\
+1600 & 225,9 (7,5) & 222,0 (8,7) & 223,2 (9,8) & 227,8 (10,9) & 235,3 (12,2) \\
+1650 & 227,7 (9,3) & 224,6 (10,8) & 226,9 (12,2) & 232,9 (13,7) & 242,2 (15,3) \\
+\end{longtable}}

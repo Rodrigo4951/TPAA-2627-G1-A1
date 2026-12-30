@@ -1,0 +1,62 @@
+% Gerado a partir de A1_Projeto.xlsx (gerar_anexos.py). Não editar os números à mão.
+\section{Matriz de decisão: pesos e robustez}\label{an:pesos}
+Colunas dos pesos em percentagem; colunas das soluções com a pontuação obtida.
+{\footnotesize
+\begin{longtable}{@{}L{\dimexpr 0.3300\linewidth-1.7500\tabcolsep}L{\dimexpr 0.0900\linewidth-1.7500\tabcolsep}L{\dimexpr 0.1000\linewidth-1.7500\tabcolsep}L{\dimexpr 0.0850\linewidth-1.7500\tabcolsep}L{\dimexpr 0.0850\linewidth-1.7500\tabcolsep}L{\dimexpr 0.1000\linewidth-1.7500\tabcolsep}L{\dimexpr 0.1000\linewidth-1.7500\tabcolsep}L{\dimexpr 0.1100\linewidth-1.7500\tabcolsep}@{}}
+\caption{Pontuação em oito cenários de pesos.}\label{tab:cenpesos}\\
+\toprule
+\textbf{Caso} & \textbf{Massa} & \textbf{Energia} & \textbf{TRL} & \textbf{\COd{}} & \textbf{SAF} & \textbf{\LHd{}} & \textbf{Híbrida} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Caso} & \textbf{Massa} & \textbf{Energia} & \textbf{TRL} & \textbf{\COd{}} & \textbf{SAF} & \textbf{\LHd{}} & \textbf{Híbrida} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+Base: método rank-sum & 40,0 & 25,0 & 25,0 & 10,0 & 0,922 & 0,890 & 0,844 \\
+Peso dominante (massa) $\times$ 0,8, renormalizado & 34,8 & 27,2 & 27,2 & 10,9 & 0,916 & 0,881 & 0,833 \\
+Peso dominante (massa) $\times$ 1,2, renormalizado & 44,4 & 23,1 & 23,1 & 9,3 & 0,928 & 0,898 & 0,854 \\
+Prioridade à massa & 60,0 & 16,7 & 16,7 & 6,7 & 0,948 & 0,924 & 0,887 \\
+Prioridade à maturidade & 21,3 & 13,3 & 60,0 & 5,3 & 0,959 & 0,741 & 0,784 \\
+Prioridade à sustentabilidade & 17,8 & 11,1 & 11,1 & 60,0 & 0,582 & 0,951 & 0,547 \\
+Sem o critério da energia & 53,3 & 0,0 & 33,3 & 13,3 & 0,908 & 0,854 & 0,798 \\
+Com 10~\% para a durabilidade (nota máxima para o \LHd{}) & 36,0 & 22,5 & 22,5 & 9,0 & 0,930 & 0,901 & 0,818 \\
+\end{longtable}}
+{\footnotesize
+\begin{longtable}{@{}L{\dimexpr 0.3300\linewidth-1.7500\tabcolsep}L{\dimexpr 0.0900\linewidth-1.7500\tabcolsep}L{\dimexpr 0.1000\linewidth-1.7500\tabcolsep}L{\dimexpr 0.0850\linewidth-1.7500\tabcolsep}L{\dimexpr 0.0850\linewidth-1.7500\tabcolsep}L{\dimexpr 0.1000\linewidth-1.7500\tabcolsep}L{\dimexpr 0.1000\linewidth-1.7500\tabcolsep}L{\dimexpr 0.1100\linewidth-1.7500\tabcolsep}@{}}
+\caption{Pontuação com cinco métodos de obter os pesos, a partir da mesma ordem de importância (exceto os pesos iguais).}\label{tab:metpesos}\\
+\toprule
+\textbf{Caso} & \textbf{Massa} & \textbf{Energia} & \textbf{TRL} & \textbf{\COd{}} & \textbf{SAF} & \textbf{\LHd{}} & \textbf{Híbrida} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Caso} & \textbf{Massa} & \textbf{Energia} & \textbf{TRL} & \textbf{\COd{}} & \textbf{SAF} & \textbf{\LHd{}} & \textbf{Híbrida} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+Soma das ordens (rank-sum) (adotado) & 40,0 & 25,0 & 25,0 & 10,0 & 0,922 & 0,890 & 0,844 \\
+Inverso das ordens (rank reciprocal) & 48,8 & 19,5 & 19,5 & 12,2 & 0,909 & 0,913 & 0,844 \\
+Soma e inverso juntos (sum reciprocal) & 44,0 & 22,5 & 22,5 & 11,0 & 0,916 & 0,900 & 0,844 \\
+Pelo centroide das ordens (ROC) & 52,1 & 20,8 & 20,8 & 6,2 & 0,950 & 0,907 & 0,880 \\
+Pesos iguais & 25,0 & 25,0 & 25,0 & 25,0 & 0,819 & 0,891 & 0,745 \\
+\end{longtable}}
+{\footnotesize
+\begin{longtable}{@{}L{\dimexpr 0.2800\linewidth-1.5000\tabcolsep}L{\dimexpr 0.2400\linewidth-1.5000\tabcolsep}L{\dimexpr 0.2400\linewidth-1.5000\tabcolsep}L{\dimexpr 0.2400\linewidth-1.5000\tabcolsep}@{}}
+\caption{Peso de cada critério, peso a partir do qual o \LHd{} passa a ter a maior pontuação e influência na diferença entre a SAF e o \LHd{} (\%).}\label{tab:limiar}\\
+\toprule
+\textbf{Critério} & \textbf{Peso limiar} & \textbf{Peso adotado} & \textbf{Influência} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Critério} & \textbf{Peso limiar} & \textbf{Peso adotado} & \textbf{Influência} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+Massa & Não muda & 40 & 1,5 \\
+Energia & 61,5 & 25 & 4,5 \\
+TRL & 18,9 & 25 & 57,2 \\
+\COd{} & 14,0 & 10 & 36,8 \\
+\end{longtable}}

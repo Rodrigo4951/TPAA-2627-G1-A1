@@ -15,3 +15,5 @@
 ~$*
 *.asv
 *.autosave
+*-SAVE-ERROR
+*.synctex(busy)
